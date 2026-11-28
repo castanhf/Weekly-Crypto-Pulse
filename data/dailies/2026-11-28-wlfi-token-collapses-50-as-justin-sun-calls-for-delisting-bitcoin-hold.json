@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-11-28T15:31:34.308Z",
+  "publishedAt": "2026-11-28",
+  "slug": "2026-11-28-wlfi-token-collapses-50-as-justin-sun-calls-for-delisting-bitcoin-hold",
+  "headline": "WLFI token collapses 50% as Justin Sun calls for delisting; Bitcoin holds near $59K in extreme fear",
+  "summary": "The Trump-linked WLFI token was the day's most dramatic story, losing more than half its value after Justin Sun publicly urged exchanges to delist it — a rare instance of a major figure actively pushing a token lower. The broader market sat in extreme fear territory (Fear & Greed: 10), with Bitcoin off less than half a percent at $59,344 and most top assets drifting quietly lower. Franklin Templeton's decision to add Hyperliquid's HYPE token to its crypto index ETF was the day's clearest institutional signal, even as HYPE itself slipped 1.3%.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": 33.73,
+        "catalyst": "Bitway surged 33.73% with no specific catalyst identifiable from available news — the move appears technical or driven by low-liquidity trading activity.",
+        "priceUsd": 1.46,
+        "priceChange24hUsd": 0.49
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "M",
+        "name": "MemeCore",
+        "changePct24h": -10.3,
+        "catalyst": "MemeCore dropped 10.30% against a backdrop of extreme fear (Fear & Greed: 10) and broad risk-off sentiment, with no specific project-level catalyst identified.",
+        "priceUsd": 0.749015,
+        "priceChange24hUsd": -0.08
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 59344,
+        "changePct24h": -0.39,
+        "marketCapUsd": 1193800622965,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1649.06,
+        "changePct24h": -0.69,
+        "marketCapUsd": 201622451310,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9994,
+        "changePct24h": 0.03,
+        "marketCapUsd": 173599318813,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 552.13,
+        "changePct24h": 0.43,
+        "marketCapUsd": 72597475291,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9998,
+        "changePct24h": 0.02,
+        "marketCapUsd": 69472879363,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.9412,
+        "changePct24h": -0.29,
+        "marketCapUsd": 59776115577,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 70.65,
+        "changePct24h": -1.01,
+        "marketCapUsd": 41852755562,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.3001,
+        "changePct24h": -0.79,
+        "marketCapUsd": 28534962532,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.011,
+        "changePct24h": -5.38,
+        "marketCapUsd": 27724604644,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 62.84,
+        "changePct24h": -1.31,
+        "marketCapUsd": 14931566775,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 725.33,
+        "changePct24h": -0.43,
+        "marketCapUsd": 12368910880,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0566,
+        "changePct24h": -1.1,
+        "marketCapUsd": 8874245794,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.07,
+        "changePct24h": 0.5,
+        "marketCapUsd": 8347664081,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 430.72,
+        "changePct24h": 3.17,
+        "marketCapUsd": 8112012539,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "WBT",
+        "name": "WhiteBIT Coin",
+        "priceUsd": 59.69,
+        "changePct24h": -0.37,
+        "marketCapUsd": 7079639278,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The market's headline story today had nothing to do with Bitcoin or Ethereum — it was WLFI, the token linked to the Trump family, which collapsed more than 50% to record lows after Justin Sun publicly called on exchanges to delist it. Sun's statement amplified selling pressure that was already building, turning what might have been a gradual decline into a rout. WLFI is not in the top 15 tracked assets, but the story matters because it illustrates how quickly politically associated tokens can unravel when a prominent figure withdraws support.\n\nFor the broader market, the session was defined by stillness rather than movement. Bitcoin slipped 0.39% to $59,344 and Ethereum fell 0.69% to $1,649 — neither move is meaningful on its own, but both sit against a Fear & Greed reading of 10, which is deep in extreme fear territory. That reading reflects cumulative sentiment, not a single day's catalyst. CryptoQuant analysts noted that a genuine Bitcoin recovery would require meaningful growth in USDT stablecoin supply — a liquidity signal that is currently absent, suggesting the conditions for a sustained rebound are not yet in place.\n\nMonero was the quiet standout among tracked assets, gaining 3.17% to $430.72 with no clear news catalyst — likely technical movement in a low-volume session. Figure Heloc fell 5.38%, also without an identified driver.",
+  "worthKnowing": [
+    "Franklin Templeton added Hyperliquid's HYPE token to its crypto index ETF — a notable institutional endorsement for an asset that only entered the top 10 by market cap recently.",
+    "Bybit has completed its internal postmortem on the $1.4 billion hack from earlier this year but will not release the report publicly, drawing criticism from industry observers who had expected transparency.",
+    "ASEAN+3 member nations agreed to formally explore cross-border crypto payment frameworks, a positive regulatory signal for adoption across Southeast and East Asia.",
+    "CryptoQuant analysts flagged that USDT stablecoin supply growth — a proxy for fresh dollar liquidity entering crypto — is currently insufficient to support a Bitcoin price recovery."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 2065493970276,
+    "btcDominancePct": 57.7061,
+    "ethDominancePct": 9.7447,
+    "fearGreedIndex": 10
+  },
+  "tags": [
+    "wlfi-trump-token",
+    "franklin-templeton-hype-etf",
+    "bybit-hack-postmortem",
+    "extreme-fear",
+    "usdt-liquidity",
+    "asean-crypto-payments"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
