@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-11-30T19:03:10.246Z",
+  "publishedAt": "2026-11-30",
+  "slug": "2026-11-30-bitcoin-heads-for-its-worst-month-since-june-2022-down-25-in-november-",
+  "headline": "Bitcoin heads for its worst month since June 2022, down 25% in November as fear hits extreme lows",
+  "summary": "November ends badly for crypto: Bitcoin is on track to close the month down roughly 25%, its steepest monthly drop in more than four years. The selloff reflects a convergence of macro pressure, institutional outflows, and a Fear & Greed reading of just 19 — deep in extreme fear territory. Strategy's removal from the MSCI index is adding a fresh wrinkle, with passive funds expected to sell shares that carry significant Bitcoin exposure.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": 19.84,
+        "catalyst": "No clear catalyst identified — move appears to be technical or driven by low-liquidity trading activity.",
+        "priceUsd": 1.74,
+        "priceChange24hUsd": 0.35
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "RAIN",
+        "name": "Rain",
+        "changePct24h": -11.97,
+        "catalyst": "No clear catalyst identified — decline likely reflects broader market stress and thin liquidity in smaller-cap assets.",
+        "priceUsd": 0.00270826,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 58336,
+        "changePct24h": -3.73,
+        "marketCapUsd": 1173302184012,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1632.54,
+        "changePct24h": -2.27,
+        "marketCapUsd": 199569898676,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9991,
+        "changePct24h": -0.02,
+        "marketCapUsd": 173555128738,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 548.48,
+        "changePct24h": -1.96,
+        "marketCapUsd": 72128644486,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": -0.01,
+        "marketCapUsd": 69081525037,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.9254,
+        "changePct24h": -2.49,
+        "marketCapUsd": 58765147695,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 70.47,
+        "changePct24h": -2.72,
+        "marketCapUsd": 41739944488,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.065,
+        "changePct24h": 0,
+        "marketCapUsd": 29248942317,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2956,
+        "changePct24h": -1.23,
+        "marketCapUsd": 28101688599,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 64.53,
+        "changePct24h": -2.45,
+        "marketCapUsd": 15328675294,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 775.01,
+        "changePct24h": 3.46,
+        "marketCapUsd": 13217485841,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0579,
+        "changePct24h": -0.72,
+        "marketCapUsd": 9082395768,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.16,
+        "changePct24h": -0.01,
+        "marketCapUsd": 8426081271,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 384.22,
+        "changePct24h": -7.99,
+        "marketCapUsd": 7235162639,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "WBT",
+        "name": "WhiteBIT Coin",
+        "priceUsd": 58.96,
+        "changePct24h": -3.35,
+        "marketCapUsd": 6989307499,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "November is closing as Bitcoin's worst month since June 2022 — a roughly 25% decline driven by three overlapping forces. First, macro headwinds have kept institutional buyers on the sidelines, with risk appetite broadly suppressed. Second, Strategy's removal from the MSCI index is expected to trigger forced selling by passive funds that track the index; Strategy holds a large Bitcoin position, so index-driven share sales translate into indirect BTC selling pressure. Third, sentiment has deteriorated sharply: the Fear & Greed index sits at 19, squarely in extreme fear territory, which historically accompanies — and can amplify — sustained drawdowns as leveraged positions unwind and short-term holders exit.\n\nToday's session extended the month's damage. Bitcoin fell 3.73% to $58,336, Ethereum dropped 2.27% to $1,632.54, and the selling was broad — every major non-stablecoin in the top 15 closed lower except Zcash, which gained 3.46% with no obvious catalyst. Monero was the day's standout loser among tracked assets, falling 7.99%, though no specific news explained the move. The total market cap stands at $2.046 trillion, with BTC dominance at 57.41% — elevated, which typically reflects capital consolidating into Bitcoin even as it falls, rather than rotating into smaller assets.",
+  "worthKnowing": [
+    "Galaxy Digital led a $103 million deal to purchase SKY tokens and replenish a frozen lending pool on Sky (formerly MakerDAO), one of the larger DeFi liquidity interventions seen during this market downturn.",
+    "World Liberty Financial — the Trump-backed DeFi project — reduced its lending pool debt by $112 million as Democratic lawmakers prepare an investigation into the project following its token price collapse.",
+    "Malaysia launched its first spot Bitcoin ETF with a Shariah-compliant structure, opening regulated BTC exposure to Southeast Asian retail investors for the first time."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 2045850042379,
+    "btcDominancePct": 57.4083,
+    "ethDominancePct": 9.7617,
+    "fearGreedIndex": 19
+  },
+  "tags": [
+    "bitcoin-monthly-decline",
+    "msci-index-removal",
+    "strategy-microstrategy",
+    "extreme-fear",
+    "sky-defi-rescue",
+    "malaysia-btc-etf",
+    "world-liberty-financial"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
