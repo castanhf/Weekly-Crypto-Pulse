@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-02T02:01:49.070Z",
+  "publishedAt": "2026-12-02",
+  "slug": "2026-12-02-bitcoin-opens-december-near-60k-after-its-worst-november-since-2022-wi",
+  "headline": "Bitcoin opens December near $60K after its worst November since 2022, with SEC nominees advancing in the Senate",
+  "summary": "Bitcoin posted a tentative recovery to start December, touching $60,000 after a brutal November that ranked as its worst monthly performance since June 2022. The Fear & Greed index sits at 12 — deep in extreme fear — signaling the market hasn't shaken off last month's damage. The bigger story may be regulatory: the Senate panel advanced Trump's two SEC nominees to a full Senate vote, moving the agency closer to crypto-friendly leadership.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": 15.07,
+        "catalyst": "Bitway surged 15.07% with no specific catalyst identifiable from available news sources — the move appears technical or driven by thin liquidity.",
+        "priceUsd": 2.35,
+        "priceChange24hUsd": 0.35
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "RAIN",
+        "name": "Rain",
+        "changePct24h": -16.36,
+        "catalyst": "Rain fell 16.36% with no specific catalyst identified — no news item explains the drop, and thin liquidity may have amplified the move.",
+        "priceUsd": 0.00214473,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 59686,
+        "changePct24h": 0.54,
+        "marketCapUsd": 1200878172562,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1660.44,
+        "changePct24h": 0.1,
+        "marketCapUsd": 203019206015,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9992,
+        "changePct24h": 0.01,
+        "marketCapUsd": 173265136615,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 565.28,
+        "changePct24h": 2.18,
+        "marketCapUsd": 74340272838,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9996,
+        "changePct24h": 0,
+        "marketCapUsd": 68788041799,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.9427,
+        "changePct24h": 0.59,
+        "marketCapUsd": 59878626148,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 72.16,
+        "changePct24h": 0.04,
+        "marketCapUsd": 42762141583,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.049,
+        "changePct24h": 0.42,
+        "marketCapUsd": 28878065748,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2892,
+        "changePct24h": 0.4,
+        "marketCapUsd": 27494332182,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 67.08,
+        "changePct24h": 0.3,
+        "marketCapUsd": 15940449401,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 806.98,
+        "changePct24h": -1.98,
+        "marketCapUsd": 13777184416,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0584,
+        "changePct24h": -1.3,
+        "marketCapUsd": 9174824045,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.34,
+        "changePct24h": 0.17,
+        "marketCapUsd": 8592892532,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 390.43,
+        "changePct24h": -0.83,
+        "marketCapUsd": 7355066450,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "WBT",
+        "name": "WhiteBIT Coin",
+        "priceUsd": 60.32,
+        "changePct24h": 0.6,
+        "marketCapUsd": 7151440890,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Bitcoin's 0.54% gain to $59,686 is less a rally than a stabilization — the market is opening December from a bruised position after its worst monthly performance since June 2022. The Fear & Greed index at 12 reflects that: extreme fear, not optimism, is the dominant mood. Most top-15 assets moved within 1% of flat, and BNB's 2.18% gain was the only notable outperformer among large caps, with no specific catalyst identified for it.\n\nThe day's most consequential development was off-chain. The Senate Banking Committee advanced Trump's two SEC nominees, Johnson and Levine, to a full Senate vote. A more crypto-sympathetic SEC leadership has been a market talking point for months; the nominees clearing committee is a concrete procedural step toward that outcome, though confirmation and any policy changes remain ahead.\n\nHyperliquid held its ground at $67.08 (+0.30%) despite the fearful backdrop, likely supported by news that Fidelity filed a trust for a Hyperliquid fund — a signal of institutional interest in the token even as broader sentiment remains depressed.\n\nZcash fell 1.98%, Dogecoin dropped 1.30%, and Monero slipped 0.83%. None of these moves exceed 2%, and the researcher's data provides no specific catalyst for any of them — they are within normal daily noise range.\n\nBitway (BTW) surged 15.07% and Rain (RAIN) fell 16.36%, both on no identifiable catalyst. Moves of this magnitude in lower-liquidity assets can reflect thin order books rather than fundamental news.",
+  "worthKnowing": [
+    "Trump-backed World Liberty Financial repaid its outstanding Dolomite lending pool debt, triggering a 33% rebound in the WLFI token and reducing concerns about cascading DeFi liquidations.",
+    "Bitcoin miner Hut 8 signed an 18-year, $7.2 billion data center lease with Frontier AI Lab, sending its stock up 12% and highlighting the growing overlap between crypto mining infrastructure and AI compute demand.",
+    "Fidelity confirmed a trust filing for a Hyperliquid fund, though the firm declined to comment on whether a spot HYPE ETF is planned."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 2078746447094,
+    "btcDominancePct": 57.7031,
+    "ethDominancePct": 9.7468,
+    "fearGreedIndex": 12
+  },
+  "tags": [
+    "sec-nominees",
+    "bitcoin-recovery",
+    "hyperliquid",
+    "fidelity",
+    "hut-8",
+    "world-liberty-financial"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
