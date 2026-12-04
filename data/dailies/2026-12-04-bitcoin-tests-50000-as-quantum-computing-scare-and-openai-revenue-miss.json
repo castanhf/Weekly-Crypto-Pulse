@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-04T14:48:03.232Z",
+  "publishedAt": "2026-12-04",
+  "slug": "2026-12-04-bitcoin-tests-50000-as-quantum-computing-scare-and-openai-revenue-miss",
+  "headline": "Bitcoin tests $50,000 as quantum computing scare and OpenAI revenue miss trigger crypto's worst capitulation day on record",
+  "summary": "A one-two punch of bad news hit crypto hard on December 4: a report that OpenAI missed its revenue targets sparked a global AI and tech selloff that spilled into Bitcoin, while a separate quantum computing security scare sent traders scrambling. Bitcoin fell 2.01% to close around $51,890 — but intraday it tested $50,000, a level it hasn't touched in months. Spot Bitcoin ETFs shed $716 million in a single day, which analysts called the largest capitulation event on record. The Fear & Greed Index sits at 6 out of 100 — deep in Extreme Fear territory. The one bright spot: Zcash surged 11% as traders rotated into assets perceived as quantum-resistant.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "changePct24h": 11.38,
+        "catalyst": "Zcash surged 11.38% as a quantum-resistant token beneficiary amid a broad market scare over quantum computing threats to standard cryptographic protocols. Investors rotated into privacy and quantum-resistant assets as Bitcoin tested $50,000 and major blockchains scrambled to address post-quantum security concerns.",
+        "priceUsd": 931.37,
+        "priceChange24hUsd": 105.99
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "M",
+        "name": "MemeCore",
+        "changePct24h": -10.86,
+        "catalyst": "MemeCore fell 10.86% with no specific catalyst identified — the decline likely reflects the day's extreme risk-off sentiment, with speculative assets bearing the brunt of the selloff.",
+        "priceUsd": 0.614579,
+        "priceChange24hUsd": -0.07
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 51890,
+        "changePct24h": -2.01,
+        "marketCapUsd": 1042638238597,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1588.78,
+        "changePct24h": 1.33,
+        "marketCapUsd": 194055752838,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9985,
+        "changePct24h": -0.01,
+        "marketCapUsd": 172429661812,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.999,
+        "changePct24h": -0.02,
+        "marketCapUsd": 68300428503,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 508.03,
+        "changePct24h": -1.56,
+        "marketCapUsd": 66756645806,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.8221,
+        "changePct24h": -7.03,
+        "marketCapUsd": 52165503033,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 65.69,
+        "changePct24h": -0.76,
+        "marketCapUsd": 38909386587,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.037,
+        "changePct24h": -1.66,
+        "marketCapUsd": 28640070859,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2825,
+        "changePct24h": -0.58,
+        "marketCapUsd": 26861949135,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 931.37,
+        "changePct24h": 11.38,
+        "marketCapUsd": 15836619581,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 63.34,
+        "changePct24h": 1.96,
+        "marketCapUsd": 15034974054,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0562,
+        "changePct24h": 0.73,
+        "marketCapUsd": 8817065194,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.18,
+        "changePct24h": 1.83,
+        "marketCapUsd": 8445028212,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": -0.0041,
+        "marketCapUsd": 6945627619,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "LINK",
+        "name": "Chainlink",
+        "priceUsd": 8.52,
+        "changePct24h": -1.18,
+        "marketCapUsd": 6526970991,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Two unrelated stories collided on December 4 to produce what analysts are calling crypto's worst capitulation day on record.\n\nFirst, a report surfaced that OpenAI missed its revenue targets — a significant miss for the company widely seen as the face of the AI boom. That news triggered a global selloff in AI and tech stocks, and the pressure spilled directly into crypto markets, which have traded in close correlation with high-growth tech throughout 2026. Bitcoin fell intraday to test $50,000, a psychologically important level that had held as support for months.\n\nSecond, and separately, a quantum computing security scare rattled the market. Concerns that advances in quantum computing could eventually break the cryptographic protocols underlying most blockchains sent traders rotating out of mainstream assets and into tokens perceived as quantum-resistant. XRP dropped 7% — Ripple's CEO publicly announced accelerated efforts to make XRP quantum-safe, a disclosure that may have highlighted the asset's current exposure rather than reassuring holders. Zcash, which uses privacy-preserving cryptography seen as more quantum-resistant, surged 11.38% as the day's standout winner.\n\nSpot Bitcoin ETFs (exchange-traded funds that hold actual Bitcoin) recorded $716 million in outflows on the day — the largest single-session exit on record. The Fear & Greed Index, a sentiment gauge that runs from 0 to 100, closed at 6, placing the market firmly in Extreme Fear. Ethereum bucked the trend with a 1.33% gain, though the reason for its relative resilience was not clearly identified in available data.",
+  "worthKnowing": [
+    "Early Bitcoin miners moved $183 million in BTC to new wallet addresses in what analysts interpreted as a defensive response to quantum computing fears — older wallet formats may be more vulnerable to quantum attacks.",
+    "Ripple's CEO announced the firm is accelerating efforts to make XRP quantum-resistant, though the public acknowledgment of the work appears to have amplified concerns about XRP's current security posture.",
+    "The Fear & Greed Index reading of 6 is among the lowest recorded in recent years, reflecting the depth of the day's panic selling across crypto markets."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1877929730882,
+    "btcDominancePct": 55.2374,
+    "ethDominancePct": 10.285,
+    "fearGreedIndex": 6
+  },
+  "tags": [
+    "bitcoin-etf-outflows",
+    "quantum-computing",
+    "zcash",
+    "xrp",
+    "openai",
+    "extreme-fear",
+    "capitulation"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
