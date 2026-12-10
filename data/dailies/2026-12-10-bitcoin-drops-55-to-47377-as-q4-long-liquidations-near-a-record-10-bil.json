@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-10T22:28:14.070Z",
+  "publishedAt": "2026-12-10",
+  "slug": "2026-12-10-bitcoin-drops-55-to-47377-as-q4-long-liquidations-near-a-record-10-bil",
+  "headline": "Bitcoin drops 5.5% to $47,377 as Q4 long liquidations near a record $10 billion",
+  "summary": "A cascade of forced selling pushed Bitcoin to its lowest level in months, with Q4 long liquidations approaching $10 billion — the second-highest quarterly total on record. The Fear & Greed index sits at 5, deep in extreme fear territory, and the selling spread across the top 20 with Solana and Ethereum both taking significant hits. The day's other major story: Ethereum is reshaping its entire development roadmap to prioritize quantum-resistant security, a signal of how seriously the protocol's core team is taking the threat.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": 20.22,
+        "catalyst": "Bitway surged 20.22% against the broader market selloff, though no specific public catalyst was identified — the move appears to be idiosyncratic trading activity on thin volume.",
+        "priceUsd": 2.5,
+        "priceChange24hUsd": 0.51
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "changePct24h": -5.55,
+        "catalyst": "Bitcoin extended its post-Fed-hike decline, with Q4 long liquidations approaching $10 billion — the second-highest on record — amplifying selling pressure as Fear & Greed remains at extreme fear (5). Continued quantum-security concerns and Strategy's treasury bust narrative weighed further on sentiment, pushing BTC below $47,500.",
+        "priceUsd": 47377,
+        "priceChange24hUsd": -2630.01
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 47377,
+        "changePct24h": -5.55,
+        "marketCapUsd": 953380027623,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1460.9,
+        "changePct24h": -2.98,
+        "marketCapUsd": 178654663916,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9996,
+        "changePct24h": -0.03,
+        "marketCapUsd": 171824733493,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": -0.02,
+        "marketCapUsd": 69574210853,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 443.12,
+        "changePct24h": -2.64,
+        "marketCapUsd": 58274453030,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7882,
+        "changePct24h": -3.43,
+        "marketCapUsd": 50247018982,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 58.78,
+        "changePct24h": -5.3,
+        "marketCapUsd": 34909213434,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.009,
+        "changePct24h": -2.95,
+        "marketCapUsd": 28195132719,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2697,
+        "changePct24h": -0.67,
+        "marketCapUsd": 25640200912,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 60.49,
+        "changePct24h": -4.4,
+        "marketCapUsd": 14370528652,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 760.18,
+        "changePct24h": 0.04,
+        "marketCapUsd": 12989183673,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.3,
+        "changePct24h": 2.5,
+        "marketCapUsd": 8551291311,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0476,
+        "changePct24h": -3.26,
+        "marketCapUsd": 7472063607,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 0.9999,
+        "changePct24h": -0.01,
+        "marketCapUsd": 7046550785,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 341.47,
+        "changePct24h": -2.66,
+        "marketCapUsd": 6434002878,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The proximate cause of today's selloff is mechanical: when leveraged traders who bet on rising prices get forced out of their positions all at once, their brokers sell Bitcoin automatically to cover the debt. That selling pushes prices lower, which triggers more forced sales, which pushes prices lower still. Q4 long liquidations have now reached nearly $10 billion — the second-highest quarterly total ever recorded — and that self-reinforcing loop is the main reason Bitcoin fell 5.55% to $47,377 today.\n\nThe backdrop made the selling worse. The Federal Reserve's recent rate hike removed one of the tailwinds that had supported crypto prices earlier in the year. Strategy's Bitcoin treasury position — widely watched as a proxy for institutional conviction — has come under pressure, adding a narrative weight to the technical selling. And quantum computing concerns, which resurfaced this week, have introduced a new category of uncertainty: the worry that sufficiently powerful quantum computers could eventually break the cryptographic security underlying Bitcoin and other blockchains.\n\nEthereum fell 2.98% to $1,460.90, a smaller drop than Bitcoin's, though still a meaningful decline. Solana tracked Bitcoin closely, falling 5.30% to $58.78. The Fear & Greed index at 5 — the lowest possible reading in the extreme fear zone — reflects how broadly the anxiety has spread. LEO Token was a rare exception, gaining 2.50%, and Zcash was essentially flat at +0.04%.",
+  "worthKnowing": [
+    "Vitalik Buterin announced Ethereum is shelving non-critical protocol upgrades to fast-track quantum-resistant consensus — a significant reprioritization of the Ethereum development roadmap.",
+    "The U.S. FDIC signed off on GENIUS Act stablecoin rules, bringing the country closer to a comprehensive federal stablecoin framework ahead of a projected 2027 implementation.",
+    "NYSE selected Clear Street as clearing broker for its tokenized stock platform built on Avalanche, stepping up competition with Nasdaq's rival tokenization initiative also targeting 2027.",
+    "Hackers demanded $80 million in Bitcoin and Monero from Nestlé following a confirmed data breach — a development likely to renew regulatory scrutiny of privacy coins."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1754056549194,
+    "btcDominancePct": 54.2991,
+    "ethDominancePct": 10.1761,
+    "fearGreedIndex": 5
+  },
+  "tags": [
+    "btc-liquidations",
+    "quantum-security",
+    "ethereum-roadmap",
+    "genius-act",
+    "tokenized-stocks",
+    "extreme-fear"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
