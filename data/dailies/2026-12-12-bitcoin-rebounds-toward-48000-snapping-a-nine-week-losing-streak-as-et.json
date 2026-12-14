@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-12T22:05:54.748Z",
+  "publishedAt": "2026-12-12",
+  "slug": "2026-12-12-bitcoin-rebounds-toward-48000-snapping-a-nine-week-losing-streak-as-et",
+  "headline": "Bitcoin rebounds toward $48,000, snapping a nine-week losing streak as ETF inflows return",
+  "summary": "Bitcoin posted its best day in weeks, rising 2.72% to nearly $48,000 and putting a potential end to a nine-week slide that had been driven largely by quantum computing fears. The catalyst was concrete: Bitcoin ETFs recorded their first weekly net inflow in six weeks — $571 million — signaling that institutional buyers stepped back in. The broader market followed BTC higher, though the Fear & Greed Index sat at an extreme-fear reading of 7, a reminder that sentiment remains deeply negative even as prices stabilize.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "QNT",
+        "name": "Quant",
+        "changePct24h": 14.15,
+        "catalyst": "No single catalyst identified; the move appears to reflect short-covering or rotation into lower-cap interoperability assets as Bitcoin's rebound lifted the broader market off recent lows.",
+        "priceUsd": 129.8,
+        "priceChange24hUsd": 18.37
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "changePct24h": -1.97,
+        "catalyst": "No specific NEAR catalyst identified; the session's worst performer likely reflects continued capital rotation away from layer-1 altcoins amid lingering risk-off sentiment and extreme fear conditions.",
+        "priceUsd": 2.51,
+        "priceChange24hUsd": -0.05
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 47997,
+        "changePct24h": 2.72,
+        "marketCapUsd": 965900475375,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1467.39,
+        "changePct24h": 1.66,
+        "marketCapUsd": 179456817448,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9998,
+        "changePct24h": 0.05,
+        "marketCapUsd": 171852297261,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9999,
+        "changePct24h": 0.02,
+        "marketCapUsd": 69744046900,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 452.03,
+        "changePct24h": 1.87,
+        "marketCapUsd": 59446375996,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7824,
+        "changePct24h": 1.25,
+        "marketCapUsd": 49877198716,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 57.62,
+        "changePct24h": 1.35,
+        "marketCapUsd": 34240481534,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.058,
+        "changePct24h": 5.52,
+        "marketCapUsd": 29688647188,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.273,
+        "changePct24h": 1.8,
+        "marketCapUsd": 25958054266,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 59.74,
+        "changePct24h": 0.31,
+        "marketCapUsd": 14190221490,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 725.14,
+        "changePct24h": 1.12,
+        "marketCapUsd": 12393764229,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.4,
+        "changePct24h": 0.8,
+        "marketCapUsd": 8645385356,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0478,
+        "changePct24h": 1.3,
+        "marketCapUsd": 7508306230,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 0.9998,
+        "changePct24h": 0,
+        "marketCapUsd": 7136242471,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 336.51,
+        "changePct24h": 2.67,
+        "marketCapUsd": 6340850313,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The week's dominant story — a nine-week Bitcoin slide fueled by quantum computing anxiety — showed its first real crack today. Bitcoin gained 2.72% to approach $48,000, and the driver was institutional money returning to ETFs. Bitcoin ETFs recorded $571 million in net inflows for the week, ending a six-week outflow streak. That kind of reversal matters: sustained ETF outflows had been one of the clearest signals that large buyers were stepping away; their return suggests at least some of that pressure has lifted.\n\nThe quantum computing narrative that weighed on markets for weeks hasn't disappeared. A prominent Bitcoin cryptographer publicly called migrating to quantum-resistant cryptography Bitcoin's \"top priority\" — a statement that validates the concern even as prices recover. The fear is that sufficiently advanced quantum computers could eventually break the cryptographic signatures that secure Bitcoin wallets, though no such threat is imminent today.\n\nCountering that, Anthony Scaramucci warned publicly that Bitcoin could fall to the low $30,000s, adding a bearish macro voice to a day that otherwise leaned positive. The Fear & Greed Index at 7 — deep in extreme fear — reflects how much damage the past nine weeks have done to sentiment. A single green day doesn't reset that.\n\nThe rest of the top 15 moved broadly in line with Bitcoin, with gains ranging from 0.31% (Hyperliquid) to 5.52% (Figure Heloc). Monero added 2.67%, Ethereum rose 1.66%, and BNB gained 1.87%. These moves look like a market lifting with its anchor rather than independent altcoin strength.",
+  "worthKnowing": [
+    "Australian crypto app Bamboo froze withdrawals, leaving $18.5 million in customer funds inaccessible — the latest in a string of platform failures that has reinforced caution around centralized services.",
+    "A prominent Bitcoin cryptographer publicly called migrating to quantum-resistant signature schemes Bitcoin's top priority, the clearest expert endorsement yet of the threat narrative that has driven weeks of selling.",
+    "Anthony Scaramucci warned in public remarks that Bitcoin's price could fall to the low $30,000s, a bearish outlook that stands in contrast to today's ETF inflow data."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1774176047386,
+    "btcDominancePct": 54.4815,
+    "ethDominancePct": 10.1231,
+    "fearGreedIndex": 7
+  },
+  "tags": [
+    "bitcoin-etf-inflows",
+    "quantum-computing-risk",
+    "btc-rebound",
+    "bamboo-withdrawal-freeze",
+    "extreme-fear"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
