@@ -2,16 +2,18 @@
 /**
  * Dependabot PR triage.
  *
- * Reads PR_NUMBER from env, classifies the update, applies labels,
- * obtains an AI risk-research summary, and then either auto-approves
- * (patch/minor) or holds (major/unknown) the PR.
+ * Reads PR_NUMBER from env, classifies the update, applies a label,
+ * obtains an optional AI risk-research summary, and holds the PR for
+ * operator review with a technical + plain-language comment.
  *
- * Fail-closed: if risk research fails for any reason the PR is held and
- * the operator is notified by email. A PR is never auto-approved without
- * a successful risk assessment.
+ * D-13: GitHub Actions never approves or merges PRs. Every Dependabot PR is
+ * held; the operator is emailed the first time a PR is triaged (re-runs on
+ * `synchronize` only update the comment, so there is one email per PR).
  *
  * Requires: GITHUB_TOKEN (via GH_TOKEN), gh CLI, nodemailer (installed
- * via the workflow's "Install triage dependencies" step).
+ * via the workflow's "Install triage dependencies" step). Secrets must be
+ * set as Dependabot secrets: Actions secrets are not passed to runs that
+ * Dependabot triggers.
  */
 
 import { execSync } from 'node:child_process';
@@ -19,6 +21,7 @@ import { writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { classifyUpdate } from './dependabot-classify.mjs';
+import { TRIAGE_MARKER, buildHoldComment, buildHoldEmail } from './dependabot-triage-message.mjs';
 
 const PR_NUMBER = process.env.PR_NUMBER;
 if (!PR_NUMBER) {
@@ -215,7 +218,7 @@ async function main() {
 
   // Find an existing triage comment so we can update it rather than append.
   const existingTriageComment = comments?.find(
-    (c) => typeof c.body === 'string' && c.body.includes('**Dependabot triage:**')
+    (c) => typeof c.body === 'string' && c.body.includes(TRIAGE_MARKER)
   );
 
   // Labels.
@@ -239,73 +242,39 @@ async function main() {
 
   applyLabel(updateType);
 
-  // Risk research (fail-closed).
+  // Risk research is informational only: every PR is held either way (D-13).
   const packageContext = buildPackageContext(title, prBody);
   console.log('[triage] Fetching risk research...');
   const riskSummary = await researchRisk(packageContext, updateType);
+  const riskFailureReason = riskSummary
+    ? undefined
+    : process.env.ANTHROPIC_API_KEY
+      ? 'the API call failed or returned an unusable response'
+      : 'ANTHROPIC_API_KEY is not set as a Dependabot secret';
+  console.log(`[triage] Risk research ${riskSummary ? 'obtained' : `unavailable (${riskFailureReason})`}.`);
 
-  if (riskSummary === null) {
-    // Research failed — hold regardless of update type and notify the operator.
-    console.log('[triage] Risk research failed — applying fail-closed hold.');
-    applyLabel('unknown'); // Overwrite to review-needed if not already set.
+  // Hold: label + comment. Never approve, never merge.
+  postOrUpdateTriageComment(
+    existingTriageComment,
+    buildHoldComment({ updateType, packageContext, riskSummary, riskFailureReason })
+  );
 
-    const reason = process.env.ANTHROPIC_API_KEY
-      ? 'Risk research API call failed or returned an unusable response.'
-      : 'ANTHROPIC_API_KEY is not configured in repository secrets.';
-
-    const holdBody = [
-      `⚠️ **Dependabot triage:** PR #${PR_NUMBER} held — risk research unavailable.`,
-      '',
-      `**Reason:** ${reason}`,
-      '',
-      'Manual review required before merging. The operator has been notified by email.',
-    ].join('\n');
-
-    postOrUpdateTriageComment(existingTriageComment, holdBody);
-
-    await sendOperatorEmail(
-      `[WCP] Dependabot PR #${PR_NUMBER} held — risk research failed`,
-      [
-        `Dependabot PR #${PR_NUMBER} could not be auto-triaged because risk research failed.`,
-        '',
-        `PR title: ${title}`,
-        `Reason: ${reason}`,
-        '',
-        `Review and approve or close the PR manually:`,
-        `https://github.com/${REPO_OWNER}/${REPO_NAME}/pull/${PR_NUMBER}`,
-      ].join('\n')
-    );
-
-    console.log('[triage] Done (held — research failed).');
-    return;
-  }
-
-  console.log('[triage] Risk research obtained.');
-  const riskSection = `\n\n---\n**Risk research (AI):** ${riskSummary}`;
-
-  // Auto-approve patch and minor; hold major / unknown for manual review.
-  if (updateType === 'patch' || updateType === 'minor') {
-    const approvalBody = `Auto-approved by dependabot-triage: **${updateType}** update. Safe to merge.${riskSection}`;
-    run(`gh pr review ${PR_NUMBER} --approve --body "${approvalBody.replace(/"/g, '\\"')}"`);
-    console.log(`[triage] Approved (${updateType}).`);
-
-    if (updateType === 'patch') {
-      try {
-        run(`gh pr merge ${PR_NUMBER} --auto --merge`);
-        console.log('[triage] Auto-merge enabled.');
-      } catch (err) {
-        console.warn(`[triage] Could not enable auto-merge: ${err instanceof Error ? err.message : String(err)}`);
-      }
-    }
+  // Email the operator once per PR: only on the first triage run.
+  if (existingTriageComment) {
+    console.log('[triage] Triage comment already existed — operator was already emailed; skipping email.');
   } else {
-    const article = updateType === 'unknown' ? 'an' : 'a';
-    const emoji = updateType === 'major' ? '🔴' : '⚠️';
-    const holdBody = `${emoji} **Dependabot triage:** This is ${article} **${updateType}** update. Manual review is required before merging.${riskSection}`;
-    postOrUpdateTriageComment(existingTriageComment, holdBody);
-    console.log(`[triage] Manual-review comment posted/updated (${updateType}).`);
+    const { subject, text } = buildHoldEmail({
+      prNumber: PR_NUMBER,
+      title,
+      updateType,
+      packageContext,
+      riskSummary,
+      prUrl: `https://github.com/${REPO_OWNER}/${REPO_NAME}/pull/${PR_NUMBER}`,
+    });
+    await sendOperatorEmail(subject, text);
   }
 
-  console.log('[triage] Done.');
+  console.log('[triage] Done (held for operator review).');
 }
 
 main().catch((err) => {
