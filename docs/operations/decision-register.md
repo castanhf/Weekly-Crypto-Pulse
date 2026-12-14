@@ -217,7 +217,7 @@ const finalOutput = {
 ## D-09 — Dependabot PR triage automation (R2.3)
 
 **Decision (WCP-224):** Dependabot PRs are triaged automatically via two GitHub Actions workflows:
-1. `dependabot-triage.yml` — triggers on PR open/reopen by `dependabot[bot]`; classifies the update as patch / minor / major; auto-approves and enables auto-merge for patches; posts a manual-review comment for major updates.
+1. `dependabot-triage.yml` — triggers on PR open/reopen by `dependabot[bot]`; classifies the update as patch / minor / major; auto-approves and enables auto-merge for patches; posts a manual-review comment for major updates. **Superseded by D-13:** the workflow no longer approves or merges anything.
 2. `dependabot-stuck-ci-watch.yml` — runs Monday 09:00 UTC; flags PRs open >7 days with non-passing CI; opens a GitHub issue with the stuck-PR report.
 
 **Companion scripts:** `scripts/dependabot-triage.mjs`, `scripts/dependabot-stuck-ci-watch.mjs` (Node.js ESM, no added npm dependencies — use `gh` CLI and `node:child_process` only).
@@ -265,3 +265,19 @@ const finalOutput = {
 **Rationale:** The content phase will restructure report generation and will touch these paths regardless. Path renames are also the bug class that caused the v2.1.3 and v2.1.4 hotfixes (a path mismatch that only manifested in production). Doing the rename once, carefully, alongside the work that already has to touch these paths is safer than doing it twice with an intermediate broken state. Doing it in isolation now adds risk for a cosmetic benefit.
 
 **Constraint:** Until the content phase consolidates these paths, do not add new code that introduces a third naming convention for the same concepts. Use `data/dailies/` for daily artifacts and `data/reports/` for weekly report JSONs, consistent with existing code.
+
+---
+
+## D-13 — GitHub Actions never approves or merges PRs (supersedes the approve/auto-merge part of D-09)
+
+**Decision (operator, 2026-12-14):** The Dependabot triage workflow does not approve pull requests and does not enable auto-merge. For every Dependabot PR it only (1) applies an update-type label, (2) posts one triage comment — technical context plus a plain-language summary, with optional AI risk research — and (3) emails the operator the first time the PR is triaged. The operator reviews and merges manually.
+
+**Rationale:** Approval by `GITHUB_TOKEN` never worked ("GitHub Actions is not permitted to approve pull requests"), so patch/minor PRs piled up unmerged while looking "handled". Enabling that repository setting would let any workflow approve PRs, and supply-chain attacks often ship as patch releases. A human merge is the control; the automation informs, it does not decide.
+
+**Implementation constraints:**
+- Workflow permissions are `contents: read` and `pull-requests: write` — no write access to code.
+- The triage job checks out the PR's **base** commit, so the script and its dependencies never come from the update being triaged. `nodemailer` is pinned to an exact version and installed with `--ignore-scripts`.
+- Runs triggered by Dependabot receive only **Dependabot secrets**. `ANTHROPIC_API_KEY`, `OPERATOR_EMAIL`, `GMAIL_USER` and `GMAIL_APP_PASSWORD` must be configured under Settings → Secrets and variables → Dependabot, or the email and AI research are skipped.
+- One email per PR: re-runs on `reopened` / `synchronize` update the existing comment (found by author `github-actions[bot]` + marker) and do not email again. If the first email fails, it is not retried; the comment and label remain.
+
+**Re-examine condition:** Reconsider auto-merge only when all of these hold: `main` requires green CI before merge, the operator email has been verified in production, and Dependabot uses a `cooldown` of at least 7 days for patch updates.
