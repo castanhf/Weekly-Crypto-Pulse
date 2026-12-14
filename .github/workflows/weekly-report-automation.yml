@@ -16,8 +16,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # No credentials persisted in .git/config: dependency install scripts
-      # (npm ci) cannot reach a write token. The push step authenticates itself.
+      # No credentials persisted in .git/config, so the token is not left on disk
+      # for later steps. (Steps that receive GITHUB_TOKEN in env still have it.)
+      # The push step authenticates explicitly.
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -68,6 +69,7 @@ jobs:
           REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for attempt in 1 2 3; do
             git pull --rebase "$REMOTE" "$GITHUB_REF_NAME" && git push "$REMOTE" "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null || true
             echo "Push attempt $attempt failed; retrying in 15 s."
             sleep 15
           done
@@ -76,10 +78,10 @@ jobs:
           # Minimal secret surface: only the default repository token is used for push.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Email the operator on any failure. This pipeline failed silently on
-      # every run from 2026-08-03 to 2026-12-07.
+      # Email the operator on any failure or timeout, so a broken pipeline is
+      # never silent.
       - name: Notify operator on failure
-        if: failure()
+        if: failure() || cancelled()
         env:
           OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}

@@ -3,8 +3,7 @@
  * Email the operator when a scheduled pipeline fails.
  *
  * Used by the `if: failure()` step of daily-pipeline.yml and
- * weekly-report-automation.yml. The weekly pipeline failed silently for four
- * months (2026-08 → 2026-12); this makes every failure visible.
+ * weekly-report-automation.yml, so a broken pipeline is never silent.
  *
  * Never fails the job itself: missing credentials or SMTP errors are logged
  * and the script exits 0, so the original failure stays the reported cause.

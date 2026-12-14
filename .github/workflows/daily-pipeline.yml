@@ -3,7 +3,7 @@ name: Daily Pipeline
 on:
   schedule:
     # 06:23 UTC every day. Off the hour on purpose: GitHub delays or drops
-    # scheduled runs at :00 under load (runs have started up to ~20 h late).
+    # scheduled runs at :00 under load.
     - cron: '23 6 * * *'
   workflow_dispatch:
     inputs:
@@ -14,7 +14,7 @@ on:
 
 permissions:
   contents: write  # commits the daily artifact
-  models: read     # GitHub Models API (primary LLM provider; retired by GitHub 2026-07-30)
+  models: read     # GitHub Models API (primary LLM provider)
 
 concurrency:
   group: daily-pipeline
@@ -23,13 +23,13 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    # Runs take 14–18 min, ~13 of them retrying the retired GitHub Models host
-    # before the Anthropic fallback. 45 min leaves room for a second LLM call.
+    # Headroom for LLM retries and provider fallback.
     timeout-minutes: 45
 
     steps:
-      # No credentials persisted in .git/config: dependency install scripts
-      # (npm ci) cannot reach a write token. The push step authenticates itself.
+      # No credentials persisted in .git/config, so the token is not left on disk
+      # for later steps. (Steps that receive GITHUB_TOKEN in env still have it.)
+      # The push step authenticates explicitly.
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -46,8 +46,7 @@ jobs:
         run: npm ci
 
       # A scheduled run that GitHub starts after midnight UTC still belongs to
-      # the previous day's 06:23 slot. Without this, 2026-12-01 was skipped
-      # (its run started 2026-12-02 01:46 UTC and produced the 12-02 daily).
+      # the previous day's 06:23 slot; target that day instead of skipping it.
       - name: Resolve target date
         id: target
         env:
@@ -56,7 +55,7 @@ jobs:
         run: |
           if [[ -n "$INPUT_DATE" ]]; then
             DATE="$INPUT_DATE"
-          elif [[ "$EVENT_NAME" == "schedule" && $(date -u +%H) -lt 6 ]]; then
+          elif [[ "$EVENT_NAME" == "schedule" && 10#$(date -u +%H) -lt 6 ]]; then
             DATE=$(date -u -d 'yesterday' +%Y-%m-%d)
           else
             DATE=$(date -u +%Y-%m-%d)
@@ -64,9 +63,13 @@ jobs:
           echo "Target date: $DATE"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
 
-      - name: Determine if today is Sunday
+      # Based on the target date, not the clock: a delayed Saturday run that
+      # starts on Sunday must not send the Sunday digest.
+      - name: Determine if the target date is a Sunday
         id: day-check
-        run: echo "is_sunday=$([ $(date +%u) -eq 7 ] && echo true || echo false)" >> $GITHUB_OUTPUT
+        env:
+          TARGET_DATE: ${{ steps.target.outputs.date }}
+        run: echo "is_sunday=$([ "$(date -u -d "$TARGET_DATE" +%u)" -eq 7 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Run daily pipeline
         env:
@@ -96,11 +99,12 @@ jobs:
 
           git commit -m "chore: add daily artifact ${COMMIT_DATE}"
 
-          # main may have moved during the ~15 min run (merges, other pipelines):
+          # main may have moved during the run (merges, other pipelines):
           # rebase onto the latest main and retry instead of losing the daily.
           REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for attempt in 1 2 3; do
             git pull --rebase "$REMOTE" "$GITHUB_REF_NAME" && git push "$REMOTE" "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null || true
             echo "Push attempt $attempt failed; retrying in 15 s."
             sleep 15
           done
@@ -115,9 +119,10 @@ jobs:
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
         run: npm run run:sunday-digest
 
-      # Email the operator on any failure, so a broken pipeline is never silent.
+      # Email the operator on any failure or timeout, so a broken pipeline is
+      # never silent.
       - name: Notify operator on failure
-        if: failure()
+        if: failure() || cancelled()
         env:
           OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
