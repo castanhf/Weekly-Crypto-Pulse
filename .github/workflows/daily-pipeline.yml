@@ -103,7 +103,7 @@ jobs:
           # rebase onto the latest main and retry instead of losing the daily.
           REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for attempt in 1 2 3; do
-            git pull --rebase "$REMOTE" "$GITHUB_REF_NAME" && git push "$REMOTE" "HEAD:$GITHUB_REF_NAME" && exit 0
+            git pull --rebase --autostash "$REMOTE" "$GITHUB_REF_NAME" && git push "$REMOTE" "HEAD:$GITHUB_REF_NAME" && exit 0
             git rebase --abort 2>/dev/null || true
             echo "Push attempt $attempt failed; retrying in 15 s."
             sleep 15
