@@ -24,6 +24,7 @@ The writer and editor pipelines (`generate-daily-report.ts`, `review-daily-repor
 - Reads `GITHUB_TOKEN` from the environment
 - Endpoint: `https://models.inference.ai.azure.com/chat/completions`
 - Supports `jsonMode` via `response_format: { type: 'json_object' }`
+- **Retired by GitHub on 2026-07-30** (the whole GitHub Models service, including the inference API). The host no longer resolves, so every call fails with `fetch failed`, is retried as transient (~13 min of backoff), then falls back to Anthropic. Every workflow step that calls the LLM must therefore receive `ANTHROPIC_API_KEY`.
 
 **Anthropic** (`lib/llm/providers/anthropic.ts`):
 - Reads `ANTHROPIC_API_KEY` from the environment

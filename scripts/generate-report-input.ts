@@ -3,7 +3,7 @@
  *
  * Fetches live market data from CoinGecko (top-15 by market cap), DeFiLlama
  * (chain TVL), Alternative.me Fear & Greed index, and RSS-aggregated news,
- * then calls the LLM client (GitHub Models primary, OpenAI fallback) to
+ * then calls the LLM client (GitHub Models primary, Anthropic fallback) to
  * produce a fresh LocalReportInput JSON written to
  * data/report-inputs/local-report-input.json.
  *
@@ -11,7 +11,7 @@
  * generate-local-report.ts runs.
  *
  * Required env vars: GITHUB_TOKEN (primary LLM provider, auto-injected by GitHub
- * Actions), OPENAI_API_KEY (fallback LLM provider, strongly recommended).
+ * Actions), ANTHROPIC_API_KEY (fallback LLM provider; required while GitHub Models is retired).
  */
 
 import dotenv from 'dotenv';
@@ -424,7 +424,7 @@ export const generateReportInput = async (publishedAt: string): Promise<void> =>
   // 3. Build wrapped news for LLM
   const wrappedNews = wrapNewsItemsForPrompt(newsItems);
 
-  // 4. Call LLM (GitHub Models primary, OpenAI fallback)
+  // 4. Call LLM (GitHub Models primary, Anthropic fallback)
   console.log('Calling LLM…');
   const llmResponse = await callLlm(
     {
@@ -434,7 +434,9 @@ export const generateReportInput = async (publishedAt: string): Promise<void> =>
         { role: 'user', content: buildUserPrompt(publishedAt, weekLabel, marketData, previousReport, wrappedNews) }
       ],
       jsonMode: true,
-      maxTokens: 4096
+      // The full weekly report JSON exceeds 4096 output tokens on Anthropic
+      // (truncated → "Unterminated string in JSON"). 12000 leaves ~3x headroom.
+      maxTokens: 12000
     },
     { primary: 'github-models', secondary: 'anthropic', requestId: `weekly-${publishedAt}` }
   );

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-13T21:24:13.647Z",
+  "publishedAt": "2026-12-13",
+  "slug": "2026-12-13-saylor-hints-at-another-bitcoin-buy-as-monero-and-hyperliquid-lead-gai",
+  "headline": "Saylor hints at another Bitcoin buy as Monero and Hyperliquid lead gains on a flat market day",
+  "summary": "Bitcoin edged up just 0.18% to $47,938, holding near recent levels while the broader market drifted on extreme fear — the Fear & Greed index sits at 7 out of 100. The day's real action was in select altcoins: Monero gained 3.89%, Hyperliquid rose 3.68%, and Uniswap led DeFi tokens higher at 4.75%, suggesting rotation into specific names even as the macro mood stays cautious. Meanwhile, Michael Saylor signaled another Bitcoin purchase is coming, and a $10 billion Tether sanctions-evasion story added fresh regulatory heat to stablecoin markets.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "UNI",
+        "name": "Uniswap",
+        "changePct24h": 4.75,
+        "catalyst": "Uniswap surged 4.75% amid broader DeFi sentiment improvement, potentially benefiting from Ethereum staking queue dynamics shifting and renewed on-chain activity. No single direct catalyst identified, but the risk-on tilt in select DeFi tokens on a flat BTC day suggests rotation into DEX tokens.",
+        "priceUsd": 4,
+        "priceChange24hUsd": 0.19
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "QNT",
+        "name": "Quant",
+        "changePct24h": -5.5,
+        "catalyst": "Quant dropped 5.50% with no specific catalyst identified; the decline may reflect continued risk-off pressure in lower-liquidity enterprise blockchain tokens as Fear & Greed remains at extreme fear levels of 7.",
+        "priceUsd": 120.67,
+        "priceChange24hUsd": -6.63
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 47938,
+        "changePct24h": 0.18,
+        "marketCapUsd": 964713871821,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1478.22,
+        "changePct24h": 0.98,
+        "marketCapUsd": 180785555017,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9995,
+        "changePct24h": -0.02,
+        "marketCapUsd": 171815205784,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": -0.02,
+        "marketCapUsd": 69714618153,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 450.41,
+        "changePct24h": -0.13,
+        "marketCapUsd": 59232589008,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7915,
+        "changePct24h": 1.28,
+        "marketCapUsd": 50454526390,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 57.98,
+        "changePct24h": 0.76,
+        "marketCapUsd": 34458829664,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.063,
+        "changePct24h": 0.74,
+        "marketCapUsd": 29820953303,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2764,
+        "changePct24h": 1.41,
+        "marketCapUsd": 26277718330,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 61.86,
+        "changePct24h": 3.68,
+        "marketCapUsd": 14693832834,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 729.33,
+        "changePct24h": 0.7,
+        "marketCapUsd": 12467077153,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.7,
+        "changePct24h": 3.36,
+        "marketCapUsd": 8923402711,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0481,
+        "changePct24h": 1.02,
+        "marketCapUsd": 7560828814,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 0.9999,
+        "changePct24h": -0.01,
+        "marketCapUsd": 7138952745,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 349.61,
+        "changePct24h": 3.89,
+        "marketCapUsd": 6587870305,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Bitcoin barely moved today — up 0.18% to $47,938 — and the broader market reflected that stillness. With the Fear & Greed index at 7 (Extreme Fear), the dominant mood is caution, not conviction. The session's modest gains in select altcoins look less like a trend and more like rotation: traders moved into specific names — Monero up 3.89%, Hyperliquid up 3.68%, Uniswap up 4.75% — while Bitcoin and BNB sat flat or slightly negative.\n\nThe most consequential news of the day came from two directions. First, Michael Saylor signaled that Strategy is preparing another Bitcoin purchase, following a quarter in which the firm's preferred share buybacks exceeded $2 billion. That kind of institutional demand signal has historically helped anchor BTC near key price levels, and $48,000 appears to be functioning as one now.\n\nSecond, a Financial Times report detailed how sanctioned Russian firm A7 allegedly used Tether's USDT to convert $10 billion in cash — a story that puts fresh regulatory pressure on stablecoin issuers. Tether's compliance posture has faced scrutiny before, but a $10 billion sanctions-evasion allegation is a different order of magnitude.\n\nEthereum's 0.98% gain came despite a bearish on-chain signal: the validator exit queue now has a 25-day wait, meaning more stakers are trying to leave than enter. That dynamic did not stop ETH from outpacing BTC on the day, but it is worth watching as a measure of staker conviction.",
+  "worthKnowing": [
+    "A Bitcoin cryptographer publicly urged the network to prioritize quantum-resistant signature schemes, calling it Bitcoin's top security priority — a debate that has gained urgency as quantum computing research advances.",
+    "Solana-based protocol Hylo was exploited for $9.86 million and is offering a 10% bounty for the return of funds, adding to a string of DeFi security incidents on the network.",
+    "Ethereum's validator exit queue now carries a 25-day wait — longer than the entry queue — indicating net staker withdrawals, an on-chain signal that has historically preceded periods of ETH price softness."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1742047594806,
+    "btcDominancePct": 55.2348,
+    "ethDominancePct": 10.3515,
+    "fearGreedIndex": 7
+  },
+  "tags": [
+    "bitcoin-institutional",
+    "strategy-saylor",
+    "tether-sanctions",
+    "uniswap-defi",
+    "ethereum-staking",
+    "solana-exploit"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
