@@ -30,8 +30,11 @@ jobs:
       - name: Research and generate weekly report input
         run: npm run generate:report-input
         env:
-          # GITHUB_TOKEN is auto-injected by Actions — no extra secrets needed.
+          # GitHub Models (primary) was retired by GitHub on 2026-07-30, so every
+          # call falls back to Anthropic. Without this key the job fails, as it
+          # has on every scheduled run since 2026-08-03. Same as daily-pipeline.yml.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Generate weekly report artifact
         run: npm run generate:local-report
