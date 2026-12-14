@@ -2,8 +2,9 @@ name: Weekly report automation
 
 on:
   schedule:
-    # Runs every Monday at 06:00 UTC.
-    - cron: '0 6 * * 1'
+    # Every Monday at 06:23 UTC. Off the hour on purpose: GitHub delays or
+    # drops scheduled runs at :00 under load.
+    - cron: '23 6 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -15,8 +16,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # No credentials persisted in .git/config: dependency install scripts
+      # (npm ci) cannot reach a write token. The push step authenticates itself.
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
@@ -57,7 +62,30 @@ jobs:
           fi
 
           git commit -m "chore: add weekly report artifact $(date +%Y-%m-%d)"
-          git push
+
+          # main may have moved during the run (daily pipeline, merges):
+          # rebase onto the latest main and retry instead of losing the report.
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3; do
+            git pull --rebase "$REMOTE" "$GITHUB_REF_NAME" && git push "$REMOTE" "HEAD:$GITHUB_REF_NAME" && exit 0
+            echo "Push attempt $attempt failed; retrying in 15 s."
+            sleep 15
+          done
+          exit 1
         env:
           # Minimal secret surface: only the default repository token is used for push.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Email the operator on any failure. This pipeline failed silently on
+      # every run from 2026-08-03 to 2026-12-07.
+      - name: Notify operator on failure
+        if: failure()
+        env:
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PIPELINE_NAME: Weekly report automation
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          npm install --no-save --ignore-scripts nodemailer@10.6.4 || true
+          node scripts/notify-pipeline-failure.mjs

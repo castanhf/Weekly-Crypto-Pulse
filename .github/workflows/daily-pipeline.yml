@@ -2,7 +2,9 @@ name: Daily Pipeline
 
 on:
   schedule:
-    - cron: '0 6 * * *'  # 06:00 UTC every day
+    # 06:23 UTC every day. Off the hour on purpose: GitHub delays or drops
+    # scheduled runs at :00 under load (runs have started up to ~20 h late).
+    - cron: '23 6 * * *'
   workflow_dispatch:
     inputs:
       target_date:
@@ -12,7 +14,7 @@ on:
 
 permissions:
   contents: write  # commits the daily artifact
-  models: read     # GitHub Models API (primary LLM provider)
+  models: read     # GitHub Models API (primary LLM provider; retired by GitHub 2026-07-30)
 
 concurrency:
   group: daily-pipeline
@@ -21,14 +23,18 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Runs take 14–18 min, ~13 of them retrying the retired GitHub Models host
+    # before the Anthropic fallback. 45 min leaves room for a second LLM call.
+    timeout-minutes: 45
 
     steps:
+      # No credentials persisted in .git/config: dependency install scripts
+      # (npm ci) cannot reach a write token. The push step authenticates itself.
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 1
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
@@ -38,6 +44,25 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # A scheduled run that GitHub starts after midnight UTC still belongs to
+      # the previous day's 06:23 slot. Without this, 2026-12-01 was skipped
+      # (its run started 2026-12-02 01:46 UTC and produced the 12-02 daily).
+      - name: Resolve target date
+        id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DATE: ${{ inputs.target_date }}
+        run: |
+          if [[ -n "$INPUT_DATE" ]]; then
+            DATE="$INPUT_DATE"
+          elif [[ "$EVENT_NAME" == "schedule" && $(date -u +%H) -lt 6 ]]; then
+            DATE=$(date -u -d 'yesterday' +%Y-%m-%d)
+          else
+            DATE=$(date -u +%Y-%m-%d)
+          fi
+          echo "Target date: $DATE"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
 
       - name: Determine if today is Sunday
         id: day-check
@@ -49,13 +74,16 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
-          DAILY_TARGET_DATE: ${{ inputs.target_date }}
+          DAILY_TARGET_DATE: ${{ steps.target.outputs.date }}
         run: npm run run:daily-pipeline
 
       - name: Validate daily artifacts
         run: npm run validate:daily-artifacts
 
       - name: Commit and push artifact
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_DATE: ${{ steps.target.outputs.date }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -66,12 +94,17 @@ jobs:
             exit 0
           fi
 
-          DATE_LABEL="${{ inputs.target_date }}"
-          COMMIT_DATE="${DATE_LABEL:-$(date +%Y-%m-%d)}"
           git commit -m "chore: add daily artifact ${COMMIT_DATE}"
-          git push
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          # main may have moved during the ~15 min run (merges, other pipelines):
+          # rebase onto the latest main and retry instead of losing the daily.
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3; do
+            git pull --rebase "$REMOTE" "$GITHUB_REF_NAME" && git push "$REMOTE" "HEAD:$GITHUB_REF_NAME" && exit 0
+            echo "Push attempt $attempt failed; retrying in 15 s."
+            sleep 15
+          done
+          exit 1
 
       - name: Run Sunday digest (Sundays only)
         if: steps.day-check.outputs.is_sunday == 'true'
@@ -81,3 +114,17 @@ jobs:
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
         run: npm run run:sunday-digest
+
+      # Email the operator on any failure, so a broken pipeline is never silent.
+      - name: Notify operator on failure
+        if: failure()
+        env:
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PIPELINE_NAME: Daily Pipeline
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TARGET_DATE: ${{ steps.target.outputs.date }}
+        run: |
+          npm install --no-save --ignore-scripts nodemailer@10.6.4 || true
+          node scripts/notify-pipeline-failure.mjs
