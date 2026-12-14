@@ -5,8 +5,11 @@ import { describe, expect, it } from 'vitest';
 import * as message from './dependabot-triage-message.mjs';
 
 type UpdateType = 'patch' | 'minor' | 'major' | 'unknown';
-const { TRIAGE_MARKER, buildHoldComment, buildHoldEmail, plainLanguageFor } = message as {
+type RestComment = { id: number; body?: string | null; user?: { login?: string } | null };
+const { TRIAGE_MARKER, TRIAGE_AUTHOR, findTriageComment, buildHoldComment, buildHoldEmail, plainLanguageFor } = message as {
   TRIAGE_MARKER: string;
+  TRIAGE_AUTHOR: string;
+  findTriageComment: (c: RestComment[]) => RestComment | undefined;
   plainLanguageFor: (t: UpdateType) => string;
   buildHoldComment: (i: {
     updateType: UpdateType;
@@ -25,6 +28,32 @@ const { TRIAGE_MARKER, buildHoldComment, buildHoldEmail, plainLanguageFor } = me
 };
 
 const TYPES: UpdateType[] = ['patch', 'minor', 'major', 'unknown'];
+
+describe('findTriageComment (REST API shape, numeric id)', () => {
+  const bot = { login: TRIAGE_AUTHOR };
+  it('returns the Actions-bot comment that carries the marker', () => {
+    const found = findTriageComment([
+      { id: 1, body: 'Labels missing', user: { login: 'dependabot[bot]' } },
+      { id: 2, body: `⚠️ ${TRIAGE_MARKER} held`, user: bot },
+    ]);
+    expect(found?.id).toBe(2);
+  });
+  it('ignores a marker comment written by anyone else (public repo)', () => {
+    expect(findTriageComment([{ id: 3, body: `${TRIAGE_MARKER} spoof`, user: { login: 'someone' } }])).toBeUndefined();
+  });
+  it('ignores bot comments without the marker and malformed entries', () => {
+    expect(
+      findTriageComment([
+        { id: 4, body: 'other bot note', user: bot },
+        { id: 5, body: null, user: bot },
+        { id: 6, body: TRIAGE_MARKER, user: null },
+      ])
+    ).toBeUndefined();
+  });
+  it('returns undefined for an empty list', () => {
+    expect(findTriageComment([])).toBeUndefined();
+  });
+});
 
 describe('buildHoldComment (D-13: hold every PR)', () => {
   it.each(TYPES)('holds a %s update and never claims approval', (updateType) => {

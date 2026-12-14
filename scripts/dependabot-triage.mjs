@@ -21,7 +21,7 @@ import { writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { classifyUpdate } from './dependabot-classify.mjs';
-import { TRIAGE_MARKER, buildHoldComment, buildHoldEmail } from './dependabot-triage-message.mjs';
+import { buildHoldComment, buildHoldEmail, findTriageComment } from './dependabot-triage-message.mjs';
 
 const PR_NUMBER = process.env.PR_NUMBER;
 if (!PR_NUMBER) {
@@ -55,17 +55,17 @@ function ghApiJson(method, endpoint, payload) {
 
 /**
  * Post a new comment or update the existing triage comment in-place.
- * Idempotent: on repeated triage runs (synchronize / check_suite re-trigger)
- * the comment is edited rather than a new one appended.
+ * Idempotent: on repeated triage runs (reopened / synchronize) the comment
+ * is edited rather than a new one appended.
  *
- * @param {{ databaseId: number } | undefined} existingComment
+ * @param {{ id: number } | undefined} existingComment  REST API comment (numeric id)
  * @param {string} body
  */
 function postOrUpdateTriageComment(existingComment, body) {
   if (existingComment) {
     ghApiJson(
       'PATCH',
-      `/repos/${REPO_OWNER}/${REPO_NAME}/issues/comments/${existingComment.databaseId}`,
+      `/repos/${REPO_OWNER}/${REPO_NAME}/issues/comments/${existingComment.id}`,
       { body }
     );
     console.log('[triage] Updated existing triage comment.');
@@ -207,19 +207,21 @@ async function main() {
     title: string;
     headRefName: string;
     body: string;
-    comments: Array<{body: string; databaseId: number}>;
-  }} */ (runJson(`gh pr view ${PR_NUMBER} --json title,headRefName,body,comments`));
+  }} */ (runJson(`gh pr view ${PR_NUMBER} --json title,headRefName,body`));
 
-  const { title, body: prBody, comments } = pr;
+  const { title, body: prBody } = pr;
+  // REST API, not `gh pr view --json comments`: only the REST list returns the
+  // numeric comment id needed to PATCH the comment. --slurp merges pages.
+  const comments = /** @type {Array<Array<{ id: number; body?: string; user?: { login?: string } }>>} */ (
+    runJson(`gh api --paginate --slurp repos/${REPO_OWNER}/${REPO_NAME}/issues/${PR_NUMBER}/comments`)
+  ).flat();
   console.log(`[triage] PR #${PR_NUMBER}: "${title}"`);
 
   const updateType = classifyUpdate(title, prBody);
   console.log(`[triage] Detected update type: ${updateType}`);
 
   // Find an existing triage comment so we can update it rather than append.
-  const existingTriageComment = comments?.find(
-    (c) => typeof c.body === 'string' && c.body.includes(TRIAGE_MARKER)
-  );
+  const existingTriageComment = findTriageComment(comments);
 
   // Labels.
   const LABEL_CONFIGS = {

@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   triage:
-    if: github.actor == 'dependabot[bot]'
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -37,7 +37,7 @@ jobs:
           node-version: '20'
 
       - name: Install triage dependencies
-        run: npm install --no-save --ignore-scripts nodemailer@10.6.7
+        run: npm install --no-save --ignore-scripts nodemailer@10.6.4
 
       - name: Run triage script
         env:

@@ -9,6 +9,28 @@
 /** Marker used to find the triage comment on re-runs (keep stable). */
 export const TRIAGE_MARKER = '**Dependabot triage:**';
 
+/** Login of the account that posts as GITHUB_TOKEN in Actions (REST API form). */
+export const TRIAGE_AUTHOR = 'github-actions[bot]';
+
+/**
+ * Find the triage comment posted by a previous run.
+ * Input is the REST API list (`GET /repos/{o}/{r}/issues/{n}/comments`), which
+ * returns a numeric `id`. Only comments by the Actions bot count: in a public
+ * repo anyone can post a comment containing the marker text.
+ *
+ * @param {Array<{ id: number; body?: string | null; user?: { login?: string } | null }>} comments
+ * @returns {{ id: number } | undefined}
+ */
+export function findTriageComment(comments) {
+  return (comments ?? []).find(
+    (c) =>
+      typeof c?.id === 'number' &&
+      c.user?.login === TRIAGE_AUTHOR &&
+      typeof c.body === 'string' &&
+      c.body.includes(TRIAGE_MARKER)
+  );
+}
+
 /** @type {Record<UpdateType, string>} */
 const PLAIN_LANGUAGE = {
   patch: 'Small bug-fix update. Usually safe: check that CI is green, then merge.',

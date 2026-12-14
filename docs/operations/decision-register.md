@@ -278,6 +278,6 @@ const finalOutput = {
 - Workflow permissions are `contents: read` and `pull-requests: write` — no write access to code.
 - The triage job checks out the PR's **base** commit, so the script and its dependencies never come from the update being triaged. `nodemailer` is pinned to an exact version and installed with `--ignore-scripts`.
 - Runs triggered by Dependabot receive only **Dependabot secrets**. `ANTHROPIC_API_KEY`, `OPERATOR_EMAIL`, `GMAIL_USER` and `GMAIL_APP_PASSWORD` must be configured under Settings → Secrets and variables → Dependabot, or the email and AI research are skipped.
-- One email per PR: re-runs on `synchronize` update the existing comment and do not email again.
+- One email per PR: re-runs on `reopened` / `synchronize` update the existing comment (found by author `github-actions[bot]` + marker) and do not email again. If the first email fails, it is not retried; the comment and label remain.
 
 **Re-examine condition:** Reconsider auto-merge only when all of these hold: `main` requires green CI before merge, the operator email has been verified in production, and Dependabot uses a `cooldown` of at least 7 days for patch updates.
