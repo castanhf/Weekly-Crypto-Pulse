@@ -305,7 +305,7 @@ const finalOutput = {
 ## D-15 — Exceptions to the release-branch flow: Dependabot and hotfixes
 
 **Decision (operator, 2026-12-15):** Normal work follows the release-branch flow in `CLAUDE.md` (`WCP-###` → `release/rX.Y.Z` → operator-reviewed PR to `main`). There are two exceptions, and both open PRs straight to `main`:
-1. **Dependabot PRs.** Dependabot targets `main`. Triage follows D-13: label, comment and email. The operator merges, or an agent may merge after the operator says yes.
+1. **Dependabot PRs.** Dependabot targets `main`. Triage follows D-13: label, comment and email. The operator reviews and merges manually (D-13).
 2. **Hotfixes.** An urgent fix that cannot wait for the current release. Examples: a critical security advisory, production down, a pipeline that stopped publishing.
 
 **Hotfix rules:**
