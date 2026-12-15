@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-11-29T15:33:55.250Z",
+  "publishedAt": "2026-11-29",
+  "slug": "2026-11-29-tethers-russian-stakeholder-exposed-as-fear-greed-hits-11-cryptos-most",
+  "headline": "Tether's Russian stakeholder exposed as Fear & Greed hits 11 — crypto's most fearful reading in months",
+  "summary": "A Financial Times investigation revealed a Russian venture capitalist as a multibillion-dollar stakeholder in Tether, the stablecoin that underpins much of the crypto market's daily trading volume. That news landed on an already-fragile market: the Fear & Greed Index sits at 11 out of 100, deep in 'Extreme Fear' territory. Bitcoin held relatively steady at $59,850, up less than 1%, while the broader market drifted on thin volume. The day's other major story is WLFI's continued collapse — the Trump-backed project hit a new record low as insider governance concerns deepened.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "changePct24h": 4.42,
+        "catalyst": "Figure Heloc led the day with a 4.42% gain, likely carried by the Bank of Japan's announcement that it is actively exploring stablecoin and tokenized asset integration into traditional banking — a significant institutional signal for the tokenized real-world asset sector where Figure Heloc operates.",
+        "priceUsd": 1.056,
+        "priceChange24hUsd": 0.05
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "M",
+        "name": "MemeCore",
+        "changePct24h": -3.43,
+        "catalyst": "MemeCore fell 3.43% with no specific catalyst identified — the decline fits the broader pattern of speculative altcoins selling off as the Fear & Greed Index sits at 11 and WLFI's ongoing collapse weighs on sentiment toward high-risk crypto projects.",
+        "priceUsd": 0.723553,
+        "priceChange24hUsd": -0.02
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 59850,
+        "changePct24h": 0.87,
+        "marketCapUsd": 1204249157052,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1656.8,
+        "changePct24h": 0.49,
+        "marketCapUsd": 202598735570,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9994,
+        "changePct24h": -0.01,
+        "marketCapUsd": 173589558876,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 552,
+        "changePct24h": -0.02,
+        "marketCapUsd": 72597697965,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": -0.01,
+        "marketCapUsd": 69513630521,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.945,
+        "changePct24h": 0.46,
+        "marketCapUsd": 60028489997,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 71.96,
+        "changePct24h": 1.87,
+        "marketCapUsd": 42646879337,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.056,
+        "changePct24h": 4.42,
+        "marketCapUsd": 28986379242,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2996,
+        "changePct24h": -0.17,
+        "marketCapUsd": 28486833467,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 64.51,
+        "changePct24h": 2.64,
+        "marketCapUsd": 15334497822,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 734.87,
+        "changePct24h": 1.39,
+        "marketCapUsd": 12546281955,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0579,
+        "changePct24h": 2.54,
+        "marketCapUsd": 9093746141,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.16,
+        "changePct24h": 0.97,
+        "marketCapUsd": 8428584992,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 423.03,
+        "changePct24h": -1.8,
+        "marketCapUsd": 7968930008,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "WBT",
+        "name": "WhiteBIT Coin",
+        "priceUsd": 60.27,
+        "changePct24h": 1.01,
+        "marketCapUsd": 7149042987,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The day's dominant story was not price action — it was Tether. A Financial Times investigation identified a Russian venture capitalist as a multibillion-dollar stakeholder in Tether (USDT), the stablecoin that handles more daily trading volume than Bitcoin. Tether's ownership structure has long been opaque, and this disclosure adds a new layer of regulatory and counterparty risk to an asset that functions as the market's primary dollar substitute. The news did not trigger an immediate USDT depeg — it held at $0.9994 — but it reinforced the anxiety already visible in the Fear & Greed Index reading of 11, which sits in 'Extreme Fear' territory.\n\nBitcoin edged up 0.87% to $59,850, a move too small to signal conviction in either direction. Solana gained 1.87% and Hyperliquid rose 2.64%, both outperforming the large caps, though neither move had a clear single catalyst — likely technical buying on a day when most assets held their ground. Monero fell 1.80%, the sharpest decline among top-15 assets, with no specific news driving the drop.\n\nThe Bank of Japan's public exploration of stablecoin and tokenized asset integration into traditional banking provided a counterweight to the Tether news — institutional interest in tokenized finance from a G7 central bank is a meaningful signal, and it likely contributed to Figure Heloc's outperformance. WLFI continued its collapse to a new record low, deepening concerns about governance after the Trump-backed project used funds to prop up a loan on a protocol co-founded by its own CTO.",
+  "worthKnowing": [
+    "A Financial Times report identified a Russian venture capitalist as a multibillion-dollar stakeholder in Tether, raising fresh questions about the stablecoin's ownership and regulatory exposure.",
+    "WLFI hit a new record low as the Trump-backed crypto project used its own funds to support a loan on a protocol with direct insider ties — the project had already fallen roughly 50% in the prior session.",
+    "A DeFi exploit on BNB Chain drained $5.71 million in USDT from Pots Money IBS, adding to a growing list of security incidents on the network.",
+    "Latvia's central bank publicly opposed national Bitcoin reserve proposals and expressed caution on tokenization, reflecting continued resistance to crypto adoption at the European sovereign level."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 2081122118913,
+    "btcDominancePct": 57.8238,
+    "ethDominancePct": 9.7209,
+    "fearGreedIndex": 11
+  },
+  "tags": [
+    "tether-ownership",
+    "wlfi-collapse",
+    "bank-of-japan-tokenization",
+    "bnb-chain-exploit",
+    "extreme-fear",
+    "tokenized-real-world-assets"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}

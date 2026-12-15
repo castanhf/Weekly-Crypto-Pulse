@@ -2,50 +2,97 @@ name: Weekly report automation
 
 on:
   schedule:
-    # Runs every Monday at 06:00 UTC.
-    - cron: '0 6 * * 1'
+    # Backup only. The Vercel Cron Job (vercel.json) starts this workflow on
+    # Mondays at 06:00 UTC via workflow_dispatch (D-14), because GitHub delays
+    # scheduled runs by hours under load. If that run already published the
+    # week, this one skips itself (see the guard step).
+    - cron: '23 6 * * 1'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Generate even if this week already has a report'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   models: read
+
+concurrency:
+  group: weekly-report-automation
+  cancel-in-progress: false  # queue a second run so its guard sees the first one's report
 
 jobs:
   generate-and-commit-report:
     runs-on: ubuntu-latest
 
     steps:
+      # No credentials persisted in .git/config, so the token is not left on disk
+      # for later steps. (Steps that receive GITHUB_TOKEN in env still have it.)
+      # The push step authenticates explicitly.
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Only the first run of the week publishes: the Vercel Cron Job and this
+      # workflow's delayed schedule can both start one. Checks the latest main,
+      # not the commit this run started from. force=true always runs.
+      - name: Skip if this week's report already exists
+        id: guard
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          SKIP=false
+          if [[ "$FORCE" != "true" ]]; then
+            # Reports are named after the Monday (UTC) of their week.
+            MONDAY=$(date -u -d "-$(( $(date -u +%u) - 1 )) days" +%Y-%m-%d)
+            git fetch --quiet --depth=1 origin "$GITHUB_REF_NAME"
+            if git ls-tree --name-only FETCH_HEAD data/reports/ | grep -q "^data/reports/${MONDAY}-"; then
+              echo "Report for the week of $MONDAY already exists on $GITHUB_REF_NAME; skipping this run."
+              SKIP=true
+            fi
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020  # v7.0.0
         with:
           node-version: '20'
           cache: npm
 
       - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
         run: npm ci
 
       - name: Research and generate weekly report input
+        if: steps.guard.outputs.skip != 'true'
         run: npm run generate:report-input
         env:
-          # GITHUB_TOKEN is auto-injected by Actions — no extra secrets needed.
+          # GitHub Models (primary) has been retired by GitHub, so every call
+          # falls back to Anthropic, which needs this key. Same as daily-pipeline.yml.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Generate weekly report artifact
+        if: steps.guard.outputs.skip != 'true'
         run: npm run generate:local-report
         env:
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
 
       - name: Validate generated report artifacts
+        if: steps.guard.outputs.skip != 'true'
         run: npm run validate:reports
 
       - name: Sync premium artifacts
+        if: steps.guard.outputs.skip != 'true'
         run: npm run generate:premium
 
       - name: Commit artifact updates
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -57,7 +104,31 @@ jobs:
           fi
 
           git commit -m "chore: add weekly report artifact $(date +%Y-%m-%d)"
-          git push
+
+          # main may have moved during the run (daily pipeline, merges):
+          # rebase onto the latest main and retry instead of losing the report.
+          REMOTE="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash "$REMOTE" "$GITHUB_REF_NAME" && git push "$REMOTE" "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed; retrying in 15 s."
+            sleep 15
+          done
+          exit 1
         env:
           # Minimal secret surface: only the default repository token is used for push.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Email the operator on any failure or timeout, so a broken pipeline is
+      # never silent.
+      - name: Notify operator on failure
+        if: failure() || cancelled()
+        env:
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PIPELINE_NAME: Weekly report automation
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          npm install --no-save --ignore-scripts nodemailer@10.6.4 || true
+          node scripts/notify-pipeline-failure.mjs

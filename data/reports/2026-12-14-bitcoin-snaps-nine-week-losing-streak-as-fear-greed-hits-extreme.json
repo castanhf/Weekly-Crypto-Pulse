@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "weekly@1.3",
+  "generatedAt": "2026-12-14T06:00:00.000Z",
+  "report": {
+    "metadata": {
+      "title": "Weekly Crypto Pulse: Bitcoin snaps nine-week losing streak as Fear & Greed hits extreme fear",
+      "slug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme",
+      "publishedAt": "2026-12-14",
+      "weekLabel": "Week of Dec 14, 2026",
+      "summary": "The total cryptocurrency market capitalization fell to $1.729 trillion this week, down sharply from $2.316 trillion in late July, as Bitcoin traded around $46,313 and the Fear & Greed Index collapsed to 6 — deep in extreme fear territory. Bitcoin technically ended a nine-week losing streak after bouncing from recent lows, though analysts caution that historical precedent suggests a full recovery could take months. Regulatory momentum continued with the OCC opening a stablecoin issuer application window ahead of the GENIUS Act deadline, while a Kremlin-backed entity's reported $10.4 billion USDT usage and the BitMart liquidation added to a week of elevated risk-off sentiment.",
+      "tags": [
+        "crypto",
+        "weekly",
+        "bitcoin",
+        "regulation",
+        "risk-off"
+      ]
+    },
+    "regime": "risk-off",
+    "marketSnapshot": {
+      "totalMarketCapUsd": 1729183383754.3408,
+      "btcDominancePct": 53.99,
+      "ethDominancePct": 10.07,
+      "fearGreedIndex": 6
+    },
+    "movers": [
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "changePct7d": 10.74,
+        "catalyst": "Monero surged 10.74% to $354 this week, bucking the broader market selloff. The move likely reflects renewed interest in privacy-preserving assets amid heightened scrutiny of Tether wallet freezes and geopolitical stablecoin usage, with Monero's censorship-resistance narrative gaining renewed attention."
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "changePct7d": 6.57,
+        "catalyst": "LEO Token gained 6.57% to $10, outperforming the market in a week when most large-caps declined. The token's exchange-utility backing and relatively low beta to broader crypto sentiment appear to have attracted defensive positioning."
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "changePct7d": 6.25,
+        "catalyst": "Hyperliquid rose 6.25% to $62, continuing to attract attention as a decentralized perpetuals venue. Elevated volatility across crypto markets tends to drive trading volume to on-chain derivatives platforms, which may have supported HYPE's token price this week."
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "changePct7d": -10.65,
+        "catalyst": "Zcash fell 10.65% to $660, making it the week's worst performer among large-caps. No single catalyst was identified in the provided news flow; the decline may reflect profit-taking after prior privacy-coin strength and thin liquidity amplifying selling pressure."
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "changePct7d": -5.29,
+        "catalyst": "Solana dropped 5.29% to $56, underperforming Bitcoin and Ethereum as risk appetite deteriorated broadly. The asset has shed significant ground since the market's July highs, with its market cap falling to $33.5 billion, reflecting the broader rotation away from higher-beta layer-one assets."
+      },
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "changePct7d": -2.34,
+        "catalyst": "Bitcoin fell 2.34% to $46,313, though the week technically ended a nine-week consecutive losing streak after a brief bounce from lows. Strategy's purchase of an additional 500 BTC for approximately $24 million provided a marginal demand signal, but bond market pressure and a Fear & Greed reading of 6 kept sentiment deeply negative."
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "changePct7d": -1.53,
+        "catalyst": "Ethereum declined 1.53% to $1,420, outperforming Bitcoin on a relative basis in a week when the network's upcoming Glamsterdam upgrade and Bitmine's purchase of an additional 7,578 ETH provided modest fundamental support against the broader risk-off tide."
+      }
+    ],
+    "sections": [
+      {
+        "id": "macro",
+        "heading": "Bond market pressure and extreme fear weigh on risk assets heading into year-end",
+        "body": "The macro backdrop this week was unambiguously hostile to risk assets. A CoinDesk analysis flagged that bond markets are sending a warning signal that risk assets — including crypto — may not welcome, with rising yields compressing the relative appeal of speculative positions. The Fear & Greed Index's collapse to 6 out of 100 represents one of the most extreme readings on record, suggesting that retail sentiment has capitulated significantly from the cautious optimism that characterized the market as recently as late July.\n\nTotal crypto market capitalization has contracted from $2.316 trillion in late July to $1.729 trillion as of this week — a drawdown of roughly 25% over approximately five months. Bitcoin's dominance has also declined from 56.44% to 53.99% over the same period, though it remains the relative safe haven within the asset class. Ethereum's dominance has held relatively steady at around 10%, suggesting that the rotation away from higher-beta altcoins has been more severe than the ETH-BTC relative move implies.\n\nOn the regulatory front, the week brought a notable development: the Office of the Comptroller of the Currency opened a formal application window for stablecoin issuers ahead of the GENIUS Act's implementation, with the OCC urging rapid action given a holiday-period deadline. This represents a meaningful step toward a federally chartered stablecoin regime in the United States, though the near-term market impact was muted given the prevailing risk-off environment.\n\nA geopolitically significant story also emerged, with reports that a Kremlin-backed entity called A7 processed $10.4 billion in Tether USDT to facilitate Russian import payments, underscoring the degree to which dollar-denominated stablecoins have become embedded in sanctioned-economy trade flows. Separately, Tether disclosed it froze more than 3,800 wallets in 2026, bringing its total frozen USDT to $7.2 billion — a figure that simultaneously demonstrates Tether's compliance posture and raises questions about the censorship-resistance assumptions underpinning the broader stablecoin market.",
+        "highlights": [
+          "The Fear & Greed Index reached 6 out of 100, one of the most extreme fear readings on record, indicating deep retail capitulation.",
+          "Total crypto market cap has contracted approximately 25% from $2.316 trillion in late July to $1.729 trillion, reflecting sustained macro pressure.",
+          "The OCC opened a stablecoin issuer application window ahead of the GENIUS Act, marking a concrete step toward a U.S. federal stablecoin licensing regime.",
+          "Reports of $10.4 billion in USDT flowing through a Kremlin-backed entity highlight the geopolitical complexity of stablecoin regulation and enforcement."
+        ]
+      },
+      {
+        "id": "btc-eth",
+        "heading": "Bitcoin ends nine-week losing streak at $46,313 while Ethereum holds above $1,400 ahead of Glamsterdam",
+        "body": "Bitcoin's nine-week consecutive losing streak technically came to an end this week, though the bounce was fragile. The asset traded around $46,313 after slipping below $47,000 during the week, with a brief dip toward $46,000 as a promising session for equities reversed sharply. Historical analysis cited in the news flow suggests that recoveries from prolonged losing streaks of this nature can take months to fully materialize, tempering any near-term optimism about the streak's end.\n\nMichael Saylor's Strategy continued its systematic accumulation, purchasing an additional 500 BTC for approximately $24 million — a relatively modest tranche by the firm's historical standards, suggesting either capital discipline or a deliberate averaging strategy at current price levels. A separate report noted that a Bitcoin whale moved $186 million from wallets dormant for six years, a development that historically attracts attention as a potential supply overhang signal, though the destination and intent of such moves are rarely deterministic for price.\n\nEthereum at $1,420 is trading at levels not seen since the early phases of the current cycle, having shed significant ground from its July highs. The relative outperformance versus Bitcoin this week — a decline of 1.53% versus BTC's 2.34% — may partly reflect anticipation around the Glamsterdam network upgrade, which is scheduled to undergo testing in the coming week. Bitmine's continued accumulation of ETH, adding 7,578 tokens and repurchasing $121 million in shares, represents one of the more concrete institutional demand signals for Ethereum at current prices.\n\nKraken's launch of on-chain USDC loans backed by Bitcoin is a notable product development, extending the DeFi-style borrowing model into a regulated exchange context. This type of infrastructure — allowing holders to access liquidity without selling their BTC — could become increasingly relevant if the market remains range-bound or in recovery mode for an extended period, as it reduces the forced-selling pressure that can accompany prolonged drawdowns.",
+        "highlights": [
+          "Bitcoin ended a nine-week losing streak but remains fragile near $46,313, with historical patterns suggesting a full recovery could take several months.",
+          "Strategy added 500 BTC for approximately $24 million, maintaining its accumulation posture but at a notably smaller tranche than prior purchases.",
+          "Ethereum's Glamsterdam upgrade testing is scheduled for the coming week, providing a near-term technical catalyst for the network.",
+          "Kraken's launch of on-chain USDC loans backed by Bitcoin introduces regulated exchange infrastructure that could reduce forced-selling pressure during prolonged drawdowns."
+        ]
+      },
+      {
+        "id": "outlook",
+        "heading": "Extreme fear, macro headwinds, and regulatory milestones define a complex year-end setup",
+        "body": "The market enters the final weeks of 2026 in a deeply oversold sentiment condition, with the Fear & Greed Index at 6 representing a level that has historically preceded mean-reversion bounces — though the timing and magnitude of such recoveries are highly variable. The key question for the near term is whether the bond market pressure flagged this week will intensify or stabilize, as rising yields in traditional markets have been a consistent headwind for risk assets throughout this drawdown cycle.\n\nThe regulatory calendar provides both a potential catalyst and a source of uncertainty. The OCC's stablecoin application window creates a concrete near-term deadline that could drive institutional attention back to the crypto sector, particularly if major financial institutions move to secure federal stablecoin charters. The GENIUS Act's implementation framework, once operational, would represent the most significant structural change to the U.S. crypto regulatory landscape in years, and markets may begin to price this in ahead of any formal announcements.\n\nOn the risk side, the BitMart liquidation by Cayman Islands courts, the Bamboo withdrawal halt with $18.4 million in user funds at stake, and the Trezor data breach affecting 114,000 customers collectively represent the kind of trust-eroding events that can extend bear market conditions by deterring new entrants. The Etherscan server breach via Microsoft vulnerabilities and the proliferation of crypto-stealing malware through fake GTA 6 downloads add to a security environment that is likely to weigh on retail confidence.\n\nThe privacy coin sector's divergence — with Monero up 10.74% while Zcash fell 10.65% — may reflect a bifurcation in how the market is pricing censorship-resistance narratives in the context of Tether's aggressive wallet-freezing activity. If the GENIUS Act's implementation includes strong compliance requirements for stablecoin issuers, demand for truly censorship-resistant assets could see structural support, though this remains a speculative thesis at current market conditions.",
+        "highlights": [
+          "A Fear & Greed reading of 6 represents extreme capitulation that has historically preceded recoveries, but timing remains highly uncertain given macro headwinds.",
+          "The OCC stablecoin application window and GENIUS Act implementation represent the most significant near-term regulatory catalysts for the sector.",
+          "Multiple trust-eroding events — BitMart liquidation, Bamboo withdrawal halt, and Trezor data breach — risk extending the bear market by deterring new retail entrants.",
+          "The divergence between Monero and Zcash may signal early market pricing of censorship-resistance premiums in response to Tether's aggressive compliance posture."
+        ]
+      }
+    ],
+    "signals": {
+      "thesis": [
+        "Bitcoin's nine-week losing streak has technically ended, but the $47,000–$48,000 range represents the first meaningful resistance zone where prior support may now act as a ceiling.",
+        "Ethereum's relative outperformance versus Bitcoin and the upcoming Glamsterdam upgrade test make ETH/BTC ratio dynamics worth monitoring closely in the week ahead.",
+        "The OCC stablecoin licensing window creates a hard regulatory deadline that could catalyze institutional announcements and renewed sector attention before year-end.",
+        "Monero's 10.74% gain in a broadly negative week suggests the market is beginning to price a censorship-resistance premium into privacy assets as Tether's compliance activity intensifies."
+      ],
+      "riskChecklist": [
+        "Bond market yields continuing to rise could sustain pressure on all risk assets, including crypto, through year-end and into early 2027.",
+        "The BitMart provisional liquidation and Bamboo withdrawal halt signal ongoing exchange-level counterparty risk that warrants attention to custody and platform exposure.",
+        "The Trezor data breach affecting 114,000 customers increases phishing and physical security risks for hardware wallet holders, particularly given the leaked shipping data.",
+        "A dormant Bitcoin whale moving $186 million introduces potential supply-side uncertainty if additional long-dormant wallets continue to activate near current price levels.",
+        "The Kremlin-backed USDT usage story could trigger accelerated regulatory action against Tether or stablecoin issuers broadly, creating systemic liquidity risk across DeFi and CeFi markets."
+      ],
+      "watchlistLevels": [
+        {
+          "asset": "BTC",
+          "level": "$47,000",
+          "context": "Bitcoin slipped below $47,000 during the week before recovering slightly to $46,313. A sustained reclaim of $47,000 would be the first technical signal that the bounce from lows has durability; failure to hold above $45,000 would suggest the nine-week losing streak's end was a dead-cat bounce."
+        },
+        {
+          "asset": "ETH",
+          "level": "$1,500",
+          "context": "Ethereum at $1,420 is trading well below the $1,500 level that would represent a meaningful structural recovery. The Glamsterdam upgrade test in the coming week is the primary near-term catalyst that could support a move toward this level, while a break below $1,350 would signal continued deterioration."
+        }
+      ],
+      "changedSinceLastWeek": [
+        "Total market capitalization has contracted approximately 25% from $2.316 trillion in late July to $1.729 trillion, representing a significant deterioration in overall market conditions since the last report.",
+        "The Fear & Greed Index has collapsed from 30 to 6, moving from 'fear' to 'extreme fear' — the most significant sentiment deterioration in the dataset.",
+        "Bitcoin dominance has declined from 56.44% to 53.99%, suggesting that while BTC has outperformed on a relative basis, it has not been immune to the broader drawdown.",
+        "The regulatory environment has shifted materially with the OCC opening a formal stablecoin licensing window, moving the GENIUS Act from legislative framework to active implementation phase."
+      ]
+    },
+    "plainspokenOpening": {
+      "headline": "Bitcoin at $46,000 and a fear gauge near zero: crypto ends its worst losing run in years",
+      "body": "After nine consecutive weeks of losses, Bitcoin managed to stop the bleeding this week — just barely. The world's largest cryptocurrency traded around $46,313, down another 2.34% on the week, but the streak of weekly red candles technically came to an end after a brief bounce from lows near $46,000. That is cold comfort for anyone who has watched the total crypto market shrink from $2.3 trillion in late July to $1.73 trillion today, a loss of roughly a quarter of the market's value in five months.\n\nThe mood among market participants is about as dark as it gets. A widely followed sentiment gauge called the Fear & Greed Index — which runs from zero to one hundred — hit 6 this week, a reading that sits firmly in 'extreme fear' territory and is among the lowest on record. Historically, readings this low have sometimes preceded recoveries, but analysts are quick to note that the timing is unpredictable, and that previous bear markets have taken months to fully reverse even after sentiment bottomed.\n\nThe broader financial backdrop is not helping. Rising bond yields in traditional markets have been a consistent headwind for speculative assets all year, and a CoinDesk analysis this week warned that the bond market may be sending a signal that risk assets will not enjoy.\n\nOn the regulatory front, the U.S. Office of the Comptroller of the Currency opened a formal application window for companies that want to become licensed stablecoin issuers under the incoming GENIUS Act framework — a meaningful step toward bringing dollar-pegged digital currencies under federal oversight. Meanwhile, reports emerged that a Kremlin-backed entity processed $10.4 billion in Tether's USDT to pay for Russian imports, a story that is likely to intensify scrutiny of stablecoin issuers from Washington in the weeks ahead."
+    },
+    "capitalFlows": {
+      "topChainsTvl": [
+        {
+          "chain": "Ethereum",
+          "tvlUsd": 31750781642,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Solana",
+          "tvlUsd": 4002897374,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Tron",
+          "tvlUsd": 3911717393,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Base",
+          "tvlUsd": 3797668518,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "BSC",
+          "tvlUsd": 3611078334,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Hyperliquid L1",
+          "tvlUsd": 2227454836,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Arbitrum",
+          "tvlUsd": 1062697769,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Robinhood Chain",
+          "tvlUsd": 938239089,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Ink",
+          "tvlUsd": 716140101,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Monad",
+          "tvlUsd": 639924522,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Polygon",
+          "tvlUsd": 596988179,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Arc",
+          "tvlUsd": 564777129,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Bitcoin",
+          "tvlUsd": 550042613,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Anubis",
+          "tvlUsd": 442920090,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        },
+        {
+          "chain": "Avalanche",
+          "tvlUsd": 401728306,
+          "changePct24h": 0,
+          "changeUsd24h": 0
+        }
+      ],
+      "notableMovements": []
+    },
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  }
+}
