@@ -1,0 +1,72 @@
+name: Test operator email
+
+# Manual check that the Gmail credentials in the Actions secrets work.
+# Sends one test email to OPERATOR_EMAIL and fails the run if SMTP rejects it.
+# It does not read the Dependabot secrets (those are only given to
+# Dependabot-triggered runs).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-operator-email
+  cancel-in-progress: false
+
+jobs:
+  send-test-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Send test email
+        env:
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts nodemailer@10.6.4
+          cat > send-test-email.mjs <<'EOF'
+          import nodemailer from 'nodemailer';
+
+          const { OPERATOR_EMAIL: to, GMAIL_USER: user, GMAIL_APP_PASSWORD: pass, RUN_URL } = process.env;
+          const missing = Object.entries({ OPERATOR_EMAIL: to, GMAIL_USER: user, GMAIL_APP_PASSWORD: pass })
+            .filter(([, value]) => !value)
+            .map(([name]) => name);
+          if (missing.length) {
+            console.error(`[test-email] Missing secrets: ${missing.join(', ')}`);
+            process.exit(1);
+          }
+          if (!user.includes('@')) {
+            console.error('[test-email] GMAIL_USER must be the full address (name@domain).');
+            process.exit(1);
+          }
+
+          const transporter = nodemailer.createTransport({
+            host: 'smtp.gmail.com',
+            port: 587,
+            secure: false,
+            auth: { user, pass },
+          });
+
+          try {
+            await transporter.sendMail({
+              from: user,
+              to,
+              subject: '[WCP] Test email from GitHub Actions',
+              text: `This is a test email. If you received it, the Gmail credentials in the Actions secrets work.\n\nRun: ${RUN_URL}\n`,
+            });
+            console.log('[test-email] Test email sent.');
+          } catch (err) {
+            console.error(`[test-email] Send failed: ${err instanceof Error ? err.message : String(err)}`);
+            process.exit(1);
+          }
+          EOF
+          node send-test-email.mjs

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-05T15:38:48.338Z",
+  "publishedAt": "2026-12-05",
+  "slug": "2026-12-05-bitcoin-crashes-below-42000-triggering-industry-wide-margin-calls-as-s",
+  "headline": "Bitcoin crashes below $42,000, triggering industry-wide margin calls as Standard Chartered slashes its long-term price targets",
+  "summary": "A full-scale capitulation swept crypto markets on December 5th, with Bitcoin plunging 15.9% to $42,812 and most major assets falling 10–21%. The immediate trigger was a cascade of forced liquidations: leveraged traders and Bitcoin-backed borrowers — including Trump Media, which faced a $25 million margin call on a $200 million loan — were forced to sell into a falling market, deepening the decline. Standard Chartered poured fuel on the fire by halving its Bitcoin price targets through 2030, citing AI and quantum computing as structural threats to the asset. The Fear & Greed index sits at 9 out of 100 — deep in Extreme Fear territory.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": 21.38,
+        "catalyst": "Bitway bucked the market-wide selloff with a 21.38% gain; no specific public catalyst was identified, suggesting the move was likely driven by low-liquidity technical trading rather than a fundamental development.",
+        "priceUsd": 3.06,
+        "priceChange24hUsd": 0.65
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "changePct24h": -24.8,
+        "catalyst": "Monero's privacy-coin status amplified selling pressure during the broad market capitulation, with investors fleeing risk assets as Bitcoin collapsed below $42,000. Heightened regulatory scrutiny of privacy-focused assets — underscored by FinCEN's ongoing actions against exchanges like MEXC over money laundering concerns — likely accelerated outflows from XMR specifically.",
+        "priceUsd": 243.11,
+        "priceChange24hUsd": -60.29
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 42812,
+        "changePct24h": -15.9,
+        "marketCapUsd": 861756625374,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9991,
+        "changePct24h": 0.04,
+        "marketCapUsd": 172528740088,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1307.38,
+        "changePct24h": -15.96,
+        "marketCapUsd": 159819268620,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": 0.04,
+        "marketCapUsd": 68802077581,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 419.14,
+        "changePct24h": -15.95,
+        "marketCapUsd": 55114353760,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7172,
+        "changePct24h": -10.93,
+        "marketCapUsd": 45549280784,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 55.28,
+        "changePct24h": -14.09,
+        "marketCapUsd": 32770340897,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.04,
+        "changePct24h": 0.27,
+        "marketCapUsd": 28775252918,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2552,
+        "changePct24h": -9.27,
+        "marketCapUsd": 24265449177,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 57.46,
+        "changePct24h": -7.22,
+        "marketCapUsd": 13651167920,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 790.35,
+        "changePct24h": -12.23,
+        "marketCapUsd": 13470879660,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.79,
+        "changePct24h": -4.27,
+        "marketCapUsd": 8087061726,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0432,
+        "changePct24h": -21.33,
+        "marketCapUsd": 6777358300,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 6726518793,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "LINK",
+        "name": "Chainlink",
+        "priceUsd": 7.12,
+        "changePct24h": -14.8,
+        "marketCapUsd": 5458462994,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The day's story is a liquidation cascade — the kind where falling prices force leveraged borrowers to sell, which pushes prices lower, which forces more selling. Bitcoin breaking below $42,000 was the trip wire. Maple Finance confirmed that leveraged positions were being forcibly unwound across its platform, and Trump Media disclosed it had been hit with a $25 million margin call on a $200 million Bitcoin-backed loan from Blockchain.com — a high-profile example of the collateral damage spreading beyond retail traders to institutional and corporate borrowers.\n\nThe selling was broad and severe. Ethereum fell 15.96% to $1,307, BNB dropped 15.95%, Solana lost 14.09%, and Dogecoin led the large-cap losses at -21.33%. Smaller and more speculative assets fared worst, consistent with a market in full risk-off mode. The Fear & Greed index at 9 — Extreme Fear — reflects the depth of the panic.\n\nStandard Chartered's decision to halve its Bitcoin price targets through 2030, citing AI and quantum computing as long-term structural risks, added a bearish narrative layer on top of the mechanical selling pressure. A major bank publicly cutting long-term forecasts during an active selloff tends to reinforce the move rather than cause it, but the timing amplified the negative sentiment. Monero fell hardest among tracked assets at -24.80%, with its privacy-coin classification making it a specific target as regulatory pressure on exchanges handling privacy assets — including FinCEN's ongoing action against MEXC — gave traders an additional reason to exit.",
+  "worthKnowing": [
+    "Fidelity filed ETF applications for NEAR and Hyperliquid despite the market downturn, signaling that institutional appetite for regulated crypto products is not limited to Bitcoin and Ethereum.",
+    "FinCEN delayed — but did not drop — its proposed transfer ban on crypto exchange MEXC, keeping enforcement pressure on exchanges with perceived anti-money-laundering gaps.",
+    "Standard Chartered's revised forecasts mark one of the most significant institutional downgrades of Bitcoin's long-term outlook in recent years, citing AI and quantum computing as structural threats rather than short-term headwinds."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1623119974467,
+    "btcDominancePct": 53.0586,
+    "ethDominancePct": 9.8455,
+    "fearGreedIndex": 9
+  },
+  "tags": [
+    "bitcoin-crash",
+    "margin-calls",
+    "trump-media",
+    "standard-chartered-forecast",
+    "monero-xmr",
+    "fidelity-etf",
+    "fincen-mexc"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}

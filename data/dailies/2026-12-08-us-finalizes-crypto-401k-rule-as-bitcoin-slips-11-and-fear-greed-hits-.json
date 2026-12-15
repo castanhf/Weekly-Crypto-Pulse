@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-08T18:11:29.619Z",
+  "publishedAt": "2026-12-08",
+  "slug": "2026-12-08-us-finalizes-crypto-401k-rule-as-bitcoin-slips-11-and-fear-greed-hits-",
+  "headline": "U.S. finalizes crypto 401(k) rule as Bitcoin slips 1.1% and Fear & Greed hits extreme fear",
+  "summary": "The U.S. government finalized rules allowing crypto assets in 401(k) retirement plans — a structural milestone for institutional access — even as the broader market slid on a day when the Fear & Greed Index hit 7, deep in extreme fear territory. Bitcoin fell 1.1% and Ethereum dropped 1.9%, with most large-caps in the red. The outlier was NEAR Protocol, up 6.7%, as traders rotated into alternative Layer-1s amid a growing debate over post-quantum cryptographic security.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "changePct24h": 6.65,
+        "catalyst": "NEAR surged roughly 6.65% against broad market weakness, likely driven by rotation into alternative Layer-1s as the post-quantum security debate intensified — Microsoft warned that AI-driven attacks may crack encryption sooner than quantum computers, and NEAR's positioning in that narrative attracted fresh capital.",
+        "priceUsd": 2.95,
+        "priceChange24hUsd": 0.2
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "CC",
+        "name": "Canton",
+        "changePct24h": -4.59,
+        "catalyst": "Canton fell 4.59% with no specific catalyst identified; the decline reflects broad risk-off pressure on a day when the Fear & Greed Index sat at 7 — extreme fear — and market-wide selling weighed on smaller assets.",
+        "priceUsd": 0.066738,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 46843,
+        "changePct24h": -1.13,
+        "marketCapUsd": 942617019469,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1423.47,
+        "changePct24h": -1.91,
+        "marketCapUsd": 174068741523,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9994,
+        "changePct24h": -0.02,
+        "marketCapUsd": 171783238308,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": -0.01,
+        "marketCapUsd": 69431294911,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 442.77,
+        "changePct24h": -1.72,
+        "marketCapUsd": 58227954450,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7956,
+        "changePct24h": 0.67,
+        "marketCapUsd": 50535872445,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 59.95,
+        "changePct24h": -0.37,
+        "marketCapUsd": 35597317448,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.059,
+        "changePct24h": 3.86,
+        "marketCapUsd": 29369533234,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2671,
+        "changePct24h": 0.56,
+        "marketCapUsd": 25392110210,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 58.55,
+        "changePct24h": 0.88,
+        "marketCapUsd": 13909888373,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 738.44,
+        "changePct24h": -1.52,
+        "marketCapUsd": 12615294896,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9,
+        "changePct24h": 0.29,
+        "marketCapUsd": 8275398002,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0485,
+        "changePct24h": -0.73,
+        "marketCapUsd": 7619236379,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 7234157871,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 335.28,
+        "changePct24h": 6.58,
+        "marketCapUsd": 6317044339,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The dominant theme today was not price action — it was policy. The U.S. finalized regulations allowing crypto assets inside 401(k) retirement plans, a structural change that opens the door for tens of millions of American workers to hold crypto through their employer-sponsored retirement accounts. That kind of access expansion typically takes years to translate into actual capital flows, but the rule's finalization removes a major regulatory barrier that had kept plan administrators on the sidelines.\n\nDespite that headline, the market sold off. Bitcoin fell 1.1% and Ethereum dropped 1.9%, with BNB down 1.7% and most of the top 15 in the red. The Fear & Greed Index sat at 7 out of 100 — deep in extreme fear territory — suggesting the market is in a risk-shedding mood that a single positive regulatory headline wasn't enough to reverse.\n\nMonero bucked the trend, rising 6.6%, and NEAR Protocol gained 6.7% — both privacy and post-quantum security narratives got a boost from Microsoft's warning that AI-driven cryptographic attacks could break encryption before quantum computers even arrive. That warning amplified existing concerns about the long-term security of current cryptographic standards, and traders rotated into assets associated with alternative security models. XRP and TRON also held small gains, suggesting some selective appetite for assets with regulatory clarity or specific use-case narratives, even as the broader market retreated.",
+  "worthKnowing": [
+    "The SEC proposed a framework governing how broker-dealers can custody and manage tokenized assets that aren't classified as securities, including a 20% haircut test — the first concrete rule set for this category of institutional crypto activity.",
+    "EU policymakers proposed adding KuCoin to a Russia sanctions package, which would effectively ban the exchange from operating across the European Union.",
+    "Tether is investing in Ethena and enabling USDT lending against Bitcoin, Ether, and gold collateral, deepening stablecoin integration into on-chain lending markets."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1736917389748,
+    "btcDominancePct": 54.1533,
+    "ethDominancePct": 9.9947,
+    "fearGreedIndex": 7
+  },
+  "tags": [
+    "401k-crypto-rule",
+    "sec-tokenized-assets",
+    "kucoin-sanctions",
+    "post-quantum-security",
+    "near-protocol",
+    "monero"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-07-27-ethereum-leads-market-surge-as-bitcoin-stabilizes-above-65-000"
+  }
+}
