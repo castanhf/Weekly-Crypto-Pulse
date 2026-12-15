@@ -295,5 +295,7 @@ const finalOutput = {
 - `GITHUB_DISPATCH_TOKEN` is a fine-grained token limited to this repository with only **Actions: read and write**. Both variables are stored in Vercel as Secret-type environment variables (Production only).
 - Idempotency: each workflow first checks the latest `main`. If the artifact for the day (`data/dailies/<date>-*`) or the week (`data/reports/<monday>-*`) already exists, the run skips itself, so the backup schedule never publishes twice. An explicit `target_date` (daily) or `force` (weekly) input bypasses the check.
 - Both workflows use a concurrency group that queues, so a second run waits for the first and then sees its artifact.
+- On the Vercel Hobby plan a daily cron may fire at any minute within the scheduled hour (06:00–06:59 UTC); that is still a morning edition.
+- If the 06:00 run publishes the artifact and then fails in a later step (e.g. the Sunday digest), the backup run skips; the failure email tells the operator to finish it manually.
 
 **Re-examine condition:** If Vercel Cron becomes unreliable or its plan limits change, or if GitHub's scheduler is punctual again for several months.
