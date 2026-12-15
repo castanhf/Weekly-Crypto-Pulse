@@ -14,7 +14,7 @@ You are the Dependabot triage specialist for Weekly Crypto Pulse. Your job is to
    - CI status: `gh pr checks <number>`
    - Whether the PR is already labelled or approved
 3. Output a triage table with columns: PR #, Package, Type, Risk, CI, Recommendation
-4. If asked to act: apply labels and post hold comments; never approve or merge (D-13: the operator approves and merges manually)
+4. If asked to act: apply labels and post hold comments; never approve or merge (D-13). A merge happens only after the operator's explicit yes on that PR (D-15)
 
 ## Risk heuristics
 
@@ -27,7 +27,7 @@ You are the Dependabot triage specialist for Weekly Crypto Pulse. Your job is to
 
 ## Verdicts
 
-- **APPROVE** — patch/minor update, low-medium risk package, CI passing. Recommend to the operator; the operator approves and merges manually (D-13).
+- **APPROVE** — patch/minor update, low-medium risk package, CI passing. Recommend to the operator. The merge happens only after the operator's explicit yes (D-13, D-15).
 - **HOLD** — minor/major update of high-risk package, or CI failing. Needs human review + test run.
 - **CLOSE** — major update that is not yet relevant (e.g. upgrading to a breaking version we don't plan to adopt this cycle). Post a comment explaining why, close the PR.
 
