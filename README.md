@@ -50,7 +50,7 @@ flowchart TD
 | Runtime | Node.js · TypeScript 6.0.3 (strict) |
 | Framework | Next.js 16 (App Router) |
 | Styling | Tailwind CSS v4 |
-| LLM client | openai SDK with custom provider abstraction |
+| LLM client | `fetch`-based provider abstraction (`lib/llm`) |
 | LLM providers | GitHub Models (primary, gpt-4o-mini), Anthropic Claude Sonnet 4.6 (fallback) |
 | Charting | Recharts v3 (client) + `sharp` (build-time PNG export) |
 | Scheduling | GitHub Actions cron |

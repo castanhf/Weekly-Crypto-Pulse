@@ -52,19 +52,19 @@ Validation flow:
 
 Node runtime is pinned through `.nvmrc`:
 
-- `.nvmrc` => `20.14.0`
+- `.nvmrc` => `24`
 
 Use locally:
 
 ```bash
-nvm install 20.14.0
-nvm use 20.14.0
+nvm install 24
+nvm use 24
 node -v
 ```
 
 ### Vercel
 
-Set **Project Settings > General > Node.js Version** to Node `20.x` (preferably the closest available `20.14.x`).
+Set **Project Settings > General > Node.js Version** to Node `24.x`. `package.json` pins `engines.node` to `24.x` on purpose: an open range such as `>=24` makes Vercel ignore the project setting and use the newest Node major.
 
 Keeping local and Vercel on the same Node major/minor helps avoid build drift.
 
