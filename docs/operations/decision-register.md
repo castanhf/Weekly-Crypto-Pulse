@@ -281,3 +281,21 @@ const finalOutput = {
 - One email per PR: re-runs on `reopened` / `synchronize` update the existing comment (found by author `github-actions[bot]` + marker) and do not email again. If the first email fails, it is not retried; the comment and label remain.
 
 **Re-examine condition:** Reconsider auto-merge only when all of these hold: `main` requires green CI before merge, the operator email has been verified in production, and Dependabot uses a `cooldown` of at least 7 days for patch updates.
+
+---
+
+## D-14 — Pipelines are started by a Vercel Cron Job, not by GitHub's scheduler
+
+**Decision (operator, 2026-12-15):** The daily pipeline must publish in the morning (06:00 UTC, as agreed in R2.1) and the weekly report on Monday morning. A Vercel Cron Job (`vercel.json`, `0 6 * * *`) calls `/api/cron/dispatch-pipelines`, which starts `daily-pipeline.yml` every day and `weekly-report-automation.yml` on Mondays through the GitHub `workflow_dispatch` API. The workflows keep their own `schedule` trigger as a backup.
+
+**Rationale:** GitHub documents that the `schedule` event can be delayed under load and that queued scheduled runs can be dropped. In practice the 06:00 UTC daily started many hours late (often in the evening) and some days were dropped, which breaks the "morning edition" promise. A `workflow_dispatch` starts within seconds of the request.
+
+**Implementation constraints:**
+- The route only accepts `Authorization: Bearer $CRON_SECRET` (sent by Vercel Cron) and compares it in constant time.
+- `GITHUB_DISPATCH_TOKEN` is a fine-grained token limited to this repository with only **Actions: read and write**. Both variables are stored in Vercel as Secret-type environment variables (Production only).
+- Idempotency: each workflow first checks the latest `main`. If the artifact for the day (`data/dailies/<date>-*`) or the week (`data/reports/<monday>-*`) already exists, the run skips itself, so the backup schedule never publishes twice. An explicit `target_date` (daily) or `force` (weekly) input bypasses the check.
+- Both workflows use a concurrency group that queues, so a second run waits for the first and then sees its artifact.
+- On the Vercel Hobby plan a daily cron may fire at any minute within the scheduled hour (06:00–06:59 UTC); that is still a morning edition.
+- If the 06:00 run publishes the artifact and then fails in a later step (e.g. the Sunday digest), the backup run skips; the failure email tells the operator to finish it manually.
+
+**Re-examine condition:** If Vercel Cron becomes unreliable or its plan limits change, or if GitHub's scheduler is punctual again for several months.
