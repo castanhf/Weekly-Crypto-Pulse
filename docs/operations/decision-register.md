@@ -274,7 +274,7 @@ const finalOutput = {
 
 **Decision (operator, 2026-12-14):** The Dependabot triage workflow does not approve pull requests and does not enable auto-merge. For every Dependabot PR it only (1) applies an update-type label, (2) posts one triage comment — technical context plus a plain-language summary, with optional AI risk research — and (3) emails the operator the first time the PR is triaged. The operator reviews and merges manually.
 
-**Rationale:** Approval by `GITHUB_TOKEN` never worked ("GitHub Actions is not permitted to approve pull requests"), so patch/minor PRs piled up unmerged while looking "handled". Enabling that repository setting would let any workflow approve PRs, and supply-chain attacks often ship as patch releases. A human merge is the control; the automation informs, it does not decide.
+**Rationale:** Approval by `GITHUB_TOKEN` never worked ("GitHub Actions is not permitted to approve pull requests"), so patch/minor PRs piled up unmerged while looking "handled". Enabling that repository setting would let any workflow approve PRs, and supply-chain attacks often ship as patch releases. The operator's explicit yes on each PR is the control; the automation informs, it does not decide.
 
 **Implementation constraints:**
 - Workflow permissions are `contents: read` and `pull-requests: write` — no write access to code.
