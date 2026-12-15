@@ -34,7 +34,14 @@ describe('report distribution', () => {
     const emailHtml = createEmailReportHtml(report, createDistributionContext('https://weeklycryptopulse.com/'));
 
     expect(emailHtml).toContain('<!doctype html>');
-    expect(emailHtml).toContain(report.metadata.title);
+    // The title is HTML-escaped in the email (e.g. "Fear & Greed" -> "Fear &amp; Greed").
+    const escapedTitle = report.metadata.title
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+    expect(emailHtml).toContain(escapedTitle);
     expect(emailHtml).toContain('<strong>Total market cap:</strong>');
     expect(emailHtml).toContain('<h2 style=');
     expect(emailHtml).toContain(`href="https://weeklycryptopulse.com/reports/${report.metadata.slug}"`);
