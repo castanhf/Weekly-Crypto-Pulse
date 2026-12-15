@@ -299,3 +299,22 @@ const finalOutput = {
 - If the 06:00 run publishes the artifact and then fails in a later step (e.g. the Sunday digest), the backup run skips; the failure email tells the operator to finish it manually.
 
 **Re-examine condition:** If Vercel Cron becomes unreliable or its plan limits change, or if GitHub's scheduler is punctual again for several months.
+
+---
+
+## D-15 — Exceptions to the release-branch flow: Dependabot and hotfixes
+
+**Decision (operator, 2026-12-15):** Normal work follows the release-branch flow in `CLAUDE.md` (`WCP-###` → `release/rX.Y.Z` → operator-reviewed PR to `main`). There are two exceptions, and both open PRs straight to `main`:
+1. **Dependabot PRs.** Dependabot targets `main`. Triage follows D-13: label, comment and email. The operator reviews and merges manually (D-13).
+2. **Hotfixes.** An urgent fix that cannot wait for the current release. Examples: a critical security advisory, production down, a pipeline that stopped publishing.
+
+**Hotfix rules:**
+- Branch name `hotfix/HF-###-<short-slug>`. `HF-###` is a separate counter that never resets, so the project history shows how many hotfixes there were.
+- PR title starts with `hotfix(HF-###):`. Merging needs the operator's yes, like any merge to `main`.
+- Every hotfix gets an entry in `docs/operations/hotfix-log.md`: what broke, the root cause, the fix, and the lesson learned.
+- After the merge, bring `main` into the current release branch (sync PR) so that the release contains the fix.
+- The app version does not change for a hotfix. The fix ships with the next release, and its notes list the `HF-###` items.
+
+**Rationale:** Urgent fixes should not wait for a release, but they should stay visible and countable, and each one should leave a written lesson.
+
+**Re-examine condition:** If hotfixes become frequent (for example more than one per release), the release cadence or the CI checks need to change.
