@@ -270,9 +270,11 @@ const finalOutput = {
 
 ## D-13 — GitHub Actions never approves or merges PRs (supersedes the approve/auto-merge part of D-09)
 
+> Amended by D-15 (2026-12-15): "the operator merges manually" means that no merge happens without the operator's explicit yes. After that yes, an agent working for the operator may perform the merge. The GitHub Actions workflows still never approve or merge.
+
 **Decision (operator, 2026-12-14):** The Dependabot triage workflow does not approve pull requests and does not enable auto-merge. For every Dependabot PR it only (1) applies an update-type label, (2) posts one triage comment — technical context plus a plain-language summary, with optional AI risk research — and (3) emails the operator the first time the PR is triaged. The operator reviews and merges manually.
 
-**Rationale:** Approval by `GITHUB_TOKEN` never worked ("GitHub Actions is not permitted to approve pull requests"), so patch/minor PRs piled up unmerged while looking "handled". Enabling that repository setting would let any workflow approve PRs, and supply-chain attacks often ship as patch releases. A human merge is the control; the automation informs, it does not decide.
+**Rationale:** Approval by `GITHUB_TOKEN` never worked ("GitHub Actions is not permitted to approve pull requests"), so patch/minor PRs piled up unmerged while looking "handled". Enabling that repository setting would let any workflow approve PRs, and supply-chain attacks often ship as patch releases. The operator's explicit yes on each PR is the control; the automation informs, it does not decide.
 
 **Implementation constraints:**
 - Workflow permissions are `contents: read` and `pull-requests: write` — no write access to code.
@@ -305,12 +307,14 @@ const finalOutput = {
 ## D-15 — Exceptions to the release-branch flow: Dependabot and hotfixes
 
 **Decision (operator, 2026-12-15):** Normal work follows the release-branch flow in `CLAUDE.md` (`WCP-###` → `release/rX.Y.Z` → operator-reviewed PR to `main`). There are two exceptions, and both open PRs straight to `main`:
-1. **Dependabot PRs.** Dependabot targets `main`. Triage follows D-13: label, comment and email. The operator reviews and merges manually (D-13).
+1. **Dependabot PRs.** Dependabot targets `main`. Triage follows D-13: label, comment and email.
 2. **Hotfixes.** An urgent fix that cannot wait for the current release. Examples: a critical security advisory, production down, a pipeline that stopped publishing.
+
+**Merges to `main` (all PRs: release, Dependabot, hotfix):** every merge needs the operator's explicit yes on that specific PR, so that the operator always gets the chance to review the change. A yes covers that PR only. After it, an agent working for the operator (for example Claude Code) may perform the merge as the operator's extension. It pins the merge to the reviewed head commit and merges only with green CI. The GitHub Actions workflows never approve or merge (D-13).
 
 **Hotfix rules:**
 - Branch name `hotfix/HF-###-<short-slug>`. `HF-###` is a separate counter that never resets, so the project history shows how many hotfixes there were.
-- PR title starts with `hotfix(HF-###):`. Merging needs the operator's yes, like any merge to `main`.
+- PR title starts with `hotfix(HF-###):`. The operator is notified (the PR link is enough to review it from a phone).
 - Every hotfix gets an entry in `docs/operations/hotfix-log.md`: what broke, the root cause, the fix, and the lesson learned.
 - After the merge, bring `main` into the current release branch (sync PR) so that the release contains the fix.
 - The app version does not change for a hotfix. The fix ships with the next release, and its notes list the `HF-###` items.
