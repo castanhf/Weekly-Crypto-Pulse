@@ -322,3 +322,20 @@ const finalOutput = {
 **Rationale:** Urgent fixes should not wait for a release, but they should stay visible and countable, and each one should leave a written lesson.
 
 **Re-examine condition:** If hotfixes become frequent (for example more than one per release), the release cadence or the CI checks need to change.
+
+---
+
+## D-19 — Checkout paused until release 3.0 decides the paid model (r2.4.0)
+
+**Decision (operator, 2026-12-16):** Paid checkout is paused. Both Stripe Payment Links (Weekly Pro single issue and Monthly Bundle) are deactivated in Stripe, and the site no longer renders any link to them. Every former buy CTA (home page, `/pro`, and the end-of-report block on weekly and daily pages) is now a disabled grey button with no link, followed by the note: "Premium plans — coming soon. We're building deeper analysis for readers who want more." Prices are no longer shown anywhere on the site. The checkout stays paused until release 3.0 decides the paid model.
+
+**Rationale:** The paid model is being reconsidered as a whole in release 3.0: one-time purchases vs. subscriptions, what stays free and what becomes paid, and how fulfilment is tracked (see D-11). Taking money for a product whose format may change soon would create obligations the new model might not honour. Pausing is reversible and keeps the free product unchanged.
+
+**Implementation constraints:**
+- `lib/pro-offers.ts` offer cards carry no checkout target. No page may render a `buy.stripe.com` link; the e2e smoke test builds the site with test Payment Link values set and checks that none of them appears in the HTML.
+- The `STRIPE_PAYMENT_LINK_WEEKLY_PRO` and `STRIPE_PAYMENT_LINK_MONTHLY_BUNDLE` environment variables may stay configured; nothing renders them while checkout is paused.
+- Copy must not promise that free content stays free, and must not announce that it will become paid. That choice belongs to release 3.0.
+- The WCP-134 rule still applies: no gating language ("gated", "paywall", "locked content", "preview only") and no content hidden from free readers.
+- The `/pro` page still describes what the Pro Pack contains. Payment-flow copy (pay through Stripe, delivery within 24 hours, "no subscription") was removed because it describes a checkout that is not available.
+
+**Re-examine condition:** When release 3.0 decides the paid model. Re-enabling checkout means new or reactivated Payment Links (or another checkout), new CTA copy and prices, and an update to this entry.

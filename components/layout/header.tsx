@@ -78,7 +78,7 @@ export function Header(): JSX.Element {
               <div className="space-y-1">
                 <p className="text-lg font-semibold tracking-tight text-paper sm:text-2xl">{siteConfig.name}</p>
                 <p className="max-w-xl text-sm leading-6 text-muted sm:text-[0.95rem]">
-                  Public market orientation with paid weekly decision briefs and monthly continuity.
+                  Public market orientation, weekly and daily.
                 </p>
               </div>
             </div>
