@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-16T02:44:03.850Z",
+  "publishedAt": "2026-12-15",
+  "slug": "2026-12-15-bitcoin-slides-below-45000-as-on-chain-losses-hit-an-11-year-high-and-",
+  "headline": "Bitcoin slides below $45,000 as on-chain losses hit an 11-year high and the Fear & Greed Index touches 6.",
+  "summary": "Bitcoin fell 2.32% to $44,559, pushing the share of BTC supply held at a loss to its worst level since 2015 — a stark measure of how deep the current bear market has run. The broader market followed lower, though one piece of news cut against the gloom: the SEC granted WisdomTree a no-action letter that could open tokenized structures to the $16 trillion US ETF market, a meaningful regulatory step for institutional blockchain projects. Canton Network, which builds infrastructure for exactly that kind of institutional tokenization, was the day's standout gainer at +6.07%.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "CC",
+        "name": "Canton",
+        "changePct24h": 6.07,
+        "catalyst": "Canton Network gained 6.07% amid broad market weakness, likely benefiting from the WisdomTree SEC no-action letter opening tokenization pathways for the $16 trillion ETF market, which aligns with Canton's institutional blockchain focus. The broader tokenization narrative received a significant regulatory tailwind on this date.",
+        "priceUsd": 0.073894,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": -16.99,
+        "catalyst": "Bitway fell 16.99% with no specific catalyst identifiable; the decline likely reflects broader risk-off sentiment as Bitcoin slid below $45,000 and the Fear & Greed Index sat at extreme fear levels of 6.",
+        "priceUsd": 3.26,
+        "priceChange24hUsd": -0.55
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 44559,
+        "changePct24h": -2.32,
+        "marketCapUsd": 896715351609,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.999,
+        "changePct24h": -0.04,
+        "marketCapUsd": 171715474873,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1385.78,
+        "changePct24h": -0.48,
+        "marketCapUsd": 169488376347,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": -0.02,
+        "marketCapUsd": 68983652587,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 431.26,
+        "changePct24h": -0.97,
+        "marketCapUsd": 56714719520,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7416,
+        "changePct24h": -0.82,
+        "marketCapUsd": 47273413279,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 55.12,
+        "changePct24h": -0.88,
+        "marketCapUsd": 32823301722,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.043,
+        "changePct24h": 4.02,
+        "marketCapUsd": 29347693121,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2792,
+        "changePct24h": 0.2,
+        "marketCapUsd": 26553328670,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 61.96,
+        "changePct24h": 1.19,
+        "marketCapUsd": 14717788852,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 622.11,
+        "changePct24h": -1.68,
+        "marketCapUsd": 10636061366,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.47,
+        "changePct24h": -0.59,
+        "marketCapUsd": 8712146827,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.02,
+        "marketCapUsd": 7430069829,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0444,
+        "changePct24h": -2.82,
+        "marketCapUsd": 6975129939,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 351.66,
+        "changePct24h": 1.74,
+        "marketCapUsd": 6626793155,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Bitcoin's 2.32% drop to $44,559 is the headline number, but the more telling figure came from on-chain data: the share of BTC supply held at a loss has reached its highest point in 11 years, meaning a larger proportion of Bitcoin holders are underwater than at any time since 2015. That kind of reading reflects accumulated selling pressure from holders who bought at higher prices and have been waiting for a recovery that hasn't arrived. The Fear & Greed Index at 6 — deep in 'extreme fear' territory — confirms the mood.\n\nDogecoin was the hardest-hit top-15 asset, falling 2.82%, while Ethereum held up relatively better at -0.48%, suggesting the selling was concentrated in higher-beta assets. Monero (+1.74%) and Hyperliquid (+1.19%) were the only meaningful gainers in the tracked list.\n\nThe one constructive development of the day came from Washington: the SEC issued a no-action letter to WisdomTree clearing a regulatory path for tokenized ETF structures. A no-action letter means the SEC has told a company it won't pursue enforcement if they proceed with a specific activity — in this case, representing ETF ownership on a blockchain. The $16 trillion US ETF market is the target. Canton Network, which builds permissioned blockchain infrastructure aimed at institutional finance, jumped 6.07% on the news — a direct read-through from the regulatory development to a project positioned to benefit.\n\nAdding to the day's uncertainty, MicroStrategy's Michael Saylor publicly acknowledged the firm over-issued its STRC preferred equity instrument — a rare admission of a capital-raise error from the largest corporate Bitcoin holder.",
+  "worthKnowing": [
+    "The SEC's no-action letter to WisdomTree clears a path for tokenized ETF structures, potentially bringing on-chain representation to the $16 trillion US ETF market.",
+    "MicroStrategy's Michael Saylor admitted the firm over-issued its STRC preferred equity instrument, a public acknowledgment of a capital-raise misstep that adds uncertainty around the company's financing strategy.",
+    "Coinbase is fast-tracking a post-quantum cryptography upgrade for its custody vault, with its cryptography chief describing the effort as 'all hands on deck' following an industry-wide quantum security scare.",
+    "The Bank of England finalized its stablecoin regulatory framework, retaining a £40 billion systemic risk cap — setting a precedent for how major central banks plan to constrain stablecoin growth."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1681721984586,
+    "btcDominancePct": 53.3572,
+    "ethDominancePct": 10.0745,
+    "fearGreedIndex": 6
+  },
+  "tags": [
+    "wisdomtree-sec-no-action",
+    "tokenization",
+    "bitcoin-bear-market",
+    "microstrategy-strc",
+    "post-quantum-cryptography",
+    "bank-of-england-stablecoin"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
