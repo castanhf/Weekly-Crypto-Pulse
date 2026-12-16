@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-16T07:11:14.265Z",
+  "publishedAt": "2026-12-16",
+  "slug": "2026-12-16-bitcoin-holds-near-44k-in-worst-bear-market-since-2015-while-wisdomtre",
+  "headline": "Bitcoin holds near $44K in worst bear market since 2015, while WisdomTree wins SEC green light for tokenized ETFs",
+  "summary": "On-chain data shows the share of Bitcoin held at a loss has hit an 11-year high — analysts are calling this the worst bear market since 2015, and the Fear & Greed index sits at 6, deep in extreme fear territory. Despite that backdrop, prices edged higher across most of the top 15 today, with Ethereum up 2.4% and Hyperliquid gaining nearly 5%. The bigger story may be regulatory: the SEC issued a no-action letter allowing WisdomTree to pursue a tokenized ETF tracking 500 companies, a move that could open the $16 trillion ETF market to on-chain settlement.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "LTC",
+        "name": "Litecoin",
+        "changePct24h": 7.99,
+        "catalyst": "Litecoin surged roughly 8% as Bitcoin held near $44,000 and traders rotated into higher-beta altcoins. No single LTC-specific news catalyst was identified; the move appears tied to broad market stabilization after weeks of heavy selling.",
+        "priceUsd": 42.09,
+        "priceChange24hUsd": 3.36
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": -10.61,
+        "catalyst": "No specific catalyst identified; Bitway fell 10.6% against a backdrop of thin liquidity and continued risk aversion in smaller-cap assets.",
+        "priceUsd": 3.66,
+        "priceChange24hUsd": -0.39
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 44278,
+        "changePct24h": 1.35,
+        "marketCapUsd": 891228671414,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.999,
+        "changePct24h": -0.03,
+        "marketCapUsd": 171718738030,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1388.95,
+        "changePct24h": 2.39,
+        "marketCapUsd": 169899995746,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": -0.01,
+        "marketCapUsd": 69055642632,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 430.57,
+        "changePct24h": 2.65,
+        "marketCapUsd": 56630624692,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7373,
+        "changePct24h": 0.44,
+        "marketCapUsd": 47004968117,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 55.26,
+        "changePct24h": 0.92,
+        "marketCapUsd": 32915528169,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.005,
+        "changePct24h": 0.21,
+        "marketCapUsd": 28275005531,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2804,
+        "changePct24h": 1.42,
+        "marketCapUsd": 26661176889,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 62.85,
+        "changePct24h": 4.74,
+        "marketCapUsd": 14931628433,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 625.06,
+        "changePct24h": 0.14,
+        "marketCapUsd": 10689783694,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.5,
+        "changePct24h": 0.18,
+        "marketCapUsd": 8736681717,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 7425558326,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.044,
+        "changePct24h": -0.58,
+        "marketCapUsd": 6920385041,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 357.61,
+        "changePct24h": 3.04,
+        "marketCapUsd": 6738947007,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The session's modest green candles sit against a deeply bearish backdrop. On-chain data published today shows that the share of Bitcoin supply held at a loss has reached its highest point in 11 years — meaning more BTC holders are underwater right now than at any point since 2015. The Fear & Greed index reading of 6 (out of 100) reflects that: this is not a market in recovery mode, it is a market in capitulation territory.\n\nThat context matters for reading today's price action. Bitcoin's 1.35% gain to $44,278 and Ethereum's 2.39% rise to $1,388.95 look like stabilization after sustained selling, not a trend reversal. Litecoin's 8% jump fits the same pattern — when a market has been beaten down hard, higher-risk assets can bounce sharply on any pause in selling pressure, as traders who had been sitting out re-enter selectively.\n\nHyperliquid gained 4.74% and Monero rose 3.04%, both outpacing Bitcoin. These moves appear to reflect the same dynamic: a brief exhale in a prolonged downturn rather than a new directional catalyst.\n\nThe macro news that could shift the longer-term picture came from Washington. The SEC issued a no-action letter to WisdomTree, clearing a path for a tokenized ETF that tracks 500 companies — the first time the regulator has explicitly accommodated on-chain settlement for a product of this scale. Separately, MicroStrategy's Michael Saylor acknowledged the firm over-issued its STRC preferred shares; subsequent buybacks have lowered Strategy's effective Bitcoin cost floor to $16,152, a figure that drew attention given current prices.",
+  "worthKnowing": [
+    "The SEC issued a no-action letter to WisdomTree allowing it to pursue a tokenized ETF tracking 500 companies, a potential gateway to on-chain settlement for the $16 trillion ETF market.",
+    "MicroStrategy's Michael Saylor admitted the firm over-issued its STRC preferred shares; buybacks have since lowered Strategy's effective Bitcoin cost floor to $16,152.",
+    "U.S. senators including Elizabeth Warren are pressing the OCC over World Liberty Financial's bank charter application, following a sharp decline in the WLFI token.",
+    "Ark Invest purchased shares of Coinbase and Circle as both stocks hit fresh 52-week lows, a contrarian move during the prolonged market downturn."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1673426223189,
+    "btcDominancePct": 53.1856,
+    "ethDominancePct": 10.1372,
+    "fearGreedIndex": 6
+  },
+  "tags": [
+    "bitcoin-bear-market",
+    "wisdomtree-tokenized-etf",
+    "sec-no-action",
+    "microstrategy-strc",
+    "world-liberty-financial",
+    "fear-greed-extreme"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
