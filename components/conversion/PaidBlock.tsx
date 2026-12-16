@@ -1,9 +1,8 @@
 import Link from 'next/link';
 
 import { SurfaceCard } from '@/components/layout/page-shell';
-import { ProCta } from '@/components/pro/pro-cta';
+import { ProComingSoonCta } from '@/components/pro/pro-cta';
 import { getProProductDefinition } from '@/domain/pro-product';
-import { getProCheckoutTarget } from '@/lib/pro-offers';
 
 type Props = {
   variant?: 'inline' | 'standalone';
@@ -14,8 +13,7 @@ type Props = {
 // ---------------------------------------------------------------------------
 
 function InlinePaidBlock(): JSX.Element {
-  const checkoutTarget = getProCheckoutTarget('singleIssue');
-  const { includes, deliveryModel } = getProProductDefinition('singleIssue');
+  const { includes } = getProProductDefinition('singleIssue');
 
   return (
     <SurfaceCard className="space-y-6 border-accent/20 bg-gradient-to-br from-surface to-canvas/50 p-5 sm:p-7">
@@ -25,8 +23,8 @@ function InlinePaidBlock(): JSX.Element {
           The decision layer on top of the free report.
         </h2>
         <p className="max-w-2xl text-base leading-8 text-muted">
-          The Pro Pack adds the signals this report doesn't publish: a decision memo, thesis checklist, risk review, and
-          watchlist levels. If this week changes your position, Pro has the actionable detail.
+          The Pro Pack adds the signals this report doesn&apos;t publish: a decision memo, thesis checklist, risk review,
+          and watchlist levels.
         </p>
       </div>
 
@@ -39,8 +37,8 @@ function InlinePaidBlock(): JSX.Element {
         ))}
       </ul>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <ProCta checkoutTarget={checkoutTarget} label="Buy this week's Pro Pack" />
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
+        <ProComingSoonCta />
         <Link
           className="inline-flex min-h-11 items-center text-sm font-medium text-muted underline underline-offset-4 hover:text-paper"
           href="/pro"
@@ -48,8 +46,6 @@ function InlinePaidBlock(): JSX.Element {
           Compare plans
         </Link>
       </div>
-
-      <p className="text-xs leading-6 text-muted/70">{deliveryModel}</p>
     </SurfaceCard>
   );
 }
@@ -59,32 +55,16 @@ function InlinePaidBlock(): JSX.Element {
 // ---------------------------------------------------------------------------
 
 function StandalonePaidBlock(): JSX.Element {
-  const singleIssueTarget = getProCheckoutTarget('singleIssue');
-  const monthlyBundleTarget = getProCheckoutTarget('monthlyBundle');
-  const { deliveryModel } = getProProductDefinition('singleIssue');
-
   return (
     <div className="space-y-7">
       <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Ready to add Pro?</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">The Pro Pack</p>
         <h2 className="text-[1.7rem] font-semibold tracking-tight sm:text-[2rem]">
-          One payment. Pro Pack by email within 24 hours.
+          More depth for readers who want it.
         </h2>
-        <p className="max-w-2xl text-base leading-8 text-muted">
-          No subscription and no account. Pay once through Stripe, receive the Pro Pack by email. For one week or four.
-        </p>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <ProCta checkoutTarget={singleIssueTarget} label="Buy Single Issue — $29" />
-        <ProCta
-          checkoutTarget={monthlyBundleTarget}
-          label="Buy Monthly Bundle — $79"
-          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/20 px-4 py-3 text-sm font-medium text-paper transition hover:border-white/40 hover:bg-white/5"
-        />
-      </div>
-
-      <p className="text-xs leading-6 text-muted/70">{deliveryModel}</p>
+      <ProComingSoonCta />
     </div>
   );
 }

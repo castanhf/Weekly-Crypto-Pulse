@@ -7,8 +7,6 @@ export type ProProductDefinition = Readonly<{
   audience: string;
   includes: ReadonlyArray<string>;
   excludes: ReadonlyArray<string>;
-  deliveryModel: string;
-  ctaLabel: string;
 }>;
 
 export const PRO_PRODUCTS: Readonly<Record<ProProductId, ProProductDefinition>> = {
@@ -29,9 +27,7 @@ export const PRO_PRODUCTS: Readonly<Record<ProProductId, ProProductDefinition>> 
       'No user account or entitlement system',
       'No database-backed access management',
       'No cross-week continuity layer beyond the selected issue'
-    ],
-    deliveryModel: 'Pay once through Stripe. We deliver the report to your email based on your payment record.',
-    ctaLabel: 'Buy Single Issue'
+    ]
   },
   monthlyBundle: {
     id: 'monthlyBundle',
@@ -44,10 +40,7 @@ export const PRO_PRODUCTS: Readonly<Record<ProProductId, ProProductDefinition>> 
       'One month-end synthesis artifact that reconciles recurring thesis points, regime distribution, key movers, and decision carry-forward',
       'Better per-issue value than buying each issue individually when continuity matters'
     ],
-    excludes: ['No subscription billing', 'No user account or entitlement system', 'No database-backed access management'],
-    deliveryModel:
-      'Pay once through Stripe. We send each weekly report as it\'s ready, then the month-end summary after the last issue.',
-    ctaLabel: 'Buy Monthly Bundle'
+    excludes: ['No subscription billing', 'No user account or entitlement system', 'No database-backed access management']
   }
 } as const;
 

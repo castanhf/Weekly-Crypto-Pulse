@@ -3,6 +3,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const reportsDirectory = path.join(process.cwd(), 'data/reports');
+const dailiesDirectory = path.join(process.cwd(), 'data/dailies');
+
+// Keep in sync with components/pro/pro-cta.tsx (D-19).
+const PRO_COMING_SOON_NOTE = "Premium plans — coming soon. We're building deeper analysis for readers who want more.";
 
 type ReportArtifact = Readonly<{
   report: Readonly<{
@@ -34,6 +38,18 @@ const getLatestReportSlug = (): string => {
   }
 
   return latestReport.report.metadata.slug;
+};
+
+const getLatestDailySlug = (): string => {
+  const latestDailyFile = readdirSync(dailiesDirectory)
+    .filter((fileName) => fileName.endsWith('.json'))
+    .sort()
+    .at(-1);
+  if (!latestDailyFile) {
+    throw new Error('Expected at least one daily artifact in data/dailies.');
+  }
+
+  return latestDailyFile.replace(/\.json$/, '');
 };
 
 test('homepage renders and links to latest report', async ({ page }) => {
@@ -90,12 +106,14 @@ test('/reports/[slug] renders report headings', async ({ page }) => {
     'page'
   );
 
-  const proPackCta = page.getByRole('link', { name: "Buy this week's Pro Pack" });
+  const proPackCta = page.getByRole('button', { name: 'Coming soon' });
   await expect(proPackCta).toHaveCount(1);
   await expect(proPackCta).toBeVisible();
+  await expect(proPackCta).toBeDisabled();
+  await expect(page.getByText(PRO_COMING_SOON_NOTE)).toBeVisible();
 });
 
-test('/pro renders and includes primary CTAs', async ({ page }) => {
+test('/pro renders with checkout paused', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/pro');
 
@@ -111,10 +129,34 @@ test('/pro renders and includes primary CTAs', async ({ page }) => {
     'aria-current',
     'page'
   );
-  await expect(page.getByRole('link', { name: 'Buy Single Issue' })).toHaveCount(3);
-  await expect(page.getByRole('link', { name: 'Buy Monthly Bundle' })).toHaveCount(3);
+  await expect(page.getByRole('link', { name: /buy/i })).toHaveCount(0);
+  const comingSoonButtons = page.getByRole('button', { name: 'Coming soon' });
+  await expect(comingSoonButtons).toHaveCount(4);
+  for (const button of await comingSoonButtons.all()) {
+    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+  }
   await expect(page.getByRole('heading', { level: 2, name: 'Choose your coverage' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'How it works' })).toBeVisible();
+});
+
+test('checkout is paused: no page renders a Stripe link, a buy link or a price (D-19)', async ({ page, request }) => {
+  const paths = ['/', '/pro', '/reports', `/reports/${getLatestReportSlug()}`, `/reports/${getLatestDailySlug()}`];
+
+  for (const pagePath of paths) {
+    const response = await request.get(pagePath);
+    expect(response.status(), pagePath).toBe(200);
+    expect(await response.text(), pagePath).not.toContain('buy.stripe.com');
+
+    await page.goto(pagePath);
+    await expect(page.locator('a[href*="stripe.com"]'), pagePath).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /^buy (single|monthly|this week)/i }), pagePath).toHaveCount(0);
+    const bodyText = await page.locator('body').innerText();
+    expect(bodyText, pagePath).not.toMatch(/one-time|price per issue/i);
+    if (pagePath === '/pro') {
+      // /pro quotes no market data, so any dollar amount there would be a price.
+      expect(bodyText, pagePath).not.toMatch(/\$\d/);
+    }
+  }
 });
 
 test('single-page navigation items only activate on their exact routes', async ({ page }) => {

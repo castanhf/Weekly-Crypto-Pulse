@@ -4,11 +4,10 @@ import Link from 'next/link';
 import { NewsletterSignup } from '@/components/email/newsletter-signup';
 import { ContentWidth, PageHeader, PageSection, PageShell, SectionIntro, SurfaceCard } from '@/components/layout/page-shell';
 import { editorialLabelClassName, getCtaClassName, getSectionTileClassName } from '@/components/layout/ui-primitives';
-import { ProCta } from '@/components/pro/pro-cta';
+import { ProComingSoonCta } from '@/components/pro/pro-cta';
 import { TierDifferentiation } from '@/components/pro/tier-differentiation';
 import { formatCompactUsd, formatIsoDate, formatPercent } from '@/components/reports/report-formatters';
 import { getContentTierDefinition } from '@/domain/content-tier';
-import { getProCheckoutTarget } from '@/lib/pro-offers';
 import { getLatestReport } from '@/lib/reports/report-repository';
 import { createHomeMetadata } from '@/lib/seo';
 
@@ -23,17 +22,14 @@ const METRICS = [
 const EDITORIAL_PATH = [
   {
     label: 'Free',
-    price: null as string | null,
     description: 'The public layer. Weekly reports every Monday, plus shorter daily updates in between. All free.'
   },
   {
     label: 'Weekly Pro',
-    price: '$29 one-time' as string | null,
     description: 'Go deeper on one specific week when the free read is not enough.'
   },
   {
     label: 'Monthly Bundle',
-    price: '$79 one-time' as string | null,
     description: 'Follow four Pro weeks in a row, with a summary at the end of the month.'
   }
 ] as const;
@@ -58,8 +54,6 @@ export default function HomePage(): JSX.Element {
   }
 
   const latestReportHref = `/reports/${latestReport.metadata.slug}`;
-  const weeklyProCheckoutTarget = getProCheckoutTarget('singleIssue');
-  const monthlyBundleCheckoutTarget = getProCheckoutTarget('monthlyBundle');
   const freeTier = getContentTierDefinition('free');
   const weeklyProTier = getContentTierDefinition('weeklyPro');
   const monthlyBundleTier = getContentTierDefinition('monthlyBundle');
@@ -111,15 +105,12 @@ export default function HomePage(): JSX.Element {
           <div className="space-y-4">
             {EDITORIAL_PATH.map((step) => (
               <div className="space-y-1 border-l-2 border-ink/20 pl-3" key={step.label}>
-                <div className="flex items-baseline gap-2">
-                  <p className="text-base font-semibold text-ink">{step.label}</p>
-                  {step.price ? <p className="text-sm font-medium text-ink/50">{step.price}</p> : null}
-                </div>
+                <p className="text-base font-semibold text-ink">{step.label}</p>
                 <p className="text-base leading-8 text-ink/65">{step.description}</p>
               </div>
             ))}
           </div>
-          <ProCta checkoutTarget={weeklyProCheckoutTarget} label="Buy Single Issue" />
+          <ProComingSoonCta tone="light" />
         </SurfaceCard>
       </PageSection>
 
@@ -174,9 +165,8 @@ export default function HomePage(): JSX.Element {
               );
             })}
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-            <ProCta checkoutTarget={weeklyProCheckoutTarget} label="Buy Single Issue" />
-            <ProCta className={secondaryCtaClassName} label="Buy Monthly Bundle" checkoutTarget={monthlyBundleCheckoutTarget} />
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-center">
+            <ProComingSoonCta />
             <Link className={secondaryCtaClassName} href="/pro">
               View full comparison
             </Link>
