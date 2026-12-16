@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-16T21:51:37.517Z",
+  "publishedAt": "2026-12-16",
+  "slug": "2026-12-16-bitcoin-slips-below-44000-as-etf-outflows-deepen-a-broad-market-sellof",
+  "headline": "Bitcoin slips below $44,000 as ETF outflows deepen a broad market selloff",
+  "summary": "Bitcoin fell 2.75% to $43,975, unable to hold the $44,000 level as ETF outflows signal weakening institutional demand — a worrying sign given that fund inflows were a primary driver of the last rally. Ethereum dropped harder, losing 3.83%, and nearly every major asset closed in the red. The Fear & Greed index sits at 6 out of 100, deep in Extreme Fear territory, marking conditions not seen since the 2015 bear market.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "PEPE",
+        "name": "Pepe",
+        "changePct24h": 3.04,
+        "catalyst": "Pepe gained 3.04% as one of the few non-stablecoin winners in an otherwise bearish market environment.",
+        "priceUsd": 0.00000359,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "changePct24h": -5.46,
+        "catalyst": "NEAR Protocol lost 5.46% in a broader altcoin selloff as Bitcoin dominance remains elevated at 53.27% during the worst bear market since 2015.",
+        "priceUsd": 2.22,
+        "priceChange24hUsd": -0.12
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 43975,
+        "changePct24h": -2.75,
+        "marketCapUsd": 884974165620,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.999,
+        "changePct24h": -0.01,
+        "marketCapUsd": 171553722062,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1349.29,
+        "changePct24h": -3.83,
+        "marketCapUsd": 165029027139,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": 0,
+        "marketCapUsd": 69033383008,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 426.99,
+        "changePct24h": -2.2,
+        "marketCapUsd": 56153136273,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7281,
+        "changePct24h": -3.58,
+        "marketCapUsd": 46415677035,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 54.03,
+        "changePct24h": -2.9,
+        "marketCapUsd": 32182724906,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.004,
+        "changePct24h": -0.09,
+        "marketCapUsd": 28255350134,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2805,
+        "changePct24h": 0.19,
+        "marketCapUsd": 26671778563,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 62.31,
+        "changePct24h": -1.51,
+        "marketCapUsd": 14801551105,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 627,
+        "changePct24h": -0.25,
+        "marketCapUsd": 10721115953,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.19,
+        "changePct24h": -3.36,
+        "marketCapUsd": 8457010602,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 7413681411,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0436,
+        "changePct24h": -2.89,
+        "marketCapUsd": 6858841548,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 345.23,
+        "changePct24h": -1.82,
+        "marketCapUsd": 6505731844,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The day's main story is ETF outflows. Bitcoin spot ETFs — the funds that brought institutional money into crypto in early 2024 — are now seeing sustained redemptions, and the market is reading that as a signal that the same institutions are pulling back. Bitcoin's failure to hold $44,000 under that outflow pressure sent the broader market lower, with Ethereum falling harder than BTC at -3.83%.\n\nWhat makes today unusual is the reversal of a long-standing pattern. Bitcoin typically holds up better than altcoins during selloffs because it is the asset investors retreat to when they want crypto exposure with less risk. Today, according to CoinDesk, Bitcoin is falling harder than other coins — a rare dynamic that analysts associate with broad capitulation rather than a selective rotation. When even the defensive asset leads the decline, it suggests sellers are exiting positions across the board rather than repositioning within the market.\n\nThe Fear & Greed index at 6 out of 100 — deep in Extreme Fear — reflects that mood. For context, readings below 10 have historically been rare; the last comparable period was the 2015 bear market trough. That does not make this a floor, but it does mark the severity of current sentiment. NEAR Protocol's 5.46% drop led the losers, consistent with smaller-cap altcoins bearing the brunt of risk-off selling when BTC dominance is elevated at 53.27%. PEPE's 3.04% gain was the session's outlier — a small-cap memecoin catching a speculative bid while everything else fell.",
+  "worthKnowing": [
+    "Coinbase launched tokenized versions of BlackRock's IBIT and 10 other iShares ETFs on its Base blockchain, expanding institutional crypto infrastructure even as the broader market sells off.",
+    "Robinhood filed for an OCC national trust bank charter, a move that would allow it to offer crypto custody services under the same regulatory framework as traditional banks.",
+    "Senator Sherrod Brown was appointed to lead the Senate panel overseeing the CFTC, a development that could shape how derivatives and crypto markets are regulated in the coming session."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1658271724073,
+    "btcDominancePct": 53.2724,
+    "ethDominancePct": 9.9414,
+    "fearGreedIndex": 6
+  },
+  "tags": [
+    "btc-etf-outflows",
+    "blackrock-ibit",
+    "coinbase-base",
+    "robinhood-occ-charter",
+    "bear-market",
+    "extreme-fear"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
