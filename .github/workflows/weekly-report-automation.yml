@@ -17,7 +17,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: weekly-report-automation
@@ -71,9 +70,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: npm run generate:report-input
         env:
-          # GitHub Models (primary) has been retired by GitHub, so every call
-          # falls back to Anthropic, which needs this key. Same as daily-pipeline.yml.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Anthropic is the only LLM provider (D-16).
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Generate weekly report artifact

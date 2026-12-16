@@ -77,8 +77,8 @@ const MOCK_WRITER_OUTPUT = {
 
 const MOCK_LLM_RESPONSE = {
   content: JSON.stringify(MOCK_WRITER_OUTPUT),
-  provider: 'github-models' as const,
-  model: 'gpt-4o-mini' as const,
+  provider: 'anthropic' as const,
+  model: 'claude-sonnet-4-6' as const,
   usage: { inputTokens: 800, outputTokens: 600 },
   rawResponse: {}
 };
@@ -317,7 +317,7 @@ describe('generateDailyReport', () => {
     expect(btc!.marketCapUsd).toBe(1_880_000_000_000);
   });
 
-  it('calls Anthropic as primary provider', async () => {
+  it('uses Sonnet 4.6 for the writer (D-16)', async () => {
     vi.mocked(fs.readFile).mockImplementation(async (filePath) => {
       if (typeof filePath === 'string' && filePath.includes('local-daily-input')) {
         return MOCK_RESEARCHER_INPUT as ReturnType<typeof fs.readFile> extends Promise<infer T> ? T : never;
@@ -328,8 +328,7 @@ describe('generateDailyReport', () => {
     await generateDailyReport(TARGET_DATE);
 
     const llmCall = vi.mocked(callLlm).mock.calls[0];
-    expect(llmCall[1]?.primary).toBe('anthropic');
-    expect(llmCall[1]?.secondary).toBe('github-models');
+    expect(llmCall[0].model).toBe('claude-sonnet-4-6');
   });
 
   it('attempts self-correction when first LLM response fails validation', async () => {

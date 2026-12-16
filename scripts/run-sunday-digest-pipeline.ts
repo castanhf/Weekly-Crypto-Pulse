@@ -74,10 +74,9 @@ Tags: ${d.tags.join(', ')}`
   return `Write the framing paragraph for this week's Sunday digest. Here are the daily reports from this week:\n\n${entries}`;
 };
 
+// Sunday digest writer: Sonnet 4.6 (D-16, D-07). The digest is disabled (D-10).
 const SUNDAY_DIGEST_LLM = {
-  model: 'gpt-4o-mini' as const, // used only by github-models fallback; anthropic always uses Sonnet 4.6
-  primary: 'anthropic' as const,
-  secondary: 'github-models' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 
 const generateFramingParagraph = async (dailies: ReadonlyArray<RawDailyArtifact>): Promise<string> => {
@@ -90,7 +89,7 @@ const generateFramingParagraph = async (dailies: ReadonlyArray<RawDailyArtifact>
       ],
       maxTokens: 400
     },
-    { primary: SUNDAY_DIGEST_LLM.primary, secondary: SUNDAY_DIGEST_LLM.secondary, requestId: 'sunday-digest-framing' }
+    { requestId: 'sunday-digest-framing' }
   );
 
   const text = response.content;

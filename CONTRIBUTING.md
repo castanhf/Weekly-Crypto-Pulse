@@ -124,20 +124,18 @@ Researcher scripts (`generate-daily-input.ts`, `generate-report-input.ts`) use i
 
 ### Per-agent LLM config
 
-Each content-generating script defines its own `*_LLM` constant to make provider routing explicit:
+Each script that calls the LLM defines its own `*_LLM` constant, so the model is visible at the call site (D-07). Anthropic is the only provider (D-16):
 
 ```typescript
 const WRITER_LLM = {
-  model: 'gpt-4o-mini' as const, // used only by github-models fallback; anthropic ignores this
-  primary: 'anthropic' as const,
-  secondary: 'github-models' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 
 // callsite:
-await callLlm({ model: WRITER_LLM.model, ... }, { primary: WRITER_LLM.primary, secondary: WRITER_LLM.secondary, ... });
+await callLlm({ model: WRITER_LLM.model, ... }, { requestId: ... });
 ```
 
-Writer, editor, and Sunday digest use `primary: 'anthropic'`. Researchers use `primary: 'github-models'`. See `docs/operations/model-configuration.md` for the full routing table and rationale.
+Writers use Sonnet 4.6; the daily researcher and editor use Haiku 4.5. See `docs/operations/model-configuration.md` for the full routing table and rationale.
 
 ## Schema bumps
 
@@ -171,7 +169,7 @@ Current baseline: 1.1 MB / 11 chunks (post-Tailwind v4). If a chunk grows >20% b
 Two smoke tests validate environment configuration without spending significant tokens or API quota:
 
 ```bash
-npm run smoke:llm      # validates GitHub Models + Anthropic credentials; ~30 seconds
+npm run smoke:llm      # validates the Anthropic key against every pipeline model; ~10 seconds
 npm run smoke:beehiiv  # validates Beehiiv connectivity (informational; email distribution is currently disabled)
 ```
 

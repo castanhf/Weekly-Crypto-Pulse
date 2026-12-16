@@ -2,49 +2,45 @@
 
 ## Provider architecture
 
-The pipeline uses two LLM providers with automatic fallback:
+Anthropic is the only LLM provider (D-16). Each pipeline script sets its model in its own `*_LLM` constant (D-07):
 
-| Role | Provider | Model |
-|---|---|---|
-| Primary | GitHub Models | `gpt-4o-mini` (researcher input), `gpt-4o-mini` (other scripts) |
-| Fallback | Anthropic | `claude-sonnet-4-6` (all scripts) |
+| Role | Model |
+|---|---|
+| Researchers, editor | `claude-haiku-4-5` |
+| Writers (daily, weekly, Sunday digest) | `claude-sonnet-4-6` |
 
-The writer and editor pipelines (`generate-daily-report.ts`, `review-daily-report.ts`) use Anthropic as primary.
+See `docs/operations/model-configuration.md` for the per-script routing table.
 
 ### Client (`lib/llm/client.ts`)
 
-`callLlm(request, options?)` wraps both providers behind a retry + fallback loop:
-- Attempts the `primary` provider with exponential backoff (default 3 retries)
-- On exhausted retries, falls through to the `secondary` provider (same retry logic)
-- Passes `secondary: null` to disable fallback (used by smoke tests)
+`callLlm(request, options?)` calls Anthropic with retries:
+- Retries retryable errors (429, 5xx, network) with backoff: 60 s, 180 s, 540 s by default (D-03 policy)
+- Non-retryable errors (auth, other 4xx, schema validation) are thrown immediately
+- There is no cross-provider fallback. A run that still fails after its retries takes the pipeline's own failure path (the daily placeholder, or the failure email)
 
 ### Provider notes
 
-**GitHub Models** (`lib/llm/providers/github-models.ts`):
-- Reads `GITHUB_TOKEN` from the environment
-- Endpoint: `https://models.inference.ai.azure.com/chat/completions`
-- Supports `jsonMode` via `response_format: { type: 'json_object' }`
-- **Retired by GitHub on 2026-07-30** (the whole GitHub Models service, including the inference API). The host no longer resolves, so every call fails with `fetch failed`, is retried as transient (~13 min of backoff), then falls back to Anthropic. Every workflow step that calls the LLM must therefore receive `ANTHROPIC_API_KEY`.
-
 **Anthropic** (`lib/llm/providers/anthropic.ts`):
 - Reads `ANTHROPIC_API_KEY` from the environment
-- Model is hardcoded to `claude-sonnet-4-6`; the `model` field in `LlmRequest` is advisory only
+- Sends `request.model` as the model, so the script decides which model runs
 - JSON mode is handled via system-prompt instructions (no `response_format` equivalent)
+- Logs one `{"event":"usage", model, inputTokens, outputTokens}` line per call to stderr, so the cost of a run can be summed from the workflow log
+
+GitHub Models (the former primary provider) was retired by GitHub on 2026-07-30 and was removed from the code in r2.4.0.
 
 ## Smoke test
 
-`npm run smoke:llm` validates both providers end-to-end:
+`npm run smoke:llm` sends one minimal request to every model the pipeline uses:
 
 ```
 LLM Smoke Test
 ==============
-✓ GITHUB_TOKEN present
 ✓ ANTHROPIC_API_KEY present
-✓ github-models (gpt-4o-mini) responded (10in / 2out tokens): "PONG"
+✓ anthropic (claude-haiku-4-5) responded (15in / 2out tokens): "PONG"
 ✓ anthropic (claude-sonnet-4-6) responded (15in / 2out tokens): "PONG"
 ```
 
-The test exits non-zero if **either** provider fails. Both must succeed for the smoke test to pass.
+The test exits non-zero if **any** model fails.
 
 Run locally before any LLM-dependent pipeline work:
 ```bash
@@ -55,17 +51,16 @@ In CI the smoke test is not run automatically (it incurs API costs). Run it manu
 
 ## Environment variables
 
-| Variable | Provider | Notes |
-|---|---|---|
-| `GITHUB_TOKEN` | GitHub Models | Auto-injected by GitHub Actions; set in `.env.local` for local dev |
-| `ANTHROPIC_API_KEY` | Anthropic | GitHub Actions secret; set in `.env.local` for local dev; rotate annually (1 Jan) |
+| Variable | Notes |
+|---|---|
+| `ANTHROPIC_API_KEY` | GitHub Actions secret; set in `.env.local` for local dev; rotate annually (1 Jan) |
 
 ## Error kinds
 
-| Kind | Provider | Retryable | Typical cause |
-|---|---|---|---|
-| `auth` | both | No | Missing or invalid API key |
-| `rate-limit` | both | Yes | Request rate exceeded |
-| `transient` | both | Yes | 5xx from provider, network error |
-| `schema-validation` | both | No | LLM output failed JSON schema check |
-| `unknown` | both | No | Unexpected non-5xx error |
+| Kind | Retryable | Typical cause |
+|---|---|---|
+| `auth` | No | Missing or invalid API key |
+| `rate-limit` | Yes | Request rate exceeded |
+| `transient` | Yes | 5xx, network error, empty content |
+| `schema-validation` | No | LLM output failed JSON schema check |
+| `unknown` | No | Unexpected non-5xx error |

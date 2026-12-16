@@ -1,7 +1,6 @@
-import { LlmError, LlmModel, LlmRequest, LlmResponse } from '../types';
+import { LlmError, LlmRequest, LlmResponse } from '../types';
 
 const ANTHROPIC_BASE_URL = 'https://api.anthropic.com/v1';
-const ANTHROPIC_MODEL = 'claude-sonnet-4-6';
 const ANTHROPIC_VERSION = '2023-06-01';
 
 type AnthropicContentBlock = {
@@ -52,7 +51,7 @@ export const callAnthropic = async (
     .map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }));
 
   const body: Record<string, unknown> = {
-    model: ANTHROPIC_MODEL,
+    model: request.model,
     messages: nonSystemMessages,
     max_tokens: request.maxTokens ?? 4000,
     temperature: request.temperature ?? 0.3
@@ -68,7 +67,7 @@ export const callAnthropic = async (
     JSON.stringify({
       requestId,
       provider: 'anthropic',
-      model: ANTHROPIC_MODEL,
+      model: request.model,
       messageCount: request.messages.length,
       jsonMode: request.jsonMode ?? false
     })
@@ -108,14 +107,19 @@ export const callAnthropic = async (
     });
   }
 
+  const usage = {
+    inputTokens: json.usage?.input_tokens ?? 0,
+    outputTokens: json.usage?.output_tokens ?? 0
+  };
+
+  // One line per call, so the cost of a run can be summed from the logs.
+  console.error(JSON.stringify({ requestId, provider: 'anthropic', event: 'usage', model: request.model, ...usage }));
+
   return {
     content,
     provider: 'anthropic',
-    model: ANTHROPIC_MODEL as LlmModel,
-    usage: {
-      inputTokens: json.usage?.input_tokens ?? 0,
-      outputTokens: json.usage?.output_tokens ?? 0
-    },
+    model: request.model,
+    usage,
     rawResponse: json
   };
 };
