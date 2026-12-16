@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-16T21:52:52.422Z",
+  "publishedAt": "2026-12-16",
+  "slug": "2026-12-16-bitcoin-stalls-below-44000-as-etf-outflows-deepen-the-worst-bear-marke",
+  "headline": "Bitcoin stalls below $44,000 as ETF outflows deepen the worst bear market since 2015",
+  "summary": "Bitcoin failed to hold $44,000 on Tuesday, sliding 2.76% to $43,962 as ETF outflows signaled fading institutional demand — a troubling sign given that ETF inflows were the dominant bullish story of the past two years. Ethereum fell harder, dropping 3.84% to $1,348, a decline severe enough that Tether's USDT has now overtaken ETH as the second-largest crypto asset by market cap. In an unusual twist, Bitcoin is falling faster than most altcoins — the first time that's happened in three years — suggesting the market's structure is shifting in ways that go beyond a routine pullback.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "PEPE",
+        "name": "Pepe",
+        "changePct24h": 3.01,
+        "catalyst": "Pepe gained 3.01% as one of the few winners in a market-wide selloff, bucking the broader downtrend affecting top-10 assets.",
+        "priceUsd": 0.00000359,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "changePct24h": -5.43,
+        "catalyst": "NEAR Protocol fell 5.43% in a market experiencing its worst bear conditions since 2015, with Bitcoin falling harder than altcoins for the first time in three years.",
+        "priceUsd": 2.22,
+        "priceChange24hUsd": -0.12
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 43962,
+        "changePct24h": -2.76,
+        "marketCapUsd": 884713534480,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.999,
+        "changePct24h": -0.01,
+        "marketCapUsd": 171553307521,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1348.81,
+        "changePct24h": -3.84,
+        "marketCapUsd": 164980884881,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": -0.01,
+        "marketCapUsd": 69034080199,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 426.82,
+        "changePct24h": -2.22,
+        "marketCapUsd": 56129411916,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.728,
+        "changePct24h": -3.6,
+        "marketCapUsd": 46407864383,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 54.04,
+        "changePct24h": -2.87,
+        "marketCapUsd": 32182073473,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.004,
+        "changePct24h": -0.08,
+        "marketCapUsd": 28255230361,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2805,
+        "changePct24h": 0.21,
+        "marketCapUsd": 26670790559,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 62.28,
+        "changePct24h": -1.55,
+        "marketCapUsd": 14792948946,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 626.72,
+        "changePct24h": -0.23,
+        "marketCapUsd": 10717757080,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.19,
+        "changePct24h": -3.36,
+        "marketCapUsd": 8457019815,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 7412980222,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0436,
+        "changePct24h": -2.91,
+        "marketCapUsd": 6857206882,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 344.8,
+        "changePct24h": -1.86,
+        "marketCapUsd": 6494880178,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The day's main story is ETF outflows. Bitcoin spot ETFs — the products that drove much of 2024's rally by bringing institutional money into the asset class — are now seeing sustained redemptions, and the market is reading that as a signal that the same institutions are stepping back. Bitcoin's inability to hold $44,000 in this context is notable: that level had been a rough floor for several sessions, and the failure to defend it extended the drawdown.\n\nThe more structurally unusual development is that Bitcoin is falling faster than most altcoins — down 2.76% against smaller losses across much of the top 20. That's the reverse of the typical bear-market pattern, where altcoins bleed out faster than Bitcoin as traders retreat to the largest asset. When BTC leads losses, it often reflects selling pressure specifically on the institutional products tied to it, which points back to the ETF outflow story.\n\nEthereum's 3.84% drop carried its own milestone: USDT, Tether's dollar-pegged stablecoin, has now surpassed ETH by total market cap. That's a reflection of how far ETH has fallen rather than any change in Tether's standing — but it's a stark illustration of the current market's severity. The Fear & Greed index sits at 6 out of 100, deep in Extreme Fear territory, matching conditions last seen during the 2022 collapse.",
+  "worthKnowing": [
+    "Ethereum's market cap has fallen below Tether's USDT, making USDT the second-largest crypto asset — the first time ETH has lost that ranking since 2017.",
+    "BlackRock and Coinbase launched tokenized versions of IBIT and 10 other iShares ETFs on Coinbase's Base network, expanding institutional crypto infrastructure even as markets sell off.",
+    "Senator Sherrod Brown was appointed to lead the Senate panel overseeing the CFTC, a move that could shape the regulatory framework for crypto derivatives in the coming session."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1658271724073,
+    "btcDominancePct": 53.2724,
+    "ethDominancePct": 9.9414,
+    "fearGreedIndex": 6
+  },
+  "tags": [
+    "btc-etf-outflows",
+    "ethereum-market-cap",
+    "tether-usdt",
+    "blackrock-tokenization",
+    "bear-market",
+    "cftc-regulation"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
