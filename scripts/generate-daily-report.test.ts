@@ -317,6 +317,21 @@ describe('generateDailyReport', () => {
     expect(btc!.marketCapUsd).toBe(1_880_000_000_000);
   });
 
+  it('tells the writer the report covers the target day, read the next morning (D-18)', async () => {
+    vi.mocked(fs.readFile).mockImplementation(async (filePath) => {
+      if (typeof filePath === 'string' && filePath.includes('local-daily-input')) {
+        return MOCK_RESEARCHER_INPUT as ReturnType<typeof fs.readFile> extends Promise<infer T> ? T : never;
+      }
+      throw { code: 'ENOENT' };
+    });
+
+    await generateDailyReport(TARGET_DATE);
+
+    const userMessage = vi.mocked(callLlm).mock.calls[0][0].messages.find((m) => m.role === 'user');
+    expect(userMessage?.content).toContain(`Generate the daily report covering ${TARGET_DATE} (UTC).`);
+    expect(userMessage?.content).toContain('do not call it "today"');
+  });
+
   it('uses Sonnet 4.6 for the writer (D-16)', async () => {
     vi.mocked(fs.readFile).mockImplementation(async (filePath) => {
       if (typeof filePath === 'string' && filePath.includes('local-daily-input')) {

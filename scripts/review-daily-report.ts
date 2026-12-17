@@ -22,6 +22,7 @@ import { callLlm } from '../lib/llm/client';
 import { parseAndValidateLlmJson } from '../lib/llm/json-validation';
 import { loadAgentSpec } from '../lib/agents/load-spec';
 import type { DailyResearcherInput } from './generate-daily-input';
+import { resolveDailyTargetDate } from '../lib/daily/target-date';
 
 // ---------------------------------------------------------------------------
 // LLM config
@@ -145,6 +146,8 @@ const buildReviewPrompt = (
     : '';
 
   return `Review the following daily report draft (round ${revisionRound}).
+
+TIME FRAME: the draft covers the UTC day in the researcher's targetDate and readers get it the next morning (D-18). Naming the covered date or its weekday ("on Wednesday", "December 16") is correct, and so is ordinary present tense for describing what the numbers show. Fail only words that place the covered day at the reader's present: "today", "this morning", "tonight", "so far today". Report such a word under Checklist Item 8 (Factual Traceability).
 
 RESEARCHER'S FINDINGS:
 ${researcherInput}
@@ -352,7 +355,7 @@ export const reviewDailyReport = async (targetDate: string, revisionRound: numbe
 // ---------------------------------------------------------------------------
 
 const main = async (): Promise<void> => {
-  const targetDate = process.env['DAILY_TARGET_DATE'] ?? new Date().toISOString().slice(0, 10);
+  const targetDate = resolveDailyTargetDate();
   const revisionRound = Number(process.env['EDITOR_ROUND'] ?? '1');
   const result = await reviewDailyReport(targetDate, revisionRound);
   if (result.verdict === 'revision-requested') {

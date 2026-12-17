@@ -220,6 +220,27 @@ describe('generateDailyInput', () => {
     expect(userMessage?.content).toContain('source="CoinDesk"');
   });
 
+  it('asks for news published during the target UTC day (D-18)', async () => {
+    mockedFetchRecentNewsWithFallback.mockResolvedValue([]);
+
+    await generateDailyInput(TARGET_DATE);
+
+    const startMs = Date.parse(`${TARGET_DATE}T00:00:00Z`);
+    expect(mockedFetchRecentNewsWithFallback).toHaveBeenCalledWith({
+      window: { startMs, endMs: startMs + 24 * 60 * 60 * 1000 },
+      maxTotalItems: 20
+    });
+  });
+
+  it('tells the LLM which UTC day the daily covers', async () => {
+    mockedFetchRecentNewsWithFallback.mockResolvedValue([]);
+
+    await generateDailyInput(TARGET_DATE);
+
+    const userMessage = mockedCallLlm.mock.calls[0][0].messages.find((m: { role: string }) => m.role === 'user');
+    expect(userMessage?.content).toContain(`Target date: ${TARGET_DATE} (the UTC day this daily covers`);
+  });
+
   it('sends empty news prompt when fetchRecentNewsWithFallback returns empty', async () => {
     mockedFetchRecentNewsWithFallback.mockResolvedValue([]);
 
@@ -227,7 +248,7 @@ describe('generateDailyInput', () => {
 
     const llmCall = mockedCallLlm.mock.calls[0];
     const userMessage = llmCall[0].messages.find((m: { role: string }) => m.role === 'user');
-    expect(userMessage?.content).toContain('No real news available');
+    expect(userMessage?.content).toContain('No real news was published on this date');
   });
 
   it('always produces exactly 1 winner and 1 loser (top-N rule)', async () => {

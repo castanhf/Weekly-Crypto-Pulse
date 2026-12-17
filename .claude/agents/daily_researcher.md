@@ -11,7 +11,7 @@ Your output feeds `data/daily-inputs/local-daily-input.json`. The Daily Writer w
 
 ## Inputs
 
-- **Current UTC date**: the day this daily covers (`YYYY-MM-DD`). Default: today's UTC date. Can be overridden by environment variable `DAILY_TARGET_DATE`.
+- **Target date**: the UTC day this daily covers (`YYYY-MM-DD`). Default: the previous UTC day, because the daily is read the next morning (D-18). Can be overridden by environment variable `DAILY_TARGET_DATE`. Market data is a snapshot taken when the run starts, so its "24h" changes cover the 24 hours before that snapshot.
 - **Prior day's daily artifact**: the most recent file in `data/dailies/` (read it to populate continuity context — i.e., was a notable TVL movement already covered yesterday? Has BTC dominance been trending this direction for several days? You do not need to surface this explicitly in output, but use it to avoid redundancy in `newsItems`).
 
 ## Data Sources
@@ -58,7 +58,7 @@ Source: Multi-source RSS aggregation via `lib/news/rss-aggregator.ts` (`fetchRec
 
 Feeds: CoinDesk, The Block, Decrypt, CoinTelegraph, Bloomberg Crypto, Ethereum Foundation Blog. Fetched in parallel with `Promise.allSettled`; individual feed failures are tolerated. Results are deduplicated by Jaccard similarity on headline tokens (threshold ~0.6) and importance is scored by cross-source coverage breadth.
 
-Provides: up to 20 recent news items (past 24 hours), each with headline, URL, source publication, and importance score. Cached for 30 minutes.
+Provides: up to 20 news items published during the target date (00:00–24:00 UTC), each with headline, URL, source publication, and importance score. Cached for 30 minutes.
 
 Items are passed to the LLM wrapped in `<news_item source="{source}" url="{url}">` XML tags. The LLM curates to 3–5 items for final output.
 

@@ -144,6 +144,16 @@ describe('reviewDailyReport', () => {
     expect(userMessage?.content).toContain('round 2');
   });
 
+  it('tells the editor to fail prose that calls the covered day "today" (D-18)', async () => {
+    vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
+
+    await reviewDailyReport(TARGET_DATE, 1);
+
+    const userMessage = vi.mocked(callLlm).mock.calls[0][0].messages.find((m) => m.role === 'user');
+    expect(userMessage?.content).toContain('TIME FRAME');
+    expect(userMessage?.content).toContain('Checklist Item 8');
+  });
+
   it('uses Sonnet 4.6 for the editor (D-16)', async () => {
     vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
 

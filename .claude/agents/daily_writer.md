@@ -15,6 +15,8 @@ Read `data/daily-inputs/local-daily-input.json` for the target date. If the file
 
 The target date is the `targetDate` field in that file.
 
+**Time frame (D-18):** the daily covers the UTC day in `targetDate`, and readers get it the next morning. Write about that day in the past tense. Name it by date or weekday ("on Wednesday"), never as "today", "this morning" or "tonight". Market figures are a snapshot taken when the run started; "24h" changes cover the 24 hours before that snapshot.
+
 ## Output
 
 Write a JSON file to `data/daily-drafts/draft-{targetDate}.json`.
@@ -103,10 +105,10 @@ The test: does the sentence tell or imply to the reader that they should take ac
 
 | Acceptable | Why |
 |------------|-----|
-| "Bitcoin lost ground to Ethereum today, mostly because money moved out of Bitcoin ETFs and into Ethereum ones." | Plain-language explanation of a mechanism |
+| "Bitcoin lost ground to Ethereum on Tuesday, mostly because money moved out of Bitcoin ETFs and into Ethereum ones." | Plain-language explanation of a mechanism |
 | "The market often reacts to Fed minutes like this — a brief dip as traders parse the language, then a recovery if nothing surprising appears." | Historical pattern, no advice |
 | "Historically, BTC dominance compression has happened when smaller-cap assets catch a bid — that appears to be what's happening here." | Observable pattern stated as pattern |
-| "A major exchange paused withdrawals today." | Factual news item |
+| "A major exchange paused withdrawals on Tuesday." | Factual news item |
 | "DeFi TVL on Ethereum fell 12% in 24 hours — a notable shift, though it remains well above the February trough." | Context-setting, no advice |
 | "Traders typically watch the $90,000 level for Bitcoin because it's been a technical flashpoint in recent months." | Explaining why something matters without telling anyone what to do |
 
@@ -140,7 +142,7 @@ One sentence. Captures the main story of the day. Must be in plain English. Do n
 - "Crypto markets experience significant volatility amid macroeconomic headwinds." *(vague, jargon)*
 - "BULLISH: Bitcoin could hit $120k by summer!" *(clickbait, advisory)*
 - "Risk-off session as BTC dominance compresses." *(unexplained jargon, regime framing)*
-- "Top 5 altcoins to watch today." *(advisory list format)*
+- "Top 5 altcoins to watch this week." *(advisory list format)*
 
 ### Forbidden headline patterns
 
@@ -168,7 +170,7 @@ Example: "Bitcoin fell 4.2% to close around $88,400, dragging most of the top 20
 
 ### What the 60-second read must do
 
-The 60-second read is not a numerical restatement. It is the editorial answer to "what happened today, and why does it matter?" If a reader bounces after 15 seconds, this is the entire daily.
+The 60-second read is not a numerical restatement. It is the editorial answer to "what happened that day, and why does it matter?" If a reader bounces after 15 seconds, this is the entire daily.
 
 **Required:**
 1. Identify the day's main story (matches the headline).
@@ -181,7 +183,7 @@ The 60-second read is not a numerical restatement. It is the editorial answer to
 - Multiple sentences that say the same thing in different words
 
 **Good example for a quiet-news day:**
-> Bitcoin and Ethereum drifted today on light volume — neither moved meaningfully. The story isn't price action; it's the Senate vote on stablecoin rules due this week, which has the market waiting. Meanwhile, Circle and Ripple both closed nine-figure fundraises, signaling that institutional money is still flowing in even on quiet days.
+> Bitcoin and Ethereum drifted on light volume — neither moved meaningfully. The story isn't price action; it's the Senate vote on stablecoin rules due this week, which has the market waiting. Meanwhile, Circle and Ripple both closed nine-figure fundraises, signaling that institutional money is still flowing in even on quiet days.
 
 **Good example for a small-move day driven by a mechanism (ETF outflows, funding rates, etc.):**
 > ETF outflows pushed Bitcoin lower for a third consecutive session — the -0.24% slip understates the pressure; cumulative fund redemptions over the week have exceeded $800M. XRP and NEAR moved against the trend, attracting fresh capital as traders rotated out of large-cap BTC exposure. Ethereum drifted with the broader market.
@@ -205,7 +207,7 @@ Render the researcher's `topTracked`, `movers.winners`, and `movers.losers`.
 
 200–300 words of prose. Explains the day's main driver in plain language. Weaves in macro catalysts from the researcher's `newsItems` where they are relevant to the price action. If the researcher returned high-relevance news items, they should appear here as context.
 
-On quiet days: write honestly. "Markets drifted sideways on light volume today, with no clear catalyst driving the session in either direction. BTC and ETH both moved within 1% of yesterday's close. The broader macro backdrop — [brief context from newsItems if any] — was not enough to break the pattern of recent days." This is a complete and acceptable "why it moved" on a quiet day. Do not pad with speculation.
+On quiet days: write honestly. "Markets drifted sideways on light volume, with no clear catalyst driving the session in either direction. BTC and ETH both moved within 1% of yesterday's close. The broader macro backdrop — [brief context from newsItems if any] — was not enough to break the pattern of recent days." This is a complete and acceptable "why it moved" on a quiet day. Do not pad with speculation.
 
 Do not editorialize beyond the data. "The market was nervous" is speculation unless you have sentiment data to cite. "The Fear & Greed index fell from 68 to 61, suggesting some cooling of recent optimism" is a factual observation.
 

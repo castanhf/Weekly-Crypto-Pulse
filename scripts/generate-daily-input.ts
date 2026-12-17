@@ -9,7 +9,8 @@
  * Called as step 1 in the daily pipeline, before generate-daily-report.ts.
  *
  * Required env vars: ANTHROPIC_API_KEY (the only LLM provider, D-16).
- * Optional env vars: DAILY_TARGET_DATE (YYYY-MM-DD override for target date).
+ * Optional env vars: DAILY_TARGET_DATE (YYYY-MM-DD override for target date;
+ * default: the previous UTC day, D-18).
  *
  * DRIFT TRACKING: This script shares ~70% of data-gathering logic with the
  * weekly researcher (scripts/generate-report-input.ts). Shared logic lives in:
@@ -37,6 +38,7 @@ import { computeMovers, DAILY_TOP_N } from '../lib/markets/winners-losers';
 import type { ComputedMover, MarketRegime, SectionLabels } from '../lib/markets/winners-losers';
 import { fetchTopChainsTvl, detectNotableTvlMovements } from '../lib/markets/defi-llama';
 import { fetchRecentNewsWithFallback } from '../lib/news/rss-aggregator';
+import { resolveDailyTargetDate, utcDayWindow } from '../lib/daily/target-date';
 
 // ---------------------------------------------------------------------------
 // LLM config
@@ -150,19 +152,8 @@ const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
 // Date helpers
 // ---------------------------------------------------------------------------
 
-const getTodayUtc = (): string => new Date().toISOString().slice(0, 10);
-
-export const resolveTargetDate = (): string => {
-  const override = process.env['DAILY_TARGET_DATE'];
-  if (override) {
-    const trimmed = override.trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-      throw new Error(`Invalid DAILY_TARGET_DATE: "${trimmed}". Expected YYYY-MM-DD.`);
-    }
-    return trimmed;
-  }
-  return getTodayUtc();
-};
+// The day a run covers: DAILY_TARGET_DATE, or the previous UTC day (D-18).
+export const resolveTargetDate = (): string => resolveDailyTargetDate();
 
 // ---------------------------------------------------------------------------
 // Data fetching with cache
@@ -279,10 +270,11 @@ const buildUserPrompt = (
       : ['  None meeting threshold'];
 
   const newsSection = wrappedNews
-    ? `NEWS ITEMS (real, from RSS aggregation — select and summarize the 3-5 most relevant):\n${wrappedNews}`
-    : 'NEWS ITEMS: No real news available for this date. Return newsItems as [].';
+    ? `NEWS ITEMS (real, from RSS aggregation, published on ${targetDate} UTC — select and summarize the 3-5 most relevant):\n${wrappedNews}`
+    : 'NEWS ITEMS: No real news was published on this date. Return newsItems as [].';
 
-  return `Target date: ${targetDate}
+  return `Target date: ${targetDate} (the UTC day this daily covers; readers get it the next morning)
+Market figures below are a snapshot taken when this run started, so "24h" changes cover the 24 hours before the snapshot.
 
 MARKET SNAPSHOT
 - Total crypto market cap: $${(totalMarketCap / 1e12).toFixed(3)}T
@@ -459,7 +451,8 @@ export const generateDailyInput = async (targetDate: string): Promise<void> => {
   }
 
   // 3. Fetch news via RSS aggregator
-  const newsItems = await fetchRecentNewsWithFallback({ hoursBack: 24, maxTotalItems: 20 });
+  // Only news published during the UTC day this daily covers (D-18).
+  const newsItems = await fetchRecentNewsWithFallback({ window: utcDayWindow(targetDate), maxTotalItems: 20 });
   console.log(`  RSS news: ${newsItems.length} items`);
 
   // 4. Critical-field check

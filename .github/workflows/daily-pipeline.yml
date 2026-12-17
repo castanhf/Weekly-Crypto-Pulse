@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       target_date:
-        description: 'Target date (YYYY-MM-DD). Leave blank to default to today UTC.'
+        description: 'UTC day the daily covers (YYYY-MM-DD). Leave blank for the previous UTC day (D-18).'
         required: false
         type: string
 
@@ -46,8 +46,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # A scheduled run that GitHub starts after midnight UTC still belongs to
-      # the previous day's 06:23 slot; target that day instead of skipping it.
+      # The daily covers the previous UTC day (D-18): the 06:00 run on the 17th
+      # covers the 16th. A scheduled run that GitHub starts after midnight UTC
+      # still belongs to the previous day's 06:23 slot, so it covers the day
+      # before that slot.
       - name: Resolve target date
         id: target
         env:
@@ -57,9 +59,9 @@ jobs:
           if [[ -n "$INPUT_DATE" ]]; then
             DATE="$INPUT_DATE"
           elif [[ "$EVENT_NAME" == "schedule" && 10#$(date -u +%H) -lt 6 ]]; then
-            DATE=$(date -u -d 'yesterday' +%Y-%m-%d)
+            DATE=$(date -u -d '2 days ago' +%Y-%m-%d)
           else
-            DATE=$(date -u +%Y-%m-%d)
+            DATE=$(date -u -d 'yesterday' +%Y-%m-%d)
           fi
           echo "Target date: $DATE"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
