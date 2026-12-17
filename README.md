@@ -20,7 +20,7 @@ Every Monday at 06:00 UTC, a Vercel Cron Job starts the GitHub Actions workflow 
 
 Free readers see reports on the site. Paid readers receive a watermarked Markdown deliverable by email after Stripe payment.
 
-A daily pipeline (newsroom-handoff agent flow: researcher → writer → editor) shipped in R2.1, running every day at 06:00 UTC (started by a Vercel Cron Job; see D-14).
+A daily pipeline (newsroom-handoff agent flow: researcher → writer → editor) shipped in R2.1, running every day at 06:00 UTC (started by a Vercel Cron Job; see D-14). Each daily covers the previous UTC day (D-18).
 
 ## Architecture
 

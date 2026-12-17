@@ -17,7 +17,7 @@ const escapeHtml = (value: string): string =>
 const renderWorthKnowingHtml = (items: ReadonlyArray<string>): string => {
   if (items.length === 0) return '';
   const listItems = items.map((item) => `<li style="margin-bottom:8px;font-size:14px;color:${MUTED};line-height:1.5">${escapeHtml(item)}</li>`).join('\n');
-  return `<h2 style="font-size:15px;font-weight:600;color:${PAPER};margin:24px 0 12px">Top things worth knowing today</h2>
+  return `<h2 style="font-size:15px;font-weight:600;color:${PAPER};margin:24px 0 12px">Top things worth knowing</h2>
 <ul style="list-style:disc;padding-left:20px;margin:0">${listItems}</ul>`;
 };
 
@@ -60,7 +60,7 @@ This digest is informational only and is not investment advice.
 const renderDailyDigestPlaintext = (daily: DailyArtifact, reportUrl: string): string => {
   const worthKnowingSection =
     daily.worthKnowing.length > 0
-      ? `\nTop things worth knowing today:\n${daily.worthKnowing.map((item) => `• ${item}`).join('\n')}`
+      ? `\nTop things worth knowing:\n${daily.worthKnowing.map((item) => `• ${item}`).join('\n')}`
       : '';
 
   return `${SITE_NAME} — Daily digest

@@ -37,7 +37,7 @@ function ArtifactCard({ artifact }: { artifact: Artifact }): JSX.Element {
       <SurfaceCard className="space-y-4 p-5 sm:space-y-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-muted">
-            Published {formatIsoDate(daily.publishedAt)}
+            Covers {formatIsoDate(daily.publishedAt)} (UTC)
           </p>
           <span className="inline-flex rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-accent">
             Daily

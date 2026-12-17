@@ -350,6 +350,25 @@ const finalOutput = {
 
 ---
 
+## D-18 — The daily covers the previous UTC day (r2.4.0)
+
+**Decision (operator, 2026-12-16):** The daily is a morning paper. The run that starts around 06:00 UTC covers the previous UTC day, and that day is the artifact's date (`publishedAt` and the slug prefix). The run on 2026-12-18 publishes the daily for 2026-12-17.
+
+**Rationale:** Before this, the 06:00 run was dated the day it ran, but 18 of the 24 hours its figures covered and most of its news belonged to the day before, so the date and the content did not match. Dating the daily by the day it covers makes the archive honest and fits the "morning edition" promise of D-14.
+
+**Implementation constraints:**
+- `lib/daily/target-date.ts` resolves the day: `DAILY_TARGET_DATE` when set, otherwise the previous UTC day. Every daily script uses it.
+- The workflow targets the previous UTC day. A scheduled run that GitHub starts after midnight UTC still belongs to the previous day's slot, so it targets the day before that slot. An explicit `target_date` input is the covered day and bypasses the idempotency check (D-14).
+- News is limited to items published during the covered day (00:00–24:00 UTC).
+- Market data (prices, 24h changes, market cap, dominance, Fear & Greed) is still a snapshot taken when the run starts. At 06:00 UTC the "24h" window is 06:00 to 06:00, so it overlaps the covered day by 18 hours, not all 24. The prompts say so; the writer must not present those figures as the exact close of the day.
+- Writer and editor prompts treat the covered day in the past tense; prose that calls it "today" fails the editor's Factual Traceability check.
+- Daily pages show "Covers <date> (UTC)" instead of "Published <date>". The schema is unchanged.
+- **Switch-over:** the last daily before this change is dated the day it ran. The first run after the deploy targets that same date, finds it, and skips, so there is no new daily on that one morning. No date is published twice.
+
+**Re-examine condition:** If readers need exact day-close figures (for example for a price table), take them from a historical price endpoint instead of the live snapshot.
+
+---
+
 ## D-19 — Checkout paused until release 3.0 decides the paid model (r2.4.0)
 
 **Decision (operator, 2026-12-16):** Paid checkout is paused. Both Stripe Payment Links (Weekly Pro single issue and Monthly Bundle) are deactivated in Stripe, and the site no longer renders any link to them. Every former buy CTA (home page, `/pro`, and the end-of-report block on weekly and daily pages) is now a disabled grey button with no link, followed by the note: "Premium plans — coming soon. We're building deeper analysis for readers who want more." Prices are no longer shown anywhere on the site. The checkout stays paused until release 3.0 decides the paid model.

@@ -39,7 +39,7 @@ export function DailyReportPage({ artifact, prev = null, next = null }: DailyRep
           <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-accent">
             Daily
           </span>
-          <p className="text-xs text-muted">Published {formatIsoDate(publishedAt)}</p>
+          <p className="text-xs text-muted">Covers {formatIsoDate(publishedAt)} (UTC)</p>
         </div>
         <h1 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">{headline}</h1>
         <ul className="flex flex-wrap gap-2">

@@ -65,6 +65,22 @@ describe('fetchRecentNews', () => {
     expect(result[0]!.headline).toBe('Recent item');
   });
 
+  it('keeps only items inside an explicit window, end exclusive (D-18)', async () => {
+    setMockRaw([
+      [
+        makeRaw('Day before', 'CoinDesk', '2026-05-08T23:59:59.000Z'),
+        makeRaw('Start of day', 'CoinDesk', '2026-05-09T00:00:00.000Z'),
+        makeRaw('Late in the day', 'CoinDesk', '2026-05-09T23:30:00.000Z'),
+        makeRaw('Next midnight', 'CoinDesk', '2026-05-10T00:00:00.000Z'),
+        makeRaw('Morning after', 'CoinDesk', ONE_HOUR_AGO)
+      ],
+      [], [], [], [], []
+    ]);
+    const startMs = Date.parse('2026-05-09T00:00:00.000Z');
+    const result = await fetchRecentNews({ window: { startMs, endMs: startMs + 24 * 60 * 60 * 1000 } });
+    expect(result.map((r) => r.headline).sort()).toEqual(['Late in the day', 'Start of day']);
+  });
+
   it('includes items within hoursBack window', async () => {
     setMockRaw([
       [makeRaw('Item at 2h ago', 'CoinDesk', TWO_HOURS_AGO)],

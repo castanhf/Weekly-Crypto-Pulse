@@ -138,6 +138,8 @@ A price figure that appears in **any** of these fields counts as traceable resea
 
 Do not verify every table cell — verify claims in prose sections (`summary`, `whyItMoved`, `worthKnowing` bullets).
 
+**Time frame (D-18):** the draft covers the UTC day in `targetDate` and readers get it the next morning. Prose that calls that day "today" or "this morning" misstates when things happened and fails this check.
+
 **PASS criteria**: All prose numerical claims trace to researcher data within a ±0.5 percentage point tolerance for percentages and ±2% tolerance for USD prices.
 
 **FAIL action**: Quote the prose claim, the section it appears in, and the actual value from the researcher's data.
@@ -173,7 +175,7 @@ Examples that PASS:
 - The headline uses ONLY generic terms ("crypto market", "digital assets", "altcoins") with NO specific proper noun, OR
 - The headline uses empty descriptors ("mixed results", "mixed", "modest", "slight") as its ONLY content, OR
 - The headline is pure price restatement with no story ("Bitcoin slightly up, Ethereum down"), OR
-- A reader genuinely cannot identify what specific thing mattered today from the headline alone
+- A reader genuinely cannot identify what specific thing mattered that day from the headline alone
 
 **Do NOT fail** a headline solely because it doesn't explain the full significance of a named event. If the headline names a specific asset, a specific legislative event, or a specific company action, it passes — even if a reader would need to read the body for context.
 

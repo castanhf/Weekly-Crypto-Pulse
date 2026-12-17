@@ -17,6 +17,11 @@ export type NewsItem = {
 
 export type FetchOptions = {
   readonly hoursBack?: number;
+  /**
+   * Keep only items published in [startMs, endMs). Replaces `hoursBack` when
+   * set; the daily uses it to keep the news to the UTC day it covers (D-18).
+   */
+  readonly window?: { readonly startMs: number; readonly endMs: number };
   readonly maxTotalItems?: number;
   readonly perSourceCap?: number;
 };
@@ -193,8 +198,9 @@ const fetchFeed = async (feed: RssSource): Promise<RawItem[]> => {
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
 export const fetchRecentNews = async (options: FetchOptions = {}): Promise<NewsItem[]> => {
-  const { hoursBack = 24, maxTotalItems = 20, perSourceCap = 10 } = options;
-  const cutoff = Date.now() - hoursBack * 60 * 60 * 1000;
+  const { hoursBack = 24, maxTotalItems = 20, perSourceCap = 10, window } = options;
+  const startMs = window?.startMs ?? Date.now() - hoursBack * 60 * 60 * 1000;
+  const endMs = window?.endMs ?? Number.POSITIVE_INFINITY;
 
   const rawBySource = await getCached<RawItem[][]>('rss-news-feeds', CACHE_TTL_MS, async () => {
     const results = await Promise.allSettled(RSS_SOURCES.map(fetchFeed));
@@ -211,7 +217,7 @@ export const fetchRecentNews = async (options: FetchOptions = {}): Promise<NewsI
       .filter((item) => {
         if (!item.headline || !item.publishedAt) return false;
         const ts = Date.parse(item.publishedAt);
-        return !Number.isNaN(ts) && ts >= cutoff;
+        return !Number.isNaN(ts) && ts >= startMs && ts < endMs;
       })
       .slice(0, perSourceCap)
       .map((item) => ({ ...item, source }));
