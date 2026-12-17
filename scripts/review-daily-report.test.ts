@@ -188,3 +188,45 @@ describe('reviewDailyReport', () => {
     expect(result.passCount).toBe(0);
   });
 });
+describe('buildResearcherSummary', () => {
+  it('passes topTracked prices and market caps to the editor (Checklist Item 8 sources)', async () => {
+    const { buildResearcherSummary } = await import('./review-daily-report');
+    const input = {
+      ...JSON.parse(MOCK_RESEARCHER),
+      topTracked: [{
+        symbol: 'BTC', name: 'Bitcoin', marketCapRank: 1, priceUsd: 95_123.45, changePct24h: 1.2,
+        marketCapUsd: 1_890_000_000_000, isStablecoin: false, isWrappedOrDerivative: false
+      }]
+    };
+    const summary = JSON.parse(buildResearcherSummary(input));
+    expect(summary.topTracked[0]).toEqual({
+      symbol: 'BTC', priceUsd: 95_123.45, changePct24h: 1.2, marketCapUsd: 1_890_000_000_000,
+      isStablecoin: false, isWrappedOrDerivative: false
+    });
+  });
+
+  it('sends the topTracked prices in the editor prompt', async () => {
+    vi.mocked(callLlm).mockReset();
+    vi.mocked(fs.access).mockReset().mockRejectedValue({ code: 'ENOENT' });
+    const researcher = JSON.stringify({
+      ...JSON.parse(MOCK_RESEARCHER),
+      topTracked: [{
+        symbol: 'ETH', name: 'Ethereum', marketCapRank: 2, priceUsd: 3_456.78, changePct24h: -0.8,
+        marketCapUsd: 417_000_000_000, isStablecoin: false, isWrappedOrDerivative: false
+      }]
+    });
+    vi.mocked(fs.readFile).mockReset().mockImplementation((async (p: unknown) => {
+      const filePath = String(p);
+      if (filePath.includes(`draft-${TARGET_DATE}.json`)) return MOCK_DRAFT;
+      if (filePath.includes('local-daily-input')) return researcher;
+      throw { code: 'ENOENT' };
+    }) as unknown as typeof fs.readFile);
+    vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
+
+    await reviewDailyReport(TARGET_DATE, 1);
+
+    const prompt = vi.mocked(callLlm).mock.calls.at(-1)![0].messages.at(-1)!.content as string;
+    expect(prompt).toContain('"priceUsd": 3456.78');
+    expect(prompt).toContain('"marketCapUsd": 417000000000');
+  });
+});

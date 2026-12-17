@@ -246,6 +246,28 @@ const validateEditorResponse = (parsed: unknown): EditorLlmOutput => {
 // Main export
 // ---------------------------------------------------------------------------
 
+/**
+ * The researcher data the editor checks the draft against. topTracked keeps
+ * priceUsd and marketCapUsd: Checklist Item 8 lists them as traceable sources,
+ * so dropping them made the editor fail correct BTC/ETH prices as untraceable.
+ */
+export function buildResearcherSummary(input: DailyResearcherInput): string {
+  return JSON.stringify({
+    targetDate: input.targetDate,
+    marketSnapshot: input.marketSnapshot,
+    topTracked: input.topTracked.map((a) => ({
+      symbol: a.symbol,
+      priceUsd: a.priceUsd,
+      changePct24h: a.changePct24h,
+      marketCapUsd: a.marketCapUsd,
+      isStablecoin: a.isStablecoin,
+      isWrappedOrDerivative: a.isWrappedOrDerivative
+    })),
+    movers: input.movers,
+    newsItems: input.newsItems
+  }, null, 2);
+}
+
 export const reviewDailyReport = async (targetDate: string, revisionRound: number): Promise<ReviewOutcome> => {
   console.log(`[daily-review] Reviewing draft for ${targetDate} (round ${revisionRound})…`);
 
@@ -306,13 +328,7 @@ export const reviewDailyReport = async (targetDate: string, revisionRound: numbe
 
   // Format inputs for LLM (truncate researcher for prompt size)
   const researcherInput = JSON.parse(researcherContent) as DailyResearcherInput;
-  const researcherSummary = JSON.stringify({
-    targetDate: researcherInput.targetDate,
-    marketSnapshot: researcherInput.marketSnapshot,
-    topTracked: researcherInput.topTracked.map((a) => ({ symbol: a.symbol, changePct24h: a.changePct24h, isStablecoin: a.isStablecoin, isWrappedOrDerivative: a.isWrappedOrDerivative })),
-    movers: researcherInput.movers,
-    newsItems: researcherInput.newsItems
-  }, null, 2);
+  const researcherSummary = buildResearcherSummary(researcherInput);
 
   // Call LLM
   console.log('  Calling LLM (editor)…');
