@@ -174,7 +174,7 @@ const buildUserPrompt = (input: DailyResearcherInput, revisionNotes: string | nu
   const revisionSection = revisionNotes ? `\n${revisionNotes}\n\nFix ALL of the above issues in this new attempt.\n` : '';
 
   return `${revisionSection}Generate the daily report covering ${targetDate} (UTC).
-Readers get it the next morning: write about ${targetDate} in the past tense and do not call it "today". Market figures are a snapshot taken when the run started; "24h" changes cover the 24 hours before that snapshot.
+Readers get it the next morning: write about ${targetDate} in the past tense; name it by date or weekday, and do not call it "today", "this morning" or "tonight". Market figures are a snapshot taken when the run started; "24h" changes cover the 24 hours before that snapshot.
 
 MARKET SNAPSHOT
 - Total market cap: $${(marketSnapshot.totalMarketCapUsd / 1e12).toFixed(3)}T

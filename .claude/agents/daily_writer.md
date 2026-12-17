@@ -15,7 +15,7 @@ Read `data/daily-inputs/local-daily-input.json` for the target date. If the file
 
 The target date is the `targetDate` field in that file.
 
-**Time frame (D-18):** the daily covers the UTC day in `targetDate`, and readers get it the next morning. Write about that day in the past tense and never call it "today" or "this morning". Market figures are a snapshot taken when the run started; "24h" changes cover the 24 hours before that snapshot.
+**Time frame (D-18):** the daily covers the UTC day in `targetDate`, and readers get it the next morning. Write about that day in the past tense. Name it by date or weekday ("on Wednesday"), never as "today", "this morning" or "tonight". Market figures are a snapshot taken when the run started; "24h" changes cover the 24 hours before that snapshot.
 
 ## Output
 

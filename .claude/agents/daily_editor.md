@@ -138,7 +138,7 @@ A price figure that appears in **any** of these fields counts as traceable resea
 
 Do not verify every table cell — verify claims in prose sections (`summary`, `whyItMoved`, `worthKnowing` bullets).
 
-**Time frame (D-18):** the draft covers the UTC day in `targetDate` and readers get it the next morning. Prose that calls that day "today" or "this morning" misstates when things happened and fails this check.
+**Time frame (D-18):** the draft covers the UTC day in `targetDate` and readers get it the next morning. Naming the covered date or its weekday ("on Wednesday", "December 16") is correct, and so is ordinary present tense for describing what the numbers show. Fail only words that place the covered day at the reader's present: "today", "this morning", "tonight", "so far today". Such a word fails this check.
 
 **PASS criteria**: All prose numerical claims trace to researcher data within a ±0.5 percentage point tolerance for percentages and ±2% tolerance for USD prices.
 

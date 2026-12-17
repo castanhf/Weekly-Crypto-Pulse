@@ -147,7 +147,7 @@ const buildReviewPrompt = (
 
   return `Review the following daily report draft (round ${revisionRound}).
 
-TIME FRAME: the draft covers the UTC day in the researcher's targetDate and readers get it the next morning (D-18). Prose that calls that day "today" or "this morning" misstates when things happened: fail it under Checklist Item 8 (Factual Traceability).
+TIME FRAME: the draft covers the UTC day in the researcher's targetDate and readers get it the next morning (D-18). Naming the covered date or its weekday ("on Wednesday", "December 16") is correct, and so is ordinary present tense for describing what the numbers show. Fail only words that place the covered day at the reader's present: "today", "this morning", "tonight", "so far today". Report such a word under Checklist Item 8 (Factual Traceability).
 
 RESEARCHER'S FINDINGS:
 ${researcherInput}
