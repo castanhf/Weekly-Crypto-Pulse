@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-17T12:14:22.537Z",
+  "publishedAt": "2026-12-16",
+  "slug": "2026-12-16-bitcoin-and-ethereum-rebound-sharply-but-fear-greed-sits-at-8-as-black",
+  "headline": "Bitcoin and Ethereum rebound sharply, but Fear & Greed sits at 8 as BlackRock tokenizes iShares ETFs on Base",
+  "summary": "Wednesday brought a broad crypto recovery — Bitcoin climbed 3.92% to $45,705 and Ethereum gained 4.62% to $1,435.61 — yet the Fear & Greed Index held at an extreme-fear reading of 8, signaling that the rebound has not restored confidence. The day's most consequential development was off the price chart: Coinbase launched tokenized versions of BlackRock's IBIT and ten other iShares ETFs on its Base network, a concrete step toward institutional on-chain access. Ethena led all movers with a 13.77% gain, while stablecoin supply contracted to its lowest level since 2025.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "ENA",
+        "name": "Ethena",
+        "changePct24h": 13.77,
+        "catalyst": "No specific catalyst was identified from available news. The move had no clear named driver.",
+        "priceUsd": 0.11288,
+        "priceChange24hUsd": 0.02
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": -9.88,
+        "catalyst": "No specific catalyst was identified from available news.",
+        "priceUsd": 3.57,
+        "priceChange24hUsd": -0.35
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 45705,
+        "changePct24h": 3.92,
+        "marketCapUsd": 919793520075,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1435.61,
+        "changePct24h": 4.62,
+        "marketCapUsd": 175591700926,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9992,
+        "changePct24h": 0.01,
+        "marketCapUsd": 171585873626,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9996,
+        "changePct24h": 0.01,
+        "marketCapUsd": 69106677393,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 436.1,
+        "changePct24h": 2.12,
+        "marketCapUsd": 57351240742,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7661,
+        "changePct24h": 4.08,
+        "marketCapUsd": 48833297815,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 57.08,
+        "changePct24h": 3.28,
+        "marketCapUsd": 34001226628,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.047,
+        "changePct24h": 4.16,
+        "marketCapUsd": 29448627110,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2784,
+        "changePct24h": -1.1,
+        "marketCapUsd": 26476072743,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 65.77,
+        "changePct24h": 3.3,
+        "marketCapUsd": 15623633481,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 666.89,
+        "changePct24h": 8.29,
+        "marketCapUsd": 11403158244,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.99,
+        "changePct24h": -4.92,
+        "marketCapUsd": 8265966102,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 7428288011,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.046,
+        "changePct24h": 5.69,
+        "marketCapUsd": 7230578282,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 364.44,
+        "changePct24h": 2.84,
+        "marketCapUsd": 6867949595,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Wednesday's gains were broad but came against a backdrop of extreme fear. The Fear & Greed Index sat at 8 out of 100 — deep in extreme-fear territory — even as Bitcoin rose nearly 4% and Ethereum climbed above 4%. That gap between price action and sentiment reflects a market still digesting a rough stretch: a CoinDesk analysis noted that Bitcoin has been falling harder than altcoins for the first time in three years, a reversal of the usual pattern where smaller assets take the bigger hit during downturns. BTC dominance held at 53.49%, but the altcoin outperformance on Wednesday — Dogecoin up 5.69%, Zcash up 8.29%, XRP up 4.08% — extended that trend. The day's most concrete development was institutional rather than speculative: Coinbase launched tokenized versions of BlackRock's IBIT Bitcoin ETF and ten other iShares funds on its Base blockchain network. Tokenization here means converting traditional fund shares into on-chain tokens that can be held and transferred without going through conventional brokerage infrastructure. The move signals that large institutions are building on-chain access points even during a period of market weakness. Stablecoin supply contracting to its lowest level since 2025 points to reduced on-chain liquidity — fewer dollars parked in stablecoins typically means less dry powder available for buying. That context makes the day's price recovery notable, though the extreme-fear reading suggests the rebound has not yet changed the broader mood.",
+  "worthKnowing": [
+    "Coinbase launched tokenized versions of BlackRock's IBIT and 10 other iShares ETFs on the Base network, giving institutional investors on-chain access to those funds for the first time.",
+    "Senator Sherrod Brown was appointed to lead the Senate panel overseeing the CFTC, a development that could shape how crypto derivatives markets are regulated going forward.",
+    "The SEC clarified that certain lending pools fall outside securities registration requirements, reducing a layer of regulatory uncertainty for DeFi protocols.",
+    "Stablecoin supply fell to its lowest level since 2025, reflecting reduced on-chain liquidity and a risk-off posture consistent with the Fear & Greed Index reading of 8."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1717735472591,
+    "btcDominancePct": 53.4942,
+    "ethDominancePct": 10.193,
+    "fearGreedIndex": 8
+  },
+  "tags": [
+    "blackrock-tokenization",
+    "coinbase-base",
+    "btc-dominance",
+    "fear-greed-extreme",
+    "senate-cftc",
+    "sec-defi-lending"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
