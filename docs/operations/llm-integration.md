@@ -6,8 +6,8 @@ Anthropic is the only LLM provider (D-16). Each pipeline script sets its model i
 
 | Role | Model |
 |---|---|
-| Researchers, editor | `claude-haiku-4-5` |
-| Writers (daily, weekly, Sunday digest) | `claude-sonnet-4-6` |
+| Daily researcher | `claude-haiku-4-5` |
+| Writers (daily, weekly, Sunday digest), daily editor | `claude-sonnet-4-6` |
 
 See `docs/operations/model-configuration.md` for the per-script routing table.
 

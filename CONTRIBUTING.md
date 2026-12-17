@@ -135,7 +135,7 @@ const WRITER_LLM = {
 await callLlm({ model: WRITER_LLM.model, ... }, { requestId: ... });
 ```
 
-Writers use Sonnet 4.6; the daily researcher and editor use Haiku 4.5. See `docs/operations/model-configuration.md` for the full routing table and rationale.
+Writers and the daily editor use Sonnet 4.6; the daily researcher uses Haiku 4.5. See `docs/operations/model-configuration.md` for the full routing table and rationale.
 
 ## Schema bumps
 

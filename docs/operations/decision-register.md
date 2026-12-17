@@ -331,20 +331,22 @@ const finalOutput = {
 
 ## D-16 — Anthropic is the only LLM provider; model chosen per script (r2.4.0)
 
-**Decision (operator, 2026-12-16):** The pipeline uses one LLM provider, Anthropic. GitHub Models is removed from the code, the workflows and the docs. Each script sets its model in its own `*_LLM` constant (D-07), and the Anthropic provider sends that model unchanged:
-- Daily researcher (`generate-daily-input.ts`) and daily editor (`review-daily-report.ts`): **Claude Haiku 4.5**.
-- Daily writer (`generate-daily-report.ts`), weekly report (`generate-report-input.ts`, which writes the full published report in one call) and Sunday digest writer: **Claude Sonnet 4.6**.
+**Decision (operator, 2026-12-16; editor model revised 2026-12-17):** The pipeline uses one LLM provider, Anthropic. GitHub Models is removed from the code, the workflows and the docs. Each script sets its model in its own `*_LLM` constant (D-07), and the Anthropic provider sends that model unchanged:
+- Daily researcher (`generate-daily-input.ts`): **Claude Haiku 4.5**.
+- Daily editor (`review-daily-report.ts`), daily writer (`generate-daily-report.ts`), weekly report (`generate-report-input.ts`, which writes the full published report in one call) and Sunday digest writer: **Claude Sonnet 4.6**.
 
-**Rationale:** GitHub retired GitHub Models on 2026-07-30. Since then every researcher call failed, spent about 13 minutes in retries and then fell back to Anthropic, which already ran every call. Keeping a dead provider cost run time and hid the real dependency. Anthropic is paid from prepaid credit, so cost per run matters: Haiku 4.5 costs a third of Sonnet 4.6 per token ($1/$5 vs $3/$15 per million input/output tokens) and is enough for structured extraction and checklist review. Writers stay on Sonnet 4.6 because editorial quality was the reason for D-07.
+**Rationale:** GitHub retired GitHub Models on 2026-07-30. Since then every researcher call failed, spent about 13 minutes in retries and then fell back to Anthropic, which already ran every call. Keeping a dead provider cost run time and hid the real dependency. Anthropic is paid from prepaid credit, so cost per run matters: Haiku 4.5 costs a third of Sonnet 4.6 per token ($1/$5 vs $3/$15 per million input/output tokens) and is enough for structured extraction. Writers stay on Sonnet 4.6 because editorial quality was the reason for D-07.
+
+**Why the editor stays on Sonnet (operator, 2026-12-17):** The plan was to run the editor on Haiku 4.5 too, with a target of at least 30% lower cost per daily run. Three test dailies with Haiku as researcher and editor cost $0.076 each against $0.113–0.116 for the all-Sonnet baseline (−33 to −35%). But the Haiku editor approved all three in the first round although the drafts had factual errors: an internal contradiction about which asset fell more, and historical comparisons with no source. The operator chose quality over the cost target. With only the researcher on Haiku, the measured saving is about 11% per one-round daily (about 4% on a three-round day).
 
 **Implementation constraints:**
 - `LlmProvider` is `'anthropic'`; `LlmModel` lists the models in use. `callLlm` retries with the D-03 backoff and has no cross-provider fallback.
 - The provider logs one `"event":"usage"` line (model, input and output tokens) per call, so the cost of a run can be summed from the workflow log.
 - Workflows no longer request the `models: read` permission, and LLM steps no longer receive `GITHUB_TOKEN`.
 - `npm run smoke:llm` checks every model in use.
-- Target: at least 30% lower Anthropic cost per daily run than the all-Sonnet baseline, measured on three Haiku dailies before this change is merged.
+- Cost per run is checked from the usage lines against list prices. The original target (at least 30% lower) is not met with the editor on Sonnet; see above.
 
-**Re-examine condition:** If Haiku output is observably worse (missed catalysts, editor false failures that cost extra writer rounds), move that script back to Sonnet 4.6. Revisit when a newer model offers a better price for the same quality, or if Anthropic becomes unreliable enough that a second provider is worth its cost.
+**Re-examine condition:** If the Haiku researcher's output is observably worse (missed or invented catalysts), move it back to Sonnet 4.6. To cut cost further, test a cheaper editor against the same drafts and check whether it catches the errors the Sonnet editor catches before switching. Revisit when a newer model offers a better price for the same quality, or if Anthropic becomes unreliable enough that a second provider is worth its cost.
 
 ---
 

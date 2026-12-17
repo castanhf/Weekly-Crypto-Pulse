@@ -51,7 +51,7 @@ flowchart TD
 | Framework | Next.js 16 (App Router) |
 | Styling | Tailwind CSS v4 |
 | LLM client | `fetch`-based provider abstraction (`lib/llm`) |
-| LLM provider | Anthropic: Claude Sonnet 4.6 (writers), Claude Haiku 4.5 (daily researcher and editor) |
+| LLM provider | Anthropic: Claude Sonnet 4.6 (writers, daily editor), Claude Haiku 4.5 (daily researcher) |
 | Charting | Recharts v3 (client) + `sharp` (build-time PNG export) |
 | Scheduling | GitHub Actions cron |
 | Hosting | Vercel (static) |

@@ -144,13 +144,13 @@ describe('reviewDailyReport', () => {
     expect(userMessage?.content).toContain('round 2');
   });
 
-  it('uses Haiku 4.5 for the editor (D-16)', async () => {
+  it('uses Sonnet 4.6 for the editor (D-16)', async () => {
     vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
 
     await reviewDailyReport(TARGET_DATE, 1);
 
     const llmCall = vi.mocked(callLlm).mock.calls[0];
-    expect(llmCall[0].model).toBe('claude-haiku-4-5');
+    expect(llmCall[0].model).toBe('claude-sonnet-4-6');
   });
 
   it('ReviewOutcome includes passCount equal to passingItems length on approval', async () => {

@@ -27,9 +27,10 @@ import type { DailyResearcherInput } from './generate-daily-input';
 // LLM config
 // ---------------------------------------------------------------------------
 
-// Editor: Haiku 4.5 runs the checklist review at lower cost (D-16, D-07).
+// Editor: Sonnet 4.6. Haiku 4.5 passed drafts with factual errors in the
+// WCP-238 comparison, so the editor stays on Sonnet (D-16, D-07).
 const EDITOR_LLM = {
-  model: 'claude-haiku-4-5' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 
 // ---------------------------------------------------------------------------
