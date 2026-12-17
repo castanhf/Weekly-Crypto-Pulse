@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-17T07:12:24.816Z",
+  "publishedAt": "2026-12-17",
+  "slug": "2026-12-17-blackrock-brings-ishares-etfs-on-chain-via-coinbase-as-bitcoin-etf-out",
+  "headline": "BlackRock brings iShares ETFs on-chain via Coinbase as Bitcoin ETF outflows deepen and Fear & Greed hits 8",
+  "summary": "BlackRock announced it is tokenizing iShares ETF exposure on Coinbase's Base network — a significant institutional step into on-chain finance — but the news landed against a backdrop of continued Bitcoin ETF outflows that are keeping sentiment near historic lows. The Fear & Greed index sits at 8 out of 100, deep in extreme fear territory. Most assets posted modest gains on the day, with meme coins and privacy coins leading, but the structural picture remains under pressure.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "PEPE",
+        "name": "Pepe",
+        "changePct24h": 7.87,
+        "catalyst": "Extreme fear conditions (Fear & Greed at 8) historically trigger short-covering rallies in high-beta meme assets, and PEPE outperformed the broader market as speculative traders rotated into low-cap meme coins. No specific fundamental catalyst identified.",
+        "priceUsd": 0.00000378,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "LTC",
+        "name": "Litecoin",
+        "changePct24h": -5.03,
+        "catalyst": "Litecoin underperformed amid broad bear market conditions, with Bitcoin ETF outflows and stablecoin supply at multi-year lows signaling sustained demand weakness across the market.",
+        "priceUsd": 39.97,
+        "priceChange24hUsd": -2.01
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 45137,
+        "changePct24h": 1.9,
+        "marketCapUsd": 908358084259,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1405.83,
+        "changePct24h": 1.18,
+        "marketCapUsd": 171949628882,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9991,
+        "changePct24h": 0.01,
+        "marketCapUsd": 171564120594,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": 0,
+        "marketCapUsd": 69189615833,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 434.29,
+        "changePct24h": 0.82,
+        "marketCapUsd": 57112153714,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7534,
+        "changePct24h": 2.19,
+        "marketCapUsd": 48024639820,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 55.88,
+        "changePct24h": 1.11,
+        "marketCapUsd": 33282293694,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.047,
+        "changePct24h": 4.16,
+        "marketCapUsd": 29452647659,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2799,
+        "changePct24h": -0.32,
+        "marketCapUsd": 26614485862,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 65.26,
+        "changePct24h": 3.81,
+        "marketCapUsd": 15502431371,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 662.94,
+        "changePct24h": 6.08,
+        "marketCapUsd": 11335636030,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.18,
+        "changePct24h": -3.36,
+        "marketCapUsd": 8443015875,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.02,
+        "marketCapUsd": 7412848376,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0454,
+        "changePct24h": 3.06,
+        "marketCapUsd": 7133202794,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 351.66,
+        "changePct24h": -1.67,
+        "marketCapUsd": 6627037060,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The day's headline story is BlackRock's move to bring iShares ETF exposure on-chain through Coinbase's tokenized fund infrastructure on the Base network — a concrete step by the world's largest asset manager into DeFi-accessible tokenized assets. That announcement gave the market a reason to tick higher across the board, with most top-15 assets posting gains. But the structural backdrop remains difficult. Continued outflows from Bitcoin spot ETFs are weighing on sentiment, with the Fear & Greed index at 8 — deep in extreme fear territory, a reading that reflects how far confidence has fallen from earlier this year. Stablecoin supply sitting at multi-year lows adds to the picture of constrained demand. Within that environment, the day's biggest movers were concentrated in higher-risk corners of the market. Zcash jumped 6.1%, likely catalyzed by a mainnet activation of post-quantum cryptographic defenses in the privacy coin sector. PEPE led the meme coin segment with a 7.9% gain — in extreme fear conditions, short-covering rallies in speculative assets are a known pattern, as traders who had bet against high-beta tokens close positions. Litecoin was the day's notable loser, falling 5%, with no specific catalyst beyond the broader demand weakness that ETF outflow data has been signaling.",
+  "worthKnowing": [
+    "The SEC issued guidance clarifying that certain crypto lending pools do not require securities registration, providing regulatory relief for DeFi lending protocols.",
+    "Robinhood applied for a national trust bank charter from the OCC, signaling ambitions to offer institutional-grade crypto custody services.",
+    "A leading privacy coin activated post-quantum cryptographic defenses on its mainnet — a development that appears to have lifted Zcash and the broader privacy coin sector today."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1699780694856,
+    "btcDominancePct": 53.3876,
+    "ethDominancePct": 10.1063,
+    "fearGreedIndex": 8
+  },
+  "tags": [
+    "blackrock-ishares-tokenization",
+    "bitcoin-etf-outflows",
+    "fear-greed-extreme",
+    "sec-defi-guidance",
+    "post-quantum-cryptography",
+    "robinhood-occ-charter"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
