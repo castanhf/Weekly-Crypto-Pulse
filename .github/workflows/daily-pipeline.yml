@@ -16,7 +16,6 @@ on:
 
 permissions:
   contents: write  # commits the daily artifact
-  models: read     # GitHub Models API (primary LLM provider)
 
 concurrency:
   group: daily-pipeline
@@ -25,7 +24,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    # Headroom for LLM retries and provider fallback.
+    # Headroom for LLM retries (Anthropic only, D-16).
     timeout-minutes: 45
 
     steps:
@@ -97,7 +96,6 @@ jobs:
       - name: Run daily pipeline
         if: steps.guard.outputs.skip != 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
@@ -139,7 +137,6 @@ jobs:
       - name: Run Sunday digest (Sundays only)
         if: steps.guard.outputs.skip != 'true' && steps.day-check.outputs.is_sunday == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
           BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}

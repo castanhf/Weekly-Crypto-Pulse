@@ -27,10 +27,10 @@ import type { DailyResearcherInput } from './generate-daily-input';
 // LLM config
 // ---------------------------------------------------------------------------
 
+// Editor: Sonnet 4.6. Haiku 4.5 passed drafts with factual errors in the
+// WCP-238 comparison, so the editor stays on Sonnet (D-16, D-07).
 const EDITOR_LLM = {
-  model: 'gpt-4o-mini' as const, // used only by github-models fallback; anthropic always uses Sonnet 4.6
-  primary: 'anthropic' as const,
-  secondary: 'github-models' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -323,7 +323,7 @@ export const reviewDailyReport = async (targetDate: string, revisionRound: numbe
       jsonMode: true,
       maxTokens: 4096
     },
-    { primary: EDITOR_LLM.primary, secondary: EDITOR_LLM.secondary, requestId: `daily-review-${targetDate}-r${revisionRound}` }
+    { requestId: `daily-review-${targetDate}-r${revisionRound}` }
   );
   console.log(`  LLM: ${llmResponse.provider} | ${llmResponse.usage.inputTokens}in / ${llmResponse.usage.outputTokens}out`);
 

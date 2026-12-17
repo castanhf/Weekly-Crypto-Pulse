@@ -146,8 +146,8 @@ const VALID_REPORT_INPUT = {
 
 const MOCK_LLM_RESPONSE = {
   content: JSON.stringify(VALID_REPORT_INPUT),
-  provider: 'github-models' as const,
-  model: 'gpt-4o-mini' as const,
+  provider: 'anthropic' as const,
+  model: 'claude-sonnet-4-6' as const,
   usage: { inputTokens: 800, outputTokens: 600 },
   rawResponse: {}
 };
@@ -241,6 +241,12 @@ describe('generateReportInput', () => {
   it('fetches top-15 from DeFiLlama via fetchTopChainsTvl', async () => {
     await generateReportInput(PUBLISHED_AT);
     expect(mockedFetchTopChainsTvl).toHaveBeenCalledWith({ topN: 15 });
+  });
+
+  it('uses Sonnet 4.6 for the weekly report (D-16)', async () => {
+    await generateReportInput(PUBLISHED_AT);
+
+    expect(mockedCallLlm.mock.calls[0][0].model).toBe('claude-sonnet-4-6');
   });
 
   it('passes news items wrapped in <news_item> tags to LLM', async () => {

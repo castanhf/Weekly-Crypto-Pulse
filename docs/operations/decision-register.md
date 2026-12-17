@@ -57,6 +57,8 @@ This file records architectural and operational decisions that shaped the projec
 
 ## D-03 — Two-provider LLM architecture
 
+> Superseded by D-16 (r2.4.0): Anthropic is the only provider; GitHub Models was removed. The retry/backoff policy below still applies.
+
 **Decision:** GitHub Models is the primary LLM provider; Anthropic is the sole fallback. No third provider.
 
 **Rationale:** GitHub Models is free and uses `GITHUB_TOKEN` (auto-injected in every Actions workflow), making it zero-marginal-cost for the pipeline. Anthropic adds cost but provides reliability when GitHub Models hits rate limits or is unavailable. Adding a third provider would add complexity without proportionate reliability gain — the bottleneck is prompt quality, not provider diversity.
@@ -180,6 +182,8 @@ Adaptive section labels: on all-positive days (all-loser candidates have positiv
 ---
 
 ## D-07 — Per-agent LLM configuration (R2.1.1)
+
+> Amended by D-16 (r2.4.0): each `*_LLM` constant now sets the Anthropic model (`model` only; no primary/secondary). The per-script rule is unchanged.
 
 **Decision (WCP-152):** Each pipeline script defines its own `*_LLM` constant specifying primary and secondary providers. The writer, editor, and Sunday digest writer use `primary: 'anthropic'` (Sonnet 4.6); the researcher uses `primary: 'github-models'` (gpt-4o-mini).
 
@@ -322,6 +326,27 @@ const finalOutput = {
 **Rationale:** Urgent fixes should not wait for a release, but they should stay visible and countable, and each one should leave a written lesson.
 
 **Re-examine condition:** If hotfixes become frequent (for example more than one per release), the release cadence or the CI checks need to change.
+
+---
+
+## D-16 — Anthropic is the only LLM provider; model chosen per script (r2.4.0)
+
+**Decision (operator, 2026-12-16; editor model revised 2026-12-17):** The pipeline uses one LLM provider, Anthropic. GitHub Models is removed from the code, the workflows and the docs. Each script sets its model in its own `*_LLM` constant (D-07), and the Anthropic provider sends that model unchanged:
+- Daily researcher (`generate-daily-input.ts`): **Claude Haiku 4.5**.
+- Daily editor (`review-daily-report.ts`), daily writer (`generate-daily-report.ts`), weekly report (`generate-report-input.ts`, which writes the full published report in one call) and Sunday digest writer: **Claude Sonnet 4.6**.
+
+**Rationale:** GitHub retired GitHub Models on 2026-07-30. Since then every researcher call failed, spent about 13 minutes in retries and then fell back to Anthropic, which already ran every call. Keeping a dead provider cost run time and hid the real dependency. Anthropic is paid from prepaid credit, so cost per run matters: Haiku 4.5 costs a third of Sonnet 4.6 per token ($1/$5 vs $3/$15 per million input/output tokens) and is enough for structured extraction. Writers stay on Sonnet 4.6 because editorial quality was the reason for D-07.
+
+**Why the editor stays on Sonnet (operator, 2026-12-17):** The plan was to run the editor on Haiku 4.5 too, with a target of at least 30% lower cost per daily run. Three test dailies with Haiku as researcher and editor cost $0.076 each against $0.113–0.116 for the all-Sonnet baseline (−33 to −35%). But the Haiku editor approved all three in the first round although the drafts had factual errors: an internal contradiction about which asset fell more, and historical comparisons with no source. The operator chose quality over the cost target. With only the researcher on Haiku, the measured saving is about 11% per one-round daily (about 4% on a three-round day).
+
+**Implementation constraints:**
+- `LlmProvider` is `'anthropic'`; `LlmModel` lists the models in use. `callLlm` retries with the D-03 backoff and has no cross-provider fallback.
+- The provider logs one `"event":"usage"` line (model, input and output tokens) per call, so the cost of a run can be summed from the workflow log.
+- Workflows no longer request the `models: read` permission, and LLM steps no longer receive `GITHUB_TOKEN`.
+- `npm run smoke:llm` checks every model in use.
+- Cost per run is checked from the usage lines against list prices. The original target (at least 30% lower) is not met with the editor on Sonnet; see above.
+
+**Re-examine condition:** If the Haiku researcher's output is observably worse (missed or invented catalysts), move it back to Sonnet 4.6. To cut cost further, test a cheaper editor against the same drafts and check whether it catches the errors the Sonnet editor catches before switching. Revisit when a newer model offers a better price for the same quality, or if Anthropic becomes unreliable enough that a second provider is worth its cost.
 
 ---
 

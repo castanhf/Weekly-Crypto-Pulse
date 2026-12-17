@@ -2,52 +2,55 @@
 
 ## Overview
 
-The pipeline uses two LLM providers in a primary/fallback pattern via `lib/llm/client.ts`:
+Anthropic is the only LLM provider (D-16). `lib/llm/client.ts` calls it with retries; there is no cross-provider fallback.
 
-- **Anthropic** (primary for writer, editor, Sunday digest): Claude Sonnet 4.6 — 200K context, high quality
-- **GitHub Models** (primary for researchers, fallback for writer/editor): gpt-4o-mini — free tier, sufficient for data gathering
+- **Claude Sonnet 4.6** (`claude-sonnet-4-6`): writers and the daily editor. Published prose and its review, where editorial quality matters most.
+- **Claude Haiku 4.5** (`claude-haiku-4-5`): the daily researcher. Structured data gathering, at a lower price.
 
 ## Per-Agent Configuration
 
-Each script defines its own `*_LLM` constant to make routing intent explicit and self-documenting:
+Each script defines its own `*_LLM` constant, so the model is visible at the call site (D-07):
 
 ```typescript
-// Pattern B — per-agent LLM config (writer, editor, Sunday digest)
+// Writer: Sonnet 4.6 for editorial quality (D-16, D-07).
 const WRITER_LLM = {
-  model: 'gpt-4o-mini' as const, // used only by github-models fallback; anthropic always uses Sonnet 4.6
-  primary: 'anthropic' as const,
-  secondary: 'github-models' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 ```
 
-> **Why `model: 'gpt-4o-mini'` with `primary: 'anthropic'`?**
-> The Anthropic provider in `lib/llm/providers/anthropic.ts` hardcodes `claude-sonnet-4-6` and ignores `request.model`. The `model` field is only consumed by the GitHub Models provider, which uses it as the fallback model name. Specifying `gpt-4o-mini` here ensures the fallback is a valid, free-tier GitHub Models model.
+The Anthropic provider sends `request.model` unchanged, so the constant is the model that runs.
 
 ## Agent Routing Table
 
-| Script | `*_LLM` const | Primary | Fallback | Model used |
-|--------|--------------|---------|----------|------------|
-| `generate-daily-input.ts` | (inline) | github-models | anthropic | gpt-4o-mini / Sonnet 4.6 |
-| `generate-report-input.ts` | (inline) | github-models | anthropic | gpt-4o-mini / Sonnet 4.6 |
-| `generate-daily-report.ts` | `WRITER_LLM` | **anthropic** | github-models | **Sonnet 4.6** / gpt-4o-mini |
-| `review-daily-report.ts` | `EDITOR_LLM` | **anthropic** | github-models | **Sonnet 4.6** / gpt-4o-mini |
-| `run-sunday-digest-pipeline.ts` | `SUNDAY_DIGEST_LLM` | **anthropic** | github-models | **Sonnet 4.6** / gpt-4o-mini |
+| Script | `*_LLM` const | Role | Model |
+|--------|--------------|------|-------|
+| `generate-daily-input.ts` | `RESEARCHER_LLM` | Daily researcher | **Haiku 4.5** |
+| `generate-daily-report.ts` | `WRITER_LLM` | Daily writer | **Sonnet 4.6** |
+| `review-daily-report.ts` | `EDITOR_LLM` | Daily editor | **Sonnet 4.6** |
+| `generate-report-input.ts` | `WEEKLY_LLM` | Weekly report (writes the full published report in one call) | **Sonnet 4.6** |
+| `run-sunday-digest-pipeline.ts` | `SUNDAY_DIGEST_LLM` | Sunday digest writer (disabled, D-10) | **Sonnet 4.6** |
+
+## Prices (Anthropic list prices, per million tokens)
+
+| Model | Input | Output |
+|-------|-------|--------|
+| Claude Haiku 4.5 | $1 | $5 |
+| Claude Sonnet 4.6 | $3 | $15 |
+
+Each call logs its token usage (`"event":"usage"` lines in the workflow log), so the cost of a run can be checked against these prices.
 
 ## Swapping Models
 
-To change a model for a single agent, update only that agent's `*_LLM` constant. No other files need to change.
+To change a model for a single agent, update only that agent's `*_LLM` constant and the `LlmModel` type in `lib/llm/types.ts` if the model is new. Add the model to `PIPELINE_MODELS` in `scripts/smoke-llm.ts`, run `npm run smoke:llm`, and record the change in the decision register.
 
-To change the Anthropic model globally, update `ANTHROPIC_MODEL` in `lib/llm/providers/anthropic.ts`.
+## Rationale
 
-## Rationale for Anthropic-Primary (writer/editor)
+**Sonnet 4.6 for writers (WCP-151/152).** Testing on gpt-4o-mini showed a quality ceiling that prompt engineering alone could not overcome: advisory framing persisted through 5 rounds, the editor's Check 3 hallucinated in ~40% of rounds, and summaries kept leading with prices. Sonnet 4.6 produced noticeably better output on the first pass.
 
-WCP-151 testing on gpt-4o-mini revealed a quality ceiling that prompt engineering alone could not overcome:
-- Advisory framing persisted through 5 rounds despite exhaustive spec updates
-- Editor Check 3 hallucinated ~40% of rounds (false positives on movers)
-- Summaries consistently led with prices despite explicit counter-examples in spec
+**Haiku 4.5 for the researcher (D-16).** The researcher extracts catalysts and curates news into a fixed JSON shape. Haiku 4.5 costs a third of Sonnet 4.6 per token.
 
-During a WCP-151 run, the GitHub Models 413 error triggered an automatic Sonnet 4.6 fallback, which produced noticeably better output on the first pass. WCP-152 formalizes Sonnet 4.6 as the primary for content-generation agents.
+**Sonnet 4.6 for the editor (D-16).** In the WCP-238 comparison, a Haiku 4.5 editor approved three drafts in the first round although they contained factual errors (a contradiction about which asset fell more, unsourced historical comparisons). The editor is the last check before publication, so it stays on Sonnet.
 
 ## Per Policy C
 
-If Sonnet 4.6 output is observably worse than gpt-4o-mini output in practice, document the finding and propose adjustments. Do not autonomously revert.
+If the Haiku researcher's output is observably worse in practice (missed or invented catalysts), document the finding and propose moving it back to Sonnet. Do not autonomously revert.

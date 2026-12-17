@@ -96,8 +96,8 @@ const MOCK_LLM_RESPONSE = {
       }
     ]
   }),
-  provider: 'github-models' as const,
-  model: 'gpt-4o-mini' as const,
+  provider: 'anthropic' as const,
+  model: 'claude-sonnet-4-6' as const,
   usage: { inputTokens: 500, outputTokens: 200 },
   rawResponse: {}
 };
@@ -192,6 +192,12 @@ describe('generateDailyInput', () => {
     expect(output.capitalFlows.notableTvlMovements).toHaveLength(1);
     expect(output.capitalFlows.notableTvlMovements[0].chain).toBe('Ethereum');
     expect(output.capitalFlows.notableTvlMovements[0].changePct24h).toBe(12.5);
+  });
+
+  it('uses Haiku 4.5 for the researcher (D-16)', async () => {
+    await generateDailyInput(TARGET_DATE);
+
+    expect(mockedCallLlm.mock.calls[0][0].model).toBe('claude-haiku-4-5');
   });
 
   it('wraps news items in <news_item> tags for LLM prompt', async () => {

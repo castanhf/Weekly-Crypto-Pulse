@@ -32,10 +32,9 @@ import type { DailyResearcherInput } from './generate-daily-input';
 // LLM config
 // ---------------------------------------------------------------------------
 
+// Writer: Sonnet 4.6 for editorial quality (D-16, D-07).
 const WRITER_LLM = {
-  model: 'gpt-4o-mini' as const, // used only by github-models fallback; anthropic always uses Sonnet 4.6
-  primary: 'anthropic' as const,
-  secondary: 'github-models' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -400,7 +399,7 @@ export const generateDailyReport = async (targetDate: string): Promise<void> => 
       jsonMode: true,
       maxTokens: 4096
     },
-    { primary: WRITER_LLM.primary, secondary: WRITER_LLM.secondary, requestId: `daily-report-${targetDate}` }
+    { requestId: `daily-report-${targetDate}` }
   );
   console.log(`  LLM: ${llmResponse.provider} | ${llmResponse.usage.inputTokens}in / ${llmResponse.usage.outputTokens}out`);
 
@@ -437,7 +436,7 @@ export const generateDailyReport = async (targetDate: string): Promise<void> => 
         jsonMode: true,
         maxTokens: 4096
       },
-      { primary: WRITER_LLM.primary, secondary: WRITER_LLM.secondary, requestId: `daily-report-correction-${targetDate}` }
+      { requestId: `daily-report-correction-${targetDate}` }
     );
     writerOutput = parseAndValidateLlmJson(correctionResponse.content, validateWriterOutput, correctionResponse.provider);
     draft = assembleDraft(targetDate, writerOutput, researcherInput, weeklySlug);

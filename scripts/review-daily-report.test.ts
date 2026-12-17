@@ -49,8 +49,8 @@ const APPROVED_RESPONSE = {
       '4 — Stablecoin/Derivative Narration Check', '5 — Length Check', '6 — Section Completeness',
       '7 — Schema Check', '8 — Factual Traceability Check', '9 — Footer Check']
   }),
-  provider: 'github-models' as const,
-  model: 'gpt-4o-mini' as const,
+  provider: 'anthropic' as const,
+  model: 'claude-sonnet-4-6' as const,
   usage: { inputTokens: 1000, outputTokens: 200 },
   rawResponse: {}
 };
@@ -61,8 +61,8 @@ const REVISION_RESPONSE = {
     failedItems: [{ checkItem: '2 — Advisory Framing Check', verdict: 'FAIL' as const, detail: 'Found advisory phrasing', quotedText: 'you should' }],
     passingItems: ['1 — Register Check']
   }),
-  provider: 'github-models' as const,
-  model: 'gpt-4o-mini' as const,
+  provider: 'anthropic' as const,
+  model: 'claude-sonnet-4-6' as const,
   usage: { inputTokens: 1000, outputTokens: 200 },
   rawResponse: {}
 };
@@ -144,14 +144,13 @@ describe('reviewDailyReport', () => {
     expect(userMessage?.content).toContain('round 2');
   });
 
-  it('calls Anthropic as primary provider', async () => {
+  it('uses Sonnet 4.6 for the editor (D-16)', async () => {
     vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
 
     await reviewDailyReport(TARGET_DATE, 1);
 
     const llmCall = vi.mocked(callLlm).mock.calls[0];
-    expect(llmCall[1]?.primary).toBe('anthropic');
-    expect(llmCall[1]?.secondary).toBe('github-models');
+    expect(llmCall[0].model).toBe('claude-sonnet-4-6');
   });
 
   it('ReviewOutcome includes passCount equal to passingItems length on approval', async () => {

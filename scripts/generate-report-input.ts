@@ -3,15 +3,14 @@
  *
  * Fetches live market data from CoinGecko (top-15 by market cap), DeFiLlama
  * (chain TVL), Alternative.me Fear & Greed index, and RSS-aggregated news,
- * then calls the LLM client (GitHub Models primary, Anthropic fallback) to
- * produce a fresh LocalReportInput JSON written to
+ * then calls the LLM (Anthropic, D-16) to produce a fresh LocalReportInput
+ * JSON written to
  * data/report-inputs/local-report-input.json.
  *
  * Called as the first step in the weekly automation workflow, before
  * generate-local-report.ts runs.
  *
- * Required env vars: GITHUB_TOKEN (primary LLM provider, auto-injected by GitHub
- * Actions), ANTHROPIC_API_KEY (fallback LLM provider; required while GitHub Models is retired).
+ * Required env vars: ANTHROPIC_API_KEY (the only LLM provider, D-16).
  */
 
 import dotenv from 'dotenv';
@@ -31,6 +30,16 @@ import { computeMovers } from '../lib/markets/winners-losers';
 import type { SectionLabels } from '../lib/markets/winners-losers';
 import { detectNotableTvlMovements, fetchTopChainsTvl } from '../lib/markets/defi-llama';
 import { fetchRecentNewsWithFallback } from '../lib/news/rss-aggregator';
+
+// ---------------------------------------------------------------------------
+// LLM config
+// ---------------------------------------------------------------------------
+
+// The weekly call writes the full published report in one pass, so it is the
+// weekly writer and stays on Sonnet 4.6 for editorial quality (D-16, D-07).
+const WEEKLY_LLM = {
+  model: 'claude-sonnet-4-6' as const
+} as const;
 
 // ---------------------------------------------------------------------------
 // Types
@@ -424,11 +433,11 @@ export const generateReportInput = async (publishedAt: string): Promise<void> =>
   // 3. Build wrapped news for LLM
   const wrappedNews = wrapNewsItemsForPrompt(newsItems);
 
-  // 4. Call LLM (GitHub Models primary, Anthropic fallback)
+  // 4. Call LLM (Anthropic, D-16)
   console.log('Calling LLM…');
   const llmResponse = await callLlm(
     {
-      model: 'gpt-4o-mini',
+      model: WEEKLY_LLM.model,
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: buildUserPrompt(publishedAt, weekLabel, marketData, previousReport, wrappedNews) }
@@ -438,7 +447,7 @@ export const generateReportInput = async (publishedAt: string): Promise<void> =>
       // (truncated → "Unterminated string in JSON"). 12000 leaves ~3x headroom.
       maxTokens: 12000
     },
-    { primary: 'github-models', secondary: 'anthropic', requestId: `weekly-${publishedAt}` }
+    { requestId: `weekly-${publishedAt}` }
   );
   console.log(
     `  Provider: ${llmResponse.provider} | Tokens: ${llmResponse.usage.inputTokens}in / ${llmResponse.usage.outputTokens}out`

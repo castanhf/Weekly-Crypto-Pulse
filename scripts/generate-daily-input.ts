@@ -8,8 +8,7 @@
  *
  * Called as step 1 in the daily pipeline, before generate-daily-report.ts.
  *
- * Required env vars: GITHUB_TOKEN (primary LLM, auto-injected by GitHub
- * Actions), OPENAI_API_KEY (fallback LLM, strongly recommended).
+ * Required env vars: ANTHROPIC_API_KEY (the only LLM provider, D-16).
  * Optional env vars: DAILY_TARGET_DATE (YYYY-MM-DD override for target date).
  *
  * DRIFT TRACKING: This script shares ~70% of data-gathering logic with the
@@ -38,6 +37,15 @@ import { computeMovers, DAILY_TOP_N } from '../lib/markets/winners-losers';
 import type { ComputedMover, MarketRegime, SectionLabels } from '../lib/markets/winners-losers';
 import { fetchTopChainsTvl, detectNotableTvlMovements } from '../lib/markets/defi-llama';
 import { fetchRecentNewsWithFallback } from '../lib/news/rss-aggregator';
+
+// ---------------------------------------------------------------------------
+// LLM config
+// ---------------------------------------------------------------------------
+
+// Researcher: Haiku 4.5 for structured data gathering at lower cost (D-16, D-07).
+const RESEARCHER_LLM = {
+  model: 'claude-haiku-4-5' as const
+} as const;
 
 // ---------------------------------------------------------------------------
 // Types
@@ -491,7 +499,7 @@ export const generateDailyInput = async (targetDate: string): Promise<void> => {
   console.log('  Calling LLM for catalysts and news curation…');
   const llmResponse = await callLlm(
     {
-      model: 'gpt-4o-mini',
+      model: RESEARCHER_LLM.model,
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         {
@@ -512,7 +520,7 @@ export const generateDailyInput = async (targetDate: string): Promise<void> => {
       jsonMode: true,
       maxTokens: 2048
     },
-    { primary: 'github-models', secondary: 'anthropic', requestId: `daily-input-${targetDate}` }
+    { requestId: `daily-input-${targetDate}` }
   );
   console.log(`  LLM: ${llmResponse.provider} | ${llmResponse.usage.inputTokens}in / ${llmResponse.usage.outputTokens}out`);
 

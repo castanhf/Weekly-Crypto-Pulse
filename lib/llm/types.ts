@@ -1,6 +1,8 @@
-export type LlmProvider = 'github-models' | 'anthropic';
+// Anthropic is the only LLM provider (D-16). Each pipeline script picks its
+// model in its own `*_LLM` constant (D-07).
+export type LlmProvider = 'anthropic';
 
-export type LlmModel = 'gpt-4o-mini' | 'claude-sonnet-4-6';
+export type LlmModel = 'claude-sonnet-4-6' | 'claude-haiku-4-5';
 
 export type LlmMessage = Readonly<{
   role: 'system' | 'user' | 'assistant';
@@ -28,8 +30,6 @@ export type LlmResponse = Readonly<{
 }>;
 
 export type LlmCallOptions = Readonly<{
-  primary?: LlmProvider;
-  secondary?: LlmProvider | null;
   retries?: number;
   retryBackoffMs?: ReadonlyArray<number>;
   requestId?: string;
