@@ -47,8 +47,6 @@ describe('sitemap', () => {
 
   it('weekly and daily entries have lastModified', () => {
     const entries = sitemap();
-    const weeklyReports = getAllReports();
-    const weeklyUrls = new Set(weeklyReports.map((r) => r.metadata.slug));
 
     const reportEntries = entries.filter((e) => {
       const slug = e.url.split('/reports/')[1];

@@ -18,7 +18,6 @@ export type DailyArtifactRecord = Readonly<{
 }>;
 
 const isJsonFile = (fileName: string): boolean => fileName.endsWith('.json');
-const FILE_NAME_PATTERN = /\.json$/;
 
 const parseMoverEntry = (entry: unknown, prefix: string): MoverEntry => {
   const mover = assertRecord(entry, prefix);

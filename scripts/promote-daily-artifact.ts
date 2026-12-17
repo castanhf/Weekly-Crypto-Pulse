@@ -8,7 +8,7 @@
  * approved the draft.
  */
 
-import { readFile, rm, unlink, writeFile } from 'node:fs/promises';
+import { readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { DailyArtifact } from '../domain/daily';

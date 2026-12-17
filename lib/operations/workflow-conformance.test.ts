@@ -8,6 +8,7 @@
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { load } from 'js-yaml';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -47,7 +48,6 @@ describe('GitHub Actions workflow conformance', () => {
     const gitAddPaths = extractGitAddPathsFromWorkflow(workflowPath);
 
     it('YAML parses without error', () => {
-      const { load } = require('js-yaml') as typeof import('js-yaml');
       expect(() => load(content)).not.toThrow();
     });
 
