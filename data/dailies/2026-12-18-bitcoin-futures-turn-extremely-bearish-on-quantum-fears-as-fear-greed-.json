@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-18T07:11:12.105Z",
+  "publishedAt": "2026-12-18",
+  "slug": "2026-12-18-bitcoin-futures-turn-extremely-bearish-on-quantum-fears-as-fear-greed-",
+  "headline": "Bitcoin futures turn 'extremely bearish' on quantum fears as Fear & Greed hits 10",
+  "summary": "JPMorgan flagged that Bitcoin futures positioning has swung to extremely bearish levels, driven in part by quantum computing concerns — and the Fear & Greed Index at 10 confirms the mood. Bitcoin slipped 0.7% to $44,825 while most of the top 15 drifted lower. The exception was Ethena's ENA token, up nearly 8%, as UBS's entry into the stablecoin reserve market drew fresh attention to yield-bearing DeFi protocols.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "ENA",
+        "name": "Ethena",
+        "changePct24h": 7.86,
+        "catalyst": "ENA surged ~7.86% amid broad market weakness, likely drawing short-covering and rotation into DeFi yield assets after UBS announced plans to join the stablecoin reserve race — renewing interest in yield-bearing stablecoin protocols like Ethena.",
+        "priceUsd": 0.116097,
+        "priceChange24hUsd": 0.01
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "changePct24h": -3.13,
+        "catalyst": "No specific catalyst identified; the decline appears to reflect general risk-off pressure across smaller-cap assets on a day when the Fear & Greed Index hit 10.",
+        "priceUsd": 1.014,
+        "priceChange24hUsd": -0.03
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 44825,
+        "changePct24h": -0.7,
+        "marketCapUsd": 902132016694,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1427.59,
+        "changePct24h": 1.56,
+        "marketCapUsd": 174639450600,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9988,
+        "changePct24h": -0.03,
+        "marketCapUsd": 171512445736,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9994,
+        "changePct24h": -0.02,
+        "marketCapUsd": 69319892915,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 430.71,
+        "changePct24h": -0.84,
+        "marketCapUsd": 56642414929,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7621,
+        "changePct24h": 1.09,
+        "marketCapUsd": 48582070652,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 63.75,
+        "changePct24h": -2.44,
+        "marketCapUsd": 41172607701,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 55.67,
+        "changePct24h": -0.46,
+        "marketCapUsd": 33157263288,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.014,
+        "changePct24h": -3.13,
+        "marketCapUsd": 28707471277,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2799,
+        "changePct24h": -0.01,
+        "marketCapUsd": 26616877297,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 646.18,
+        "changePct24h": -2.54,
+        "marketCapUsd": 11049206990,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.97,
+        "changePct24h": -2.25,
+        "marketCapUsd": 8254975880,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": -0.01,
+        "marketCapUsd": 7432488624,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0458,
+        "changePct24h": 0.86,
+        "marketCapUsd": 7203570104,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 357.09,
+        "changePct24h": 1.48,
+        "marketCapUsd": 6729506411,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The dominant story today is fear — specifically, fear about quantum computing and what it could eventually mean for Bitcoin's cryptographic security. JPMorgan reported that Bitcoin futures positioning has reached extremely bearish levels, with quantum threat narratives cited as a compounding factor on top of an already weak market. The Fear & Greed Index sitting at 10 out of 100 — deep in \"Extreme Fear\" territory — confirms that sentiment is about as negative as it gets.\n\nBitcoin developers responded to the narrative with a revised post-quantum upgrade proposal called Waystone, which aims to harden the network against future quantum attacks. The proposal follows community pushback on an earlier version. Whether Waystone gains traction matters: Bitcoin's security model depends on cryptographic assumptions that sufficiently powerful quantum computers could theoretically break, though no such machine exists today.\n\nAgainst that backdrop, Ethereum held up better, gaining 1.56%. S&P Global's blockchain risk report, which ranked Ethereum highest among evaluated networks, may have contributed to the relative outperformance — a reputational signal that institutional analysts are watching.\n\nThe standout move was Ethena's ENA token, up nearly 8% while most assets fell. UBS's announcement that it is entering the stablecoin reserve market — and plans to launch tokenized shares in 2027 — appears to have rekindled interest in yield-bearing stablecoin protocols, the category Ethena occupies. When a bank the size of UBS signals it wants stablecoin reserve exposure, assets built around that infrastructure tend to attract fresh attention.",
+  "worthKnowing": [
+    "Bitcoin developers published a revised post-quantum security proposal called Waystone, responding to community pushback on an earlier draft — the quantum threat narrative is now actively shaping both developer roadmaps and trader positioning.",
+    "UBS announced a new fund targeting stablecoin reserves and plans to issue tokenized shares in 2027, the latest major bank to move toward on-chain financial infrastructure.",
+    "Jack Dorsey's Block Inc. agreed to pay roughly $964 million to settle DOJ charges over Bank Secrecy Act and anti-money laundering violations tied to Cash App, adding compliance pressure across crypto-adjacent fintech.",
+    "S&P Global's blockchain risk report ranked Ethereum first among evaluated networks; Base, Coinbase's Layer 2, ranked last."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1696817077643,
+    "btcDominancePct": 53.1342,
+    "ethDominancePct": 10.291,
+    "fearGreedIndex": 10
+  },
+  "tags": [
+    "quantum-computing",
+    "waystone-proposal",
+    "ubs-stablecoin",
+    "ethena-ena",
+    "block-inc-doj-settlement",
+    "sp-global-blockchain-risk"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
