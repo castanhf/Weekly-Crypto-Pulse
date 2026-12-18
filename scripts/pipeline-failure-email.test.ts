@@ -10,6 +10,7 @@ const { buildFailureEmail } = mod as {
     runUrl: string;
     eventName?: string;
     targetDate?: string;
+    nextStep?: string;
     now?: Date;
   }) => { subject: string; text: string };
 };
@@ -38,5 +39,17 @@ describe('buildFailureEmail', () => {
     expect(text).not.toContain('Trigger:');
     expect(text).not.toContain('Target date:');
     expect(text).not.toMatch(/\n\n\n/);
+  });
+
+  it('uses nextStep instead of the "Nothing was published" line', () => {
+    const { text } = buildFailureEmail({
+      pipelineName: 'Weekly npm audit',
+      runUrl: 'https://github.com/o/r/actions/runs/2',
+      nextStep: 'npm audit found a high or critical advisory. Open the run summary:',
+      now,
+    });
+    expect(text).toContain('npm audit found a high or critical advisory. Open the run summary:');
+    expect(text).not.toContain('Nothing was published');
+    expect(text).toContain('https://github.com/o/r/actions/runs/2');
   });
 });

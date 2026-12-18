@@ -383,3 +383,20 @@ const finalOutput = {
 - The `/pro` page still describes what the Pro Pack contains. Payment-flow copy (pay through Stripe, delivery within 24 hours, "no subscription") was removed because it describes a checkout that is not available.
 
 **Re-examine condition:** When release 3.0 decides the paid model. Re-enabling checkout means new or reactivated Payment Links (or another checkout), new CTA copy and prices, and an update to this entry.
+
+---
+
+## D-20 — Weekly npm audit on main (r2.4.0)
+
+**Decision (operator, 2026-12-16):** A scheduled workflow, `weekly-npm-audit.yml`, audits the lockfile on `main` every Wednesday at 07:41 UTC and can also be started by hand. It fails on any high or critical advisory in the whole dependency tree and emails the operator through the existing pipeline-failure email. Moderate and low advisories are listed in the run summary but do not fail the run. CI keeps its own audit on every PR (production dependencies, high and above).
+
+**Rationale:** HF-001: a critical Next.js advisory sat in production for a month because nothing turned red. The CI audit only runs when a PR is opened, so a new advisory against code that is not changing goes unseen. The Dependabot npm updater is also broken on GitHub's side (`ERR_REQUIRE_ESM`), so it cannot be relied on to raise security PRs. A weekly audit is the safety net.
+
+**Implementation constraints:**
+- The audit reads `package-lock.json` only (`npm audit --package-lock-only`): no install and no install scripts.
+- It covers dev dependencies too, because build and pipeline tooling runs in Actions next to the pipeline secrets.
+- The failure email never fails the job itself (same script as the pipelines). The notifier installs `nodemailer` in a temporary folder.
+- The job uses GitHub's scheduler, not Vercel Cron: D-14 does not apply, because a delay of a few hours does not matter for a weekly check.
+- No issue is opened for a failure: this is a public repository and security notices do not go there.
+
+**Re-examine condition:** When the Dependabot npm updater works again or another updater (such as Renovate) raises security PRs reliably, or if the weekly run is too noisy.

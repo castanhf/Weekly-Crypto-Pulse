@@ -2,14 +2,14 @@
 /**
  * Email the operator when a scheduled pipeline fails.
  *
- * Used by the `if: failure()` step of daily-pipeline.yml and
- * weekly-report-automation.yml, so a broken pipeline is never silent.
+ * Used by the `if: failure()` step of daily-pipeline.yml,
+ * weekly-report-automation.yml and weekly-npm-audit.yml, so a failure is never silent.
  *
  * Never fails the job itself: missing credentials or SMTP errors are logged
  * and the script exits 0, so the original failure stays the reported cause.
  *
  * Env: OPERATOR_EMAIL, GMAIL_USER, GMAIL_APP_PASSWORD (Actions secrets),
- * PIPELINE_NAME, RUN_URL, plus optional TARGET_DATE and GITHUB_EVENT_NAME.
+ * PIPELINE_NAME, RUN_URL, plus optional TARGET_DATE, NEXT_STEP and GITHUB_EVENT_NAME.
  * Requires nodemailer, installed by the workflow step before this runs.
  */
 
@@ -28,6 +28,7 @@ async function main() {
     runUrl: process.env.RUN_URL ?? '(run URL unavailable)',
     eventName: process.env.GITHUB_EVENT_NAME,
     targetDate: process.env.TARGET_DATE || undefined,
+    nextStep: process.env.NEXT_STEP || undefined,
   });
 
   try {
