@@ -143,7 +143,7 @@ export default function ProPage(): JSX.Element {
           </h1>
           <p className="text-base leading-8 text-white/70">
             Every Monday, Crypto Pulse publishes a free orientation report. The Pro Pack adds the signals the free version
-            doesn't publish — decision memo, thesis checklist, risk review, and watchlist levels.
+            doesn&apos;t publish — decision memo, thesis checklist, risk review, and watchlist levels.
           </p>
           <div className="pt-2">
             <ProComingSoonCta />
@@ -199,13 +199,13 @@ export default function ProPage(): JSX.Element {
           <p>
             Crypto Pulse publishes every Monday, regardless of whether the market did anything interesting. If it was a
             quiet week, the free report says so directly. If there was a real move, the free report explains it without
-            calling it a trading signal. That's the register: honest orientation for readers who know how to use market
+            calling it a trading signal. That&apos;s the register: honest orientation for readers who know how to use market
             information.
           </p>
           <p>
-            Pro adds the signals layer. The decision memo, thesis, and risk checklist are the analyst's working notes —
-            the structured reasoning behind the weekly orientation. They're useful if you're actually making decisions
-            based on what the report says. If you're reading to stay oriented, the free version has what you need.
+            Pro adds the signals layer. The decision memo, thesis, and risk checklist are the analyst&apos;s working notes —
+            the structured reasoning behind the weekly orientation. They&apos;re useful if you&apos;re actually making decisions
+            based on what the report says. If you&apos;re reading to stay oriented, the free version has what you need.
           </p>
         </div>
       </PageSection>
