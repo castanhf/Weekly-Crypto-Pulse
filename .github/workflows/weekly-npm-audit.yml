@@ -1,0 +1,75 @@
+name: Weekly npm audit
+
+# D-20: audits the lockfile on main once a week, so a new advisory against a
+# dependency we already ship turns red even when no PR runs CI. Fails on any
+# high or critical advisory in the whole tree (production and dev tooling,
+# which runs in Actions next to the pipeline secrets) and emails the operator.
+# Moderate and low advisories are listed in the run summary only.
+#
+# GitHub's scheduler may start this late; D-14 does not apply, because a few
+# hours of delay do not matter for a weekly audit.
+
+on:
+  schedule:
+    - cron: '41 7 * * 3'  # Wednesdays 07:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-npm-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version: '24'
+
+      # Reads package-lock.json only: no install, no install scripts.
+      - name: Summarise advisories
+        run: |
+          npm audit --package-lock-only --json > audit.json || true
+          node -e '
+            const report = JSON.parse(require("fs").readFileSync("audit.json", "utf8"));
+            const v = report.metadata?.vulnerabilities ?? {};
+            const lines = [
+              "## npm audit (whole tree, lockfile)",
+              "",
+              "| critical | high | moderate | low |",
+              "|---|---|---|---|",
+              `| ${v.critical ?? 0} | ${v.high ?? 0} | ${v.moderate ?? 0} | ${v.low ?? 0} |`,
+              "",
+              ...Object.values(report.vulnerabilities ?? {}).map((x) => `- **${x.name}** (${x.severity})${x.fixAvailable ? "" : " — no fix available"}`),
+            ];
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+
+      - name: Fail on high or critical advisories
+        run: npm audit --package-lock-only --audit-level=high
+
+      - name: Notify operator on failure
+        if: failure() || cancelled()
+        env:
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PIPELINE_NAME: Weekly npm audit
+          NEXT_STEP: 'npm audit found a high or critical advisory (or the audit could not run). Open the run summary, then fix it on a WCP or hotfix branch (D-15):'
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        # Runs from a temp folder so installing nodemailer does not install the
+        # whole project (this job never runs npm ci).
+        run: |
+          mkdir -p "$RUNNER_TEMP/notify"
+          cp scripts/notify-pipeline-failure.mjs scripts/pipeline-failure-email.mjs "$RUNNER_TEMP/notify/"
+          cd "$RUNNER_TEMP/notify"
+          npm install --no-save --no-package-lock --ignore-scripts nodemailer@10.6.4 || true
+          node notify-pipeline-failure.mjs

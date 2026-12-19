@@ -53,6 +53,8 @@ There is no SQL injection surface, no XSS via user-generated content, no IDOR, a
 
 `npm audit --production --audit-level=high` runs in CI (`.github/workflows/ci.yml`) before the test suite. CI fails on any high-severity or critical production vulnerability. Moderate and low advisories are tracked via Dependabot and do not block CI.
 
+A scheduled workflow (`.github/workflows/weekly-npm-audit.yml`, D-20) also audits the lockfile on `main` every Wednesday. It fails on any high or critical advisory in the whole tree, dev dependencies included, and emails the operator. It catches new advisories against code that no PR is touching.
+
 ### Audit baseline (established WCP-109, threshold restored WCP-121)
 
 Next.js was upgraded from 14.2.5 to 14.2.35 in WCP-109 to address critical vulnerabilities. The CI threshold was temporarily lowered to `--audit-level=critical` because five high-severity advisories (GHSA-9g9p-9gw9-jx7f, GHSA-h25m-26qc-wcjf, GHSA-ggv3-7p47-pfv8, GHSA-3x4c-7xq6-9pq8, GHSA-q4gf-8mx6-v5v3) required Next.js 15+ to fix.
