@@ -47,7 +47,11 @@ Run locally before any LLM-dependent pipeline work:
 npm run smoke:llm
 ```
 
-In CI the smoke test is not run automatically (it incurs API costs). Run it manually after rotating credentials.
+On GitHub, the **LLM smoke test** workflow (`.github/workflows/llm-smoke.yml`) runs the same script with the real `ANTHROPIC_API_KEY` secret:
+- by hand (Actions → LLM smoke test → Run workflow), for example after rotating the key or topping up credit;
+- on pull requests that change `lib/llm/**`, the smoke script or the workflow. Dependabot and fork PRs are skipped, because they have no access to the secret.
+
+There is no schedule: the daily pipeline already calls both models every day and emails the operator when it fails. One run costs well under $0.01.
 
 ## Environment variables
 

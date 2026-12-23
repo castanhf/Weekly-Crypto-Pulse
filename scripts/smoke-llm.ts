@@ -5,7 +5,8 @@
  * every model the pipeline uses. Makes one minimal call per model (no retries)
  * and exits non-zero if ANY model fails.
  *
- * Run: npm run smoke:llm
+ * Run: npm run smoke:llm (locally) or the "LLM smoke test" workflow, which has
+ * the real key.
  */
 
 import dotenv from 'dotenv';
@@ -19,8 +20,12 @@ type CheckResult = { label: string; ok: boolean; detail?: string };
 
 const check = (label: string, ok: boolean, detail?: string): CheckResult => ({ label, ok, detail });
 
-// Every model set in a script's *_LLM constant (D-07).
-const PIPELINE_MODELS: ReadonlyArray<LlmModel> = ['claude-haiku-4-5', 'claude-sonnet-4-6'];
+// Every model a script can set in its *_LLM constant (D-07). The Record type
+// makes the typecheck fail when a model is added to LlmModel but not here.
+const PIPELINE_MODELS = Object.keys({
+  'claude-haiku-4-5': true,
+  'claude-sonnet-4-6': true
+} satisfies Record<LlmModel, true>) as ReadonlyArray<LlmModel>;
 
 const runSmoke = async (): Promise<void> => {
   const results: CheckResult[] = [];
