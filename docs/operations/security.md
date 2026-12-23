@@ -47,7 +47,7 @@ There is no SQL injection surface, no XSS via user-generated content, no IDOR, a
 
 ### Dependabot
 
-`.github/dependabot.yml` configures weekly Dependabot scans for both npm packages and GitHub Actions. Non-major updates are batched into a single PR per week to reduce noise. Major version bumps arrive as individual PRs for human review.
+`.github/dependabot.yml` configures weekly Dependabot scans for both npm packages and GitHub Actions. Non-major updates are batched into a single PR per week to reduce noise. Major version bumps arrive as individual PRs for human review. The `dependencies` and `github-actions` labels it applies must exist in the repository; Dependabot does not create labels that are missing.
 
 ### npm audit in CI
 
