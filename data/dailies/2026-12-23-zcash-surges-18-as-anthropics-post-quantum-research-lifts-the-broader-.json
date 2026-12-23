@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-23T07:12:21.400Z",
+  "publishedAt": "2026-12-23",
+  "slug": "2026-12-23-zcash-surges-18-as-anthropics-post-quantum-research-lifts-the-broader-",
+  "headline": "Zcash surges 18% as Anthropic's post-quantum research lifts the broader crypto market",
+  "summary": "An Anthropic research note on post-quantum cryptography singled out Zcash's privacy architecture as relatively well-positioned against future quantum threats, sending ZEC up 18% and sparking a broader market rally. Bitcoin climbed 5.3% toward $48,000 and Ethereum gained 4.6% to $1,521, with nearly every top-15 asset finishing higher. The day's other notable thread: Ethereum's own quantum-readiness roadmap is drawing scrutiny for favoring large stakers over smaller ones.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "changePct24h": 18,
+        "catalyst": "Anthropic's Claude AI published post-quantum cryptography research notes highlighting Zcash's privacy-preserving cryptographic architecture as relatively well-positioned against quantum threats, triggering an 18% gain that outpaced the broader market rally. Analysts note the move reflects sentiment rather than a fundamental protocol upgrade.",
+        "priceUsd": 712.23,
+        "priceChange24hUsd": 128.21
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "CC",
+        "name": "Canton",
+        "changePct24h": -2.14,
+        "catalyst": "No specific catalyst identified; Canton declined against the broader market rally.",
+        "priceUsd": 0.080587,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 47182,
+        "changePct24h": 5.28,
+        "marketCapUsd": 949633125200,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1521.14,
+        "changePct24h": 4.62,
+        "marketCapUsd": 186100912879,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.999,
+        "changePct24h": -0.02,
+        "marketCapUsd": 169758158641,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9995,
+        "changePct24h": -0.02,
+        "marketCapUsd": 68760555537,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 449.7,
+        "changePct24h": 2.88,
+        "marketCapUsd": 59148181332,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7661,
+        "changePct24h": 3.7,
+        "marketCapUsd": 48840991899,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 58.5,
+        "changePct24h": 3.16,
+        "marketCapUsd": 34896828392,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.037,
+        "changePct24h": 3.58,
+        "marketCapUsd": 29687130115,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2841,
+        "changePct24h": 2.48,
+        "marketCapUsd": 27013736167,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 66.31,
+        "changePct24h": 4.06,
+        "marketCapUsd": 15594507046,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 712.23,
+        "changePct24h": 18,
+        "marketCapUsd": 12171145933,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.98,
+        "changePct24h": -1.98,
+        "marketCapUsd": 8262839210,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0493,
+        "changePct24h": 5.29,
+        "marketCapUsd": 7745182957,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": -0.01,
+        "marketCapUsd": 7529953066,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 370.71,
+        "changePct24h": 0.9,
+        "marketCapUsd": 6988481527,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The day's catalyst came from an unexpected source: Anthropic's Claude AI published cryptography research notes assessing how major blockchains stack up against future quantum computing threats. Zcash's privacy-preserving architecture — built on zk-SNARKs, a form of zero-knowledge proof — was flagged as relatively well-positioned, and traders responded immediately. ZEC rose 18% intraday, touching a high above $712 before settling there. Analysts were quick to note that the move is sentiment-driven; Anthropic's research did not announce a protocol upgrade or any change to Zcash's fundamentals.\n\nThe broader market caught a lift from the same narrative. Bitcoin climbed 5.3% toward $48,000, Ethereum gained 4.6% to $1,521, and nearly every top-15 asset finished in the green. Dogecoin matched Bitcoin's pace, rising 5.3%, while Hyperliquid gained 4.1% and XRP added 3.7%. The Fear & Greed index sits at 10 — deep in Extreme Fear territory — which means the rally happened against a backdrop of broadly cautious sentiment rather than euphoria.\n\nEthereum's own quantum story added a secondary thread. A separate report detailed Ethereum's proposed post-quantum migration roadmap, which would require users to actively move their funds to quantum-resistant addresses. The concern raised: large stakers, who have dedicated infrastructure and teams, are better positioned to execute that migration than smaller holders, potentially concentrating the network further. That debate did not visibly weigh on ETH's price today, but it is the kind of structural question that tends to resurface.",
+  "worthKnowing": [
+    "Ethereum's proposed post-quantum migration roadmap would require users to actively move funds to new quantum-resistant addresses, with critics arguing the process disproportionately benefits large stakers who have the infrastructure to act quickly.",
+    "Circle committed $300 million to acquire Variational, a startup building perpetual futures infrastructure for traditional assets like stocks and oil — a direct push to bring crypto-native trading mechanics to conventional markets.",
+    "A court ordered Galaxy Digital to pay BitGo $100 million over a failed merger agreement; BitGo shares rose 8% on the news.",
+    "The CFTC sued California Attorney General Rob Bonta, escalating a federal-versus-state clash over prediction market operator Kalshi and warning that state-level enforcement could destabilize liquidity in regulated derivatives markets."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1757554499862,
+    "btcDominancePct": 53.8935,
+    "ethDominancePct": 10.5622,
+    "fearGreedIndex": 10
+  },
+  "tags": [
+    "zcash",
+    "post-quantum-cryptography",
+    "anthropic",
+    "ethereum-quantum-roadmap",
+    "circle-variational",
+    "bitgo-galaxy-digital"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-21-extreme-fear-persists-as-bitcoin-slips-to-45-858-amid-security-c"
+  }
+}

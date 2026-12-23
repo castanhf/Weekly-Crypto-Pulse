@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-19T07:11:19.416Z",
+  "publishedAt": "2026-12-19",
+  "slug": "2026-12-19-ethereum-jumps-96-as-developers-pivot-to-post-quantum-security-bitcoin",
+  "headline": "Ethereum jumps 9.6% as developers pivot to post-quantum security; Bitcoin rebounds to $47K",
+  "summary": "A broad crypto recovery unfolded on December 19 despite the Bank of Japan raising rates to a 31-year high — the market's worst fears appeared to be priced in, and buyers stepped in. Ethereum led the charge, surging 9.6% after core developers announced a major roadmap shift toward post-quantum cryptographic security. Bitcoin climbed 4.9% to $47,037, while meme coins outpaced the field, with PEPE up 11.3% and Dogecoin gaining 9%. The Fear & Greed index remains deep in extreme fear at 12, so the recovery is real but fragile.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "PEPE",
+        "name": "Pepe",
+        "changePct24h": 11.29,
+        "catalyst": "PEPE led meme coin gains as broader market sentiment lifted slightly from extreme fear lows; Dogecoin's 9% rise alongside it suggests traders rotated into high-beta meme assets during the partial recovery. No PEPE-specific catalyst was identified.",
+        "priceUsd": 0.00000418,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "CRO",
+        "name": "Cronos",
+        "changePct24h": -1.23,
+        "catalyst": "Cronos was the notable underperformer on the day, declining 1.23% while most of the market recovered — no specific catalyst was identified for the divergence.",
+        "priceUsd": 0.03488624,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 47037,
+        "changePct24h": 4.9,
+        "marketCapUsd": 946596972166,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1565.54,
+        "changePct24h": 9.62,
+        "marketCapUsd": 191492630912,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9993,
+        "changePct24h": 0.06,
+        "marketCapUsd": 170067863497,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0.03,
+        "marketCapUsd": 69296849761,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 454.02,
+        "changePct24h": 5.37,
+        "marketCapUsd": 59707795634,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7931,
+        "changePct24h": 3.99,
+        "marketCapUsd": 50554313827,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 60.16,
+        "changePct24h": 8.01,
+        "marketCapUsd": 35838206098,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.024,
+        "changePct24h": 1.04,
+        "marketCapUsd": 29167651910,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2823,
+        "changePct24h": 0.84,
+        "marketCapUsd": 26842236984,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 66.01,
+        "changePct24h": 3.52,
+        "marketCapUsd": 15535001861,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 682.91,
+        "changePct24h": 5.66,
+        "marketCapUsd": 11678248915,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9,
+        "changePct24h": 0.29,
+        "marketCapUsd": 8278919442,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.05,
+        "changePct24h": 9.02,
+        "marketCapUsd": 7856523973,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0,
+        "marketCapUsd": 7469067549,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 363.41,
+        "changePct24h": 1.83,
+        "marketCapUsd": 6848721412,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Two quantum-security stories dominated the day's narrative, and Ethereum was at the center of both. Core developers announced they were dropping 20 Hegota upgrade proposals to concentrate resources on post-quantum cryptographic security — essentially a bet that protecting the network against future quantum computing attacks matters more than a broad feature rollout right now. The market read this as a credible, focused commitment, and ETH jumped 9.6% to $1,565. Bitcoin's own quantum story was more complicated: the 'Waystone' contingency plan dropped its Tripwire mechanism, and four dormant wallets that hadn't moved in over a decade transferred nearly $92 million in BTC — stoking fresh questions about whether old, potentially vulnerable wallets pose a systemic risk. Despite that uncertainty, Bitcoin still gained 4.9% to $47,037, suggesting the market viewed the Waystone update as progress rather than alarm.\n\nThe macro backdrop was not friendly. The Bank of Japan raised interest rates to their highest level in 31 years, adding to the global tightening pressure that has weighed on risk assets for months. The Fear & Greed index sits at 12 — deep in extreme fear territory — which means today's gains came against a backdrop of genuine pessimism, not euphoria. When markets recover from extreme fear levels, the moves can be sharp precisely because positioning is light and any positive signal gets amplified. That dynamic appears to have been at work here, with meme coins like PEPE (+11.3%) and Dogecoin (+9%) attracting capital as traders sought high-beta exposure during the bounce.",
+  "worthKnowing": [
+    "The SEC issued a no-action letter allowing Equiniti and Bullish to convert traditional company shares into digital tokens, a regulatory green light that moves 24/7 tokenized stock trading closer to reality.",
+    "Crypto thefts hit a record $10 billion in 2026, with North Korean state-linked actors responsible for the majority of losses — the highest annual total the industry has recorded.",
+    "Four dormant Bitcoin addresses that had not moved funds in over a decade transferred nearly $92 million in BTC today, coinciding with updates to Bitcoin's quantum security roadmap."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1771168525312,
+    "btcDominancePct": 53.3982,
+    "ethDominancePct": 10.7937,
+    "fearGreedIndex": 12
+  },
+  "tags": [
+    "ethereum-quantum-security",
+    "bank-of-japan-rate-hike",
+    "bitcoin-waystone",
+    "sec-tokenized-shares",
+    "meme-coins",
+    "crypto-theft-record"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}

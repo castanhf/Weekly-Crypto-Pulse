@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-22T07:11:23.537Z",
+  "publishedAt": "2026-12-22",
+  "slug": "2026-12-22-bitcoin-slides-toward-44700-as-china-chip-curbs-rattle-markets-and-fea",
+  "headline": "Bitcoin slides toward $44,700 as China chip curbs rattle markets and Fear & Greed hits 12",
+  "summary": "New Chinese restrictions on chip exports spooked Asian tech stocks and spilled into crypto, sending Bitcoin down 2.4% to around $44,758 and Ethereum down 4.3% to $1,453. The broader selloff pushed the Fear & Greed Index to 12 — deep into \"extreme fear\" territory — and comes as Bitcoin tracks toward what would be its first-ever back-to-back annual loss. Ethereum took an extra hit from news that Bitmine has finished accumulating ETH after building a position now sitting on an $11 billion paper loss, adding overhang to an already weak market.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "CC",
+        "name": "Canton",
+        "changePct24h": 8.33,
+        "catalyst": "Canton Network gained 8.33% with no identifiable news catalyst — the move likely reflects thin liquidity and speculative positioning against a broadly risk-off backdrop.",
+        "priceUsd": 0.082178,
+        "priceChange24hUsd": 0.01
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "changePct24h": -8.8,
+        "catalyst": "NEAR Protocol fell 8.80%, underperforming the broader selloff driven by macro headwinds including new China chip curbs and a Fear & Greed Index at 12. No NEAR-specific catalyst was identified.",
+        "priceUsd": 2.1,
+        "priceChange24hUsd": -0.18
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 44758,
+        "changePct24h": -2.42,
+        "marketCapUsd": 900710375700,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1453.17,
+        "changePct24h": -4.3,
+        "marketCapUsd": 177745220900,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9992,
+        "changePct24h": -0.04,
+        "marketCapUsd": 170039463568,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": -0.01,
+        "marketCapUsd": 69091269970,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 436.78,
+        "changePct24h": -2.23,
+        "marketCapUsd": 57441232865,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7391,
+        "changePct24h": -3.98,
+        "marketCapUsd": 47117974957,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 56.7,
+        "changePct24h": -4.23,
+        "marketCapUsd": 33799003775,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.001,
+        "changePct24h": 0,
+        "marketCapUsd": 28570726561,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2773,
+        "changePct24h": -0.94,
+        "marketCapUsd": 26372213342,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 63.77,
+        "changePct24h": -4.33,
+        "marketCapUsd": 14992587814,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 603.59,
+        "changePct24h": -7.49,
+        "marketCapUsd": 10324118210,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.16,
+        "changePct24h": 2.85,
+        "marketCapUsd": 8429587118,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": -0.02,
+        "marketCapUsd": 7530565301,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0468,
+        "changePct24h": -3.5,
+        "marketCapUsd": 7364652494,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 367.79,
+        "changePct24h": -0.29,
+        "marketCapUsd": 6931894441,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The day's main driver was a macro shock from outside crypto: China announced new restrictions on chip exports, which hit Asian semiconductor stocks hard and triggered a broader pullback in risk assets globally. Crypto, which has traded closely with tech equities during recent stress periods, followed. Bitcoin fell 2.4% to $44,758, while Ethereum dropped 4.3% to $1,453 — a steeper decline that had an additional, crypto-specific cause.\n\nFirm Bitmine disclosed it has finished buying Ethereum after accumulating a position representing roughly 5% of circulating supply. The firm is now sitting on approximately $11 billion in paper losses. That disclosure raised concerns about potential forced selling or at minimum removed a large, consistent buyer from the market — a meaningful shift for an asset already under pressure.\n\nThe broader context makes the day feel heavier than the percentage moves alone suggest. Bitcoin is now on track for what would be its first-ever back-to-back annual loss, and the Fear & Greed Index — a composite measure of market sentiment — hit 12 out of 100, a reading that falls in \"extreme fear\" territory. Readings this low have historically marked periods of capitulation, though they can persist for weeks before any reversal.\n\nZcash was the hardest hit among the top 15, falling 7.49%, while Solana and Hyperliquid each dropped roughly 4.3%, in line with Ethereum. LEO Token was the lone bright spot in the top 15, gaining 2.85% with no clear catalyst.",
+  "worthKnowing": [
+    "The SEC has scrapped a 20-year-old equity trading rule, a move widely interpreted as clearing structural space for blockchain-based settlement systems to compete in traditional financial markets.",
+    "Ethereum developers are weighing a temporary suspension of slashing penalties — the financial punishments validators face for misbehavior — in response to concerns about quantum computing vulnerabilities, a significant governance decision that could affect how validators operate in the near term.",
+    "Bitcoin is on pace for its first-ever consecutive annual loss, with year-to-date performance deep in negative territory heading into the final days of 2026."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1694372230354,
+    "btcDominancePct": 53.1573,
+    "ethDominancePct": 10.4908,
+    "fearGreedIndex": 12
+  },
+  "tags": [
+    "china-chip-curbs",
+    "bitcoin-annual-loss",
+    "ethereum-slashing-pause",
+    "sec-trading-rule",
+    "bitmine-eth",
+    "extreme-fear"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-21-extreme-fear-persists-as-bitcoin-slips-to-45-858-amid-security-c"
+  }
+}

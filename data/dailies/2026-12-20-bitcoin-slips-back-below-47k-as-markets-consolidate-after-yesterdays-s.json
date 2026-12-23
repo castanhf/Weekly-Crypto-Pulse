@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-20T07:11:14.507Z",
+  "publishedAt": "2026-12-20",
+  "slug": "2026-12-20-bitcoin-slips-back-below-47k-as-markets-consolidate-after-yesterdays-s",
+  "headline": "Bitcoin slips back below $47K as markets consolidate after yesterday's short-squeeze rally",
+  "summary": "The sharp 6% rally that wiped out $313 million in short positions on Friday gave way to a quiet pullback on Saturday — Bitcoin eased 1.1% to $46,511 and most of the top 20 followed it lower. The Fear & Greed index sits at 13, deep in Extreme Fear territory, suggesting the prior day's move hasn't shifted the broader mood. The more durable story is structural: Base and Arbitrum are racing to quantum-proof their networks by 2027, and Tether is under renewed scrutiny over its Bitcoin and gold reserves.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "changePct24h": 4,
+        "catalyst": "Figure Heloc's 4% gain stands out as one of the few non-stablecoin assets in the green amid broad market weakness, though no specific news catalyst was identified for this date. The move likely reflects residual momentum from the prior day's broader crypto rally.",
+        "priceUsd": 1.065,
+        "priceChange24hUsd": 0.04
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "BTW",
+        "name": "Bitway",
+        "changePct24h": -26.02,
+        "catalyst": "No specific catalyst identified. A 26% single-day drop of this magnitude in a smaller-cap asset typically reflects thin liquidity amplifying sell pressure, though no news event was found to explain the move.",
+        "priceUsd": 2.71,
+        "priceChange24hUsd": -0.71
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 46511,
+        "changePct24h": -1.1,
+        "marketCapUsd": 936008540894,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1546.6,
+        "changePct24h": -1.2,
+        "marketCapUsd": 189180791481,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9994,
+        "changePct24h": 0.01,
+        "marketCapUsd": 170070907868,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0,
+        "marketCapUsd": 69297572607,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 450.9,
+        "changePct24h": -0.69,
+        "marketCapUsd": 59297005111,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7819,
+        "changePct24h": -1.45,
+        "marketCapUsd": 49841989278,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 59.44,
+        "changePct24h": -1.17,
+        "marketCapUsd": 35419186564,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.065,
+        "changePct24h": 4,
+        "marketCapUsd": 30386997043,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2821,
+        "changePct24h": -0.05,
+        "marketCapUsd": 26828293888,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 66.24,
+        "changePct24h": 0.34,
+        "marketCapUsd": 15589088747,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 669.21,
+        "changePct24h": -2.04,
+        "marketCapUsd": 11443915547,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.89,
+        "changePct24h": -1.25,
+        "marketCapUsd": 8175406689,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0496,
+        "changePct24h": -0.83,
+        "marketCapUsd": 7793993712,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.03,
+        "marketCapUsd": 7492885388,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 375.94,
+        "changePct24h": 3.42,
+        "marketCapUsd": 7085000190,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Yesterday's 6% Bitcoin surge — which liquidated $313 million in short positions across BTC and ETH — set up today's consolidation. When a rally is driven largely by forced short-covering (traders who bet on falling prices getting squeezed out of their positions), the move tends to exhaust itself quickly once the shorts are cleared. That appears to be what happened: with no fresh buying catalyst to sustain the momentum, Bitcoin drifted back 1.1% to $46,511 and the rest of the top 20 followed in a narrow range.\n\nThe Fear & Greed index reading of 13 — deep in Extreme Fear — tells the same story. Despite the prior day's pop, the market's underlying mood hasn't shifted. Extreme Fear readings like this often reflect a market that has been under sustained pressure and hasn't yet found a reason to believe the worst is over.\n\nTwo structural stories are running in the background. First, Tether is defending its reserve adequacy after renewed scrutiny over its exposure to Bitcoin and gold — assets that can fall sharply in value. Because USDT underpins a large share of crypto trading volume globally, questions about Tether's reserves tend to weigh on broader market confidence. Second, the post-quantum security theme that helped drive Ethereum's recent gains is broadening: Base and Arbitrum — two of the largest Ethereum Layer 2 networks — have announced plans to deploy quantum-resistant cryptography by 2027. Neither story moved prices today, but both are shaping the medium-term narrative.",
+  "worthKnowing": [
+    "Tether is pushing back against scrutiny over its Bitcoin and gold holdings, arguing its reserves are sufficient to back USDT — the stablecoin that underpins the majority of crypto trading globally.",
+    "Base and Arbitrum have both committed to deploying post-quantum cryptography by 2027, extending a security upgrade race that gained momentum after recent Ethereum developer activity.",
+    "Canton Network activated post-quantum signatures just 11 days after fast-tracking its rollout, the fastest completion of a quantum-resistance upgrade seen in the industry so far.",
+    "A pricing flaw flagged by auditors five months earlier was ultimately exploited, costing Hylo depositors $9.9 million and renewing questions about whether DeFi protocols act on audit findings in time."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1758623877509,
+    "btcDominancePct": 53.2589,
+    "ethDominancePct": 10.772,
+    "fearGreedIndex": 13
+  },
+  "tags": [
+    "btc-short-squeeze",
+    "tether-reserves",
+    "post-quantum-cryptography",
+    "hylo-exploit",
+    "base-arbitrum",
+    "extreme-fear"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-14-bitcoin-snaps-nine-week-losing-streak-as-fear-greed-hits-extreme"
+  }
+}
