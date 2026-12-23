@@ -31,6 +31,40 @@ export function findTriageComment(comments) {
   );
 }
 
+/**
+ * @typedef {{ type: string; text?: string; citations?: Array<{ url?: string }> | null }} ResponseBlock
+ */
+
+/**
+ * Get the risk assessment out of a Messages API response.
+ *
+ * With web search the model often writes a preamble first ("I'll search
+ * for…"), then the search blocks, then the answer split over several text
+ * blocks (one per citation). The answer is therefore all the text after the
+ * last non-text block. A response that did not finish is not usable.
+ *
+ * The result goes into a public PR comment, so @names are defused: a scoped
+ * package such as @types/node must not notify a GitHub account.
+ *
+ * @param {{ stop_reason?: string | null; content?: ResponseBlock[] }} response
+ * @returns {string | null}
+ */
+export function extractRiskSummary(response) {
+  if (response?.stop_reason !== 'end_turn') return null;
+  const content = response.content ?? [];
+  const answer = content.slice(content.findLastIndex((block) => block.type !== 'text') + 1);
+
+  const text = answer.map((block) => block.text ?? '').join('').trim().replace(/@(?=\w)/g, '@\u200b');
+  if (!text) return null;
+
+  const urls = answer
+    .flatMap((block) => block.citations ?? [])
+    .map((citation) => citation.url ?? '')
+    .filter((url) => /^https?:\/\/\S+$/.test(url));
+  const sources = [...new Set(urls)].slice(0, 3);
+  return sources.length > 0 ? `${text}\n\nSources: ${sources.join(' · ')}` : text;
+}
+
 /** @type {Record<UpdateType, string>} */
 const PLAIN_LANGUAGE = {
   patch: 'Small bug-fix update. Usually safe: check that CI is green, then merge.',
