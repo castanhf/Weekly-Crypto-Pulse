@@ -17,7 +17,7 @@
     },
     "regime": "transition",
     "marketSnapshot": {
-      "totalMarketCapUsd": 2347000000,
+      "totalMarketCapUsd": 2347000000000,
       "btcDominancePct": 56.48,
       "ethDominancePct": 9.06,
       "fearGreedIndex": 20

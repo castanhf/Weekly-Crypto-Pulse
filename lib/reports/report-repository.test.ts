@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import { getAllReportArtifacts, getAllReports, getLatestReport, getLatestReportArtifact, getReportArtifactBySlug, getReportBySlug } from '@/lib/reports/report-repository';
 
+// Plausibility floor, not a forecast: a published weekly total below $100B means the
+// value was stored at the wrong scale (see D-08 in the decision register).
+const MIN_PLAUSIBLE_TOTAL_MARKET_CAP_USD = 100_000_000_000;
+
 describe('report repository', () => {
   it('returns reports sorted by publishedAt in descending order', () => {
     const reports = getAllReports();
@@ -55,5 +59,13 @@ describe('report repository', () => {
 
   it('returns the same artifact as the first sorted artifact for latest', () => {
     expect(getLatestReportArtifact()).toEqual(getAllReportArtifacts()[0]);
+  });
+
+  it('has a plausible total market cap in every published weekly artifact', () => {
+    const wrongScale = getAllReports()
+      .filter(({ marketSnapshot }) => marketSnapshot.totalMarketCapUsd < MIN_PLAUSIBLE_TOTAL_MARKET_CAP_USD)
+      .map(({ metadata, marketSnapshot }) => `${metadata.slug}: ${marketSnapshot.totalMarketCapUsd}`);
+
+    expect(wrongScale).toEqual([]);
   });
 });
