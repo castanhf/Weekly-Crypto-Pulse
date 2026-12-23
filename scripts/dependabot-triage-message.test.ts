@@ -6,7 +6,8 @@ import * as message from './dependabot-triage-message.mjs';
 
 type UpdateType = 'patch' | 'minor' | 'major' | 'unknown';
 type RestComment = { id: number; body?: string | null; user?: { login?: string } | null };
-const { TRIAGE_MARKER, TRIAGE_AUTHOR, findTriageComment, buildHoldComment, buildHoldEmail, plainLanguageFor } = message as {
+const { TRIAGE_MARKER, TRIAGE_AUTHOR, findTriageComment, buildHoldComment, buildHoldEmail, extractRiskSummary, plainLanguageFor } = message as {
+  extractRiskSummary: (r: unknown) => string | null;
   TRIAGE_MARKER: string;
   TRIAGE_AUTHOR: string;
   findTriageComment: (c: RestComment[]) => RestComment | undefined;
@@ -52,6 +53,50 @@ describe('findTriageComment (REST API shape, numeric id)', () => {
   });
   it('returns undefined for an empty list', () => {
     expect(findTriageComment([])).toBeUndefined();
+  });
+});
+
+describe('extractRiskSummary (Messages API response)', () => {
+  const preamble = { type: 'text', text: "I'll search for the release notes." };
+  const search = [
+    { type: 'server_tool_use', id: 's1', name: 'web_search', input: { query: 'q' } },
+    { type: 'web_search_tool_result', tool_use_id: 's1', content: [] },
+  ];
+  const cited = (text: string, url: string) => ({ type: 'text', text, citations: [{ type: 'web_search_result_location', url }] });
+
+  it('drops the preamble, joins the cited blocks and lists each source once', () => {
+    const content = [
+      preamble,
+      ...search,
+      { type: 'text', text: '**Technical:** ' },
+      cited('Fixes a high advisory', 'https://example.com/a'),
+      { type: 'text', text: '. **Plain-English:** ' },
+      cited('merge soon.', 'https://example.com/a'),
+    ];
+    expect(extractRiskSummary({ stop_reason: 'end_turn', content })).toBe(
+      '**Technical:** Fixes a high advisory. **Plain-English:** merge soon.\n\nSources: https://example.com/a'
+    );
+  });
+
+  it('skips text written between two searches', () => {
+    const content = [preamble, ...search, { type: 'text', text: 'Let me check one more.' }, ...search, { type: 'text', text: 'Answer.' }];
+    expect(extractRiskSummary({ stop_reason: 'end_turn', content })).toBe('Answer.');
+  });
+
+  it('uses the whole text when no search ran', () => {
+    expect(extractRiskSummary({ stop_reason: 'end_turn', content: [{ type: 'text', text: ' Low risk. ' }] })).toBe('Low risk.');
+  });
+
+  it.each(['max_tokens', 'pause_turn', 'refusal'])('rejects an unfinished response (%s)', (stop_reason) => {
+    expect(extractRiskSummary({ stop_reason, content: [{ type: 'text', text: 'Half a sen' }] })).toBeNull();
+  });
+
+  it('returns null when nothing follows the search', () => {
+    expect(extractRiskSummary({ stop_reason: 'end_turn', content: [preamble, ...search] })).toBeNull();
+  });
+
+  it('defuses @names so a package scope never notifies an account', () => {
+    expect(extractRiskSummary({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Bumps @types/node.' }] })).toBe('Bumps @\u200btypes/node.');
   });
 });
 

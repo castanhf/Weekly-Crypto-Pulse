@@ -21,7 +21,7 @@ import { writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { classifyUpdate } from './dependabot-classify.mjs';
-import { buildHoldComment, buildHoldEmail, findTriageComment } from './dependabot-triage-message.mjs';
+import { buildHoldComment, buildHoldEmail, extractRiskSummary, findTriageComment } from './dependabot-triage-message.mjs';
 
 const PR_NUMBER = process.env.PR_NUMBER;
 if (!PR_NUMBER) {
@@ -120,6 +120,7 @@ async function researchRisk(packageContext, updateType) {
     '2. **Plain-English:** what this means for the operator (safe to merge, needs smoke testing, watch out for X)',
     '',
     'Be specific. Do not pad with generic statements.',
+    'After any search, reply with only those two sentences: no introduction and no notes about the search.',
   ].join('\n');
 
   for (const useBeta of [true, false]) {
@@ -135,10 +136,10 @@ async function researchRisk(packageContext, updateType) {
       /** @type {Record<string, unknown>} */
       const requestBody = {
         model: 'claude-haiku-4-5-20251001',
-        max_tokens: 512,
+        max_tokens: 1024, // the search queries count as output too
         messages: [{ role: 'user', content: prompt }],
       };
-      if (useBeta) requestBody.tools = [{ type: 'web_search_20250305', name: 'web_search' }];
+      if (useBeta) requestBody.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }];
 
       const response = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
@@ -156,10 +157,10 @@ async function researchRisk(packageContext, updateType) {
         return null;
       }
 
-      /** @type {{ content: Array<{type: string; text?: string}> }} */
       const data = await response.json();
-      const text = data.content?.find((b) => b.type === 'text')?.text?.trim();
-      return text ?? null;
+      const summary = extractRiskSummary(data);
+      if (!summary) console.warn(`[triage] Unusable risk response (stop_reason: ${data.stop_reason}).`);
+      return summary;
     } catch (err) {
       console.warn(`[triage] Risk API error: ${err instanceof Error ? err.message : String(err)}`);
       return null;
