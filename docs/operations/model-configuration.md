@@ -41,7 +41,7 @@ Each call logs its token usage (`"event":"usage"` lines in the workflow log), so
 
 ## Swapping Models
 
-To change a model for a single agent, update only that agent's `*_LLM` constant and the `LlmModel` type in `lib/llm/types.ts` if the model is new. Add the model to `PIPELINE_MODELS` in `scripts/smoke-llm.ts`, run `npm run smoke:llm`, and record the change in the decision register.
+To change a model for a single agent, update only that agent's `*_LLM` constant and the `LlmModel` type in `lib/llm/types.ts` if the model is new. Add the model to `PIPELINE_MODELS` in `scripts/smoke-llm.ts` (the typecheck fails without it), check that the LLM smoke test passes, and record the change in the decision register.
 
 ## Rationale
 

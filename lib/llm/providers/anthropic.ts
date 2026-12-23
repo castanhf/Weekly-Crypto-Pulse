@@ -30,6 +30,18 @@ const mapHttpStatus = (status: number, underlying: Error): LlmError => {
   return new LlmError({ kind: 'unknown', provider: 'anthropic', retryable: false, underlying });
 };
 
+// The status line alone hides the cause (an empty credit balance is a plain
+// "400 Bad Request"), so keep the reason Anthropic gives in the error body.
+const readErrorReason = async (response: Response): Promise<string> => {
+  try {
+    const body = (await response.json()) as { error?: { type?: string; message?: string } } | null;
+    const reason = [body?.error?.type, body?.error?.message].filter(Boolean).join(': ');
+    return reason ? ` — ${reason.slice(0, 300)}` : '';
+  } catch {
+    return '';
+  }
+};
+
 export const callAnthropic = async (
   request: LlmRequest,
   requestId?: string
@@ -90,7 +102,9 @@ export const callAnthropic = async (
   }
 
   if (!response.ok) {
-    const underlying = new Error(`Anthropic HTTP ${response.status}: ${response.statusText}`);
+    const underlying = new Error(
+      `Anthropic HTTP ${response.status}: ${response.statusText}${await readErrorReason(response)}`
+    );
     throw mapHttpStatus(response.status, underlying);
   }
 

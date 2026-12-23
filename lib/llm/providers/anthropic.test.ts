@@ -159,6 +159,41 @@ describe('callAnthropic', () => {
     });
   });
 
+  it('keeps the reason from the error body in the message', async () => {
+    mockFetch.mockResolvedValue({
+      ok: false,
+      status: 400,
+      statusText: 'Bad Request',
+      json: async () => ({
+        type: 'error',
+        error: { type: 'invalid_request_error', message: 'Your credit balance is too low' }
+      })
+    });
+
+    await expect(callAnthropic(VALID_REQUEST)).rejects.toMatchObject({
+      kind: 'unknown',
+      retryable: false,
+      message: 'Anthropic HTTP 400: Bad Request — invalid_request_error: Your credit balance is too low'
+    });
+  });
+
+  it('still maps the status when the error body is not JSON', async () => {
+    mockFetch.mockResolvedValue({
+      ok: false,
+      status: 502,
+      statusText: 'Bad Gateway',
+      json: async () => {
+        throw new SyntaxError('Unexpected token <');
+      }
+    });
+
+    await expect(callAnthropic(VALID_REQUEST)).rejects.toMatchObject({
+      kind: 'transient',
+      retryable: true,
+      message: 'Anthropic HTTP 502: Bad Gateway'
+    });
+  });
+
   it('throws transient LlmError on 500', async () => {
     mockFetch.mockResolvedValue(makeErrorResponse(500, 'Internal Server Error'));
 
