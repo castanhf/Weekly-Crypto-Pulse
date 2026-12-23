@@ -222,9 +222,9 @@ const finalOutput = {
 
 **Decision (WCP-224):** Dependabot PRs are triaged automatically via two GitHub Actions workflows:
 1. `dependabot-triage.yml` — triggers on PR open/reopen by `dependabot[bot]`; classifies the update as patch / minor / major; auto-approves and enables auto-merge for patches; posts a manual-review comment for major updates. **Superseded by D-13:** the workflow no longer approves or merges anything.
-2. `dependabot-stuck-ci-watch.yml` — runs Monday 09:00 UTC; flags PRs open >7 days with non-passing CI; opens a GitHub issue with the stuck-PR report.
+2. `dependabot-stuck-ci-watch.yml` — runs Monday 09:00 UTC; flags PRs open >7 days with non-passing CI in a GitHub issue. Since WCP-242 (r2.4.0) there is one tracking issue with a fixed title: the run creates it when a PR gets stuck, updates it every week (with a comment when another PR joins the list) and closes it when no PR is stuck. Before that, every run opened a new issue.
 
-**Companion scripts:** `scripts/dependabot-triage.mjs`, `scripts/dependabot-stuck-ci-watch.mjs` (Node.js ESM, no added npm dependencies — use `gh` CLI and `node:child_process` only).
+**Companion scripts:** `scripts/dependabot-triage.mjs`, `scripts/dependabot-stuck-ci-watch.mjs`, `scripts/dependabot-stuck-issue.mjs` (Node.js ESM, no added npm dependencies — use `gh` CLI and `node:child_process` only).
 
 **Agent spec:** `.claude/agents/dependabot-triage.md` — for manual triage sweeps or edge cases the automation cannot handle.
 
@@ -400,3 +400,5 @@ const finalOutput = {
 - No issue is opened for a failure: this is a public repository and security notices do not go there.
 
 **Re-examine condition:** When the Dependabot npm updater works again or another updater (such as Renovate) raises security PRs reliably, or if the weekly run is too noisy.
+
+**Update (2026-12-23):** The npm updater is opening PRs again (#345, #346). The weekly audit stays: a PR that is raised but not merged is how HF-001 happened.

@@ -13,7 +13,12 @@ on:
 
 permissions:
   pull-requests: read
-  issues: write   # create the stuck-PRs report issue
+  issues: write   # keep the single stuck-PRs issue up to date
+
+# Two runs at once could each open an issue.
+concurrency:
+  group: dependabot-stuck-ci-watch
+  cancel-in-progress: false
 
 jobs:
   watch:
@@ -30,21 +35,7 @@ jobs:
           node-version: '24'
 
       - name: Run stuck-CI watch
-        id: watch
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STUCK_DAYS: ${{ inputs.stuck_days || '7' }}
         run: node scripts/dependabot-stuck-ci-watch.mjs
-
-      - name: Open GitHub issue for stuck PRs
-        if: steps.watch.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          STUCK_REPORT: ${{ steps.watch.outputs.stuck_report }}
-        run: |
-          gh issue create \
-            --title "Dependabot: stuck PRs need attention ($(date -u +%Y-%m-%d))" \
-            --label "dependabot-review-needed" \
-            --body "$STUCK_REPORT" \
-            || echo "Issue creation failed — check gh permissions."
