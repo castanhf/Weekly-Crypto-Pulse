@@ -16,7 +16,7 @@ This file records architectural and operational decisions that shaped the projec
 | `STRIPE_PAYMENT_LINK_MONTHLY_BUNDLE` | Stripe Payment Link for Monthly Bundle CTA | R1 |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata and share links | R1 |
 | `NEXT_PUBLIC_X_HANDLE` | Optional X/Twitter handle for Open Graph metadata | R1 |
-| `ANTHROPIC_API_KEY` | Anthropic API key for LLM fallback when GitHub Models is unavailable | R2.0 (WCP-105), swapped R2.1 (WCP-132) |
+| `ANTHROPIC_API_KEY` | Anthropic API key. Required by both pipelines: Anthropic is the only LLM provider (D-16) | R2.0 (WCP-105), swapped R2.1 (WCP-132) |
 | `BEEHIIV_API_KEY` | Beehiiv API key for email list management and broadcast sends | R2.1 (WCP-136) |
 | `BEEHIIV_PUBLICATION_ID` | Beehiiv publication ID scoping all API calls to the Crypto Pulse publication | R2.1 (WCP-136) |
 
@@ -27,6 +27,8 @@ This file records architectural and operational decisions that shaped the projec
 **Original constraint (R1):** "no more than four env vars." Enforced strictly through R1.
 
 **Updated constraint (R2.0):** Minimal env vars; justified additions only. Each addition requires a documented reason in this register.
+
+> The two notes below on `ANTHROPIC_API_KEY` are history. Since D-16 (r2.4.0) there is no fallback and the key is required.
 
 **Justification for ANTHROPIC_API_KEY (added WCP-105 as OPENAI_API_KEY, swapped to Anthropic in WCP-132):** Pipeline reliability. GitHub Models (the primary LLM provider) is a free tier with rate limits and occasional availability gaps. The weekly pipeline is time-critical (Monday 06:00 UTC automation). Anthropic serves as a fallback provider in `lib/llm/client.ts` — the client retries on the primary, then falls back automatically. A hard usage cap via prepaid credit is set at console.anthropic.com to prevent runaway costs. The key is optional at runtime (the pipeline attempts GitHub Models first), but strongly recommended.
 
@@ -347,6 +349,25 @@ const finalOutput = {
 - Cost per run is checked from the usage lines against list prices. The original target (at least 30% lower) is not met with the editor on Sonnet; see above.
 
 **Re-examine condition:** If the Haiku researcher's output is observably worse (missed or invented catalysts), move it back to Sonnet 4.6. To cut cost further, test a cheaper editor against the same drafts and check whether it catches the errors the Sonnet editor catches before switching. Revisit when a newer model offers a better price for the same quality, or if Anthropic becomes unreliable enough that a second provider is worth its cost.
+
+---
+
+## D-17 — What a version number means (r2.4.0)
+
+**Decision (operator, 2026-12-23):** Releases are numbered `X.Y.Z`, read from the reader's side, because nobody consumes this project as a library:
+- **Major (X)** — something breaks for the reader or the business model changes. Examples: a paywall, subscriptions, content that stops being free, URLs that stop working.
+- **Minor (Y)** — new features and improvements that take nothing away. Example: r2.4.0.
+- **Patch (Z)** — maintenance only: fixes, dependencies, docs. Small visible additions are acceptable. Example: r2.3.1.
+
+**Rationale:** r2.3.1, r2.4.0 and 3.0 were planned side by side and there was no written rule for which change belongs where. The number should tell the operator and readers how much changes.
+
+**Implementation constraints:**
+- The release branch is `release/rX.Y.Z`. The tag is `vX.Y.Z`, created on `main` after the merge. `package.json` carries the same number, updated in the release's docs WCP.
+- Every release has notes in `docs/releases/RX.Y.Z-release-notes.md`.
+- A hotfix does not change the version (D-15); it ships in the notes of the next release.
+- A new artifact schema version (D-02) does not by itself require a major release, because old artifacts stay valid.
+
+**Re-examine condition:** If someone starts to depend on this project programmatically (a public API or data feed), breaking changes to that interface become major too.
 
 ---
 

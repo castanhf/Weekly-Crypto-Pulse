@@ -4,7 +4,7 @@
  * Top-level orchestrator for the daily pipeline. Runs the full sequence:
  *   1. Researcher  → data/daily-inputs/local-daily-input.json
  *   2. Writer      → data/daily-drafts/draft-{date}.json
- *   3. Editor loop → up to 3 rounds (auto-approve on round 3)
+ *   3. Editor loop → up to 5 rounds (auto-approve on round 5)
  *   4. Promotion   → data/dailies/{slug}.json
  *   5. Email       → daily digest via EmailSender (non-fatal)
  *
