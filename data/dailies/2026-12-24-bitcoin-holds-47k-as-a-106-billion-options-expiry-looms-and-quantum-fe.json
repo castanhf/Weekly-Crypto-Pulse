@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-24T07:11:13.380Z",
+  "publishedAt": "2026-12-24",
+  "slug": "2026-12-24-bitcoin-holds-47k-as-a-106-billion-options-expiry-looms-and-quantum-fe",
+  "headline": "Bitcoin holds $47K as a $10.6 billion options expiry looms and quantum-fee debate heats up",
+  "summary": "Bitcoin drifted slightly higher to around $47,500 on Christmas Eve, but the calm surface masks real tension: a $10.6 billion options expiry is approaching with traders heavily positioned for further downside, and fresh inflation data is keeping rate-hike fears alive. The bigger story may be structural — Congress is pressing crypto firms on quantum readiness, and a leading proposal to future-proof Bitcoin would charge small wallets more than 1% in fees to do it.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "VVV",
+        "name": "Venice Token",
+        "changePct24h": 10.47,
+        "catalyst": "No specific catalyst identified; the move likely reflects thin holiday liquidity amplifying interest in AI-integrated crypto projects, a narrative that has drawn speculative flows into experimental models like Venice's mining-for-AI approach.",
+        "priceUsd": 32.69,
+        "priceChange24hUsd": 3.42
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "changePct24h": -1.08,
+        "catalyst": "No specific catalyst identified; the modest decline is consistent with thin holiday trading volumes rather than any discrete negative event.",
+        "priceUsd": 1.026,
+        "priceChange24hUsd": -0.01
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 47553,
+        "changePct24h": 0.77,
+        "marketCapUsd": 956977292724,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1538.9,
+        "changePct24h": 1.16,
+        "marketCapUsd": 188257134432,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9991,
+        "changePct24h": 0.01,
+        "marketCapUsd": 169777443716,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0.02,
+        "marketCapUsd": 68611332305,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 455.98,
+        "changePct24h": 1.4,
+        "marketCapUsd": 59965582424,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7849,
+        "changePct24h": 2.51,
+        "marketCapUsd": 50037518481,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 59.42,
+        "changePct24h": 1.58,
+        "marketCapUsd": 35444738103,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.026,
+        "changePct24h": -1.08,
+        "marketCapUsd": 29447009260,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2853,
+        "changePct24h": 0.44,
+        "marketCapUsd": 27136452291,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 69.02,
+        "changePct24h": 3.98,
+        "marketCapUsd": 16228515959,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 720.58,
+        "changePct24h": 1.16,
+        "marketCapUsd": 12322510727,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.93,
+        "changePct24h": -0.54,
+        "marketCapUsd": 8217761118,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0499,
+        "changePct24h": 1.42,
+        "marketCapUsd": 7847302021,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 0.9998,
+        "changePct24h": -0.02,
+        "marketCapUsd": 7542366497,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 374.68,
+        "changePct24h": 1.1,
+        "marketCapUsd": 7062019982,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The headline number — Bitcoin up 0.77% to $47,553 — understates how cautious the market actually is. The Fear & Greed Index sits at 13 out of 100, deep in \"Extreme Fear\" territory, and options data tells the same story: traders have loaded up on hedges protecting against a drop as far as $35,000 ahead of a $10.6 billion options expiry. That is one of the largest single expiries in recent memory, and the positioning skew toward downside scenarios reflects genuine uncertainty rather than seasonal noise.\n\nThe macro backdrop is not helping. Fresh inflation data released this week reinforced expectations that the Federal Reserve will raise rates further — a headwind that has weighed on Bitcoin and risk assets broadly since the summer. When rate-hike expectations rise, assets that don't pay interest tend to lose ground, and crypto is no exception.\n\nAgainst that backdrop, the modest green numbers across the top 15 are best read as thin-volume holiday drift rather than a directional signal. Hyperliquid led the tracked group with a 3.98% gain, and XRP added 2.51%, but neither move had a clear catalyst beyond light order books amplifying small flows.\n\nThe more substantive story today is structural. Congressional pressure on crypto firms to demonstrate quantum-resistant infrastructure is intensifying — a topic that has been building since yesterday's Zcash and Bitcoin moves tied to the same narrative. A leading technical proposal to make Bitcoin's cryptography quantum-resistant would impose fees above 1% on small wallet balances as part of the upgrade process, raising real questions about who bears the cost of future-proofing the network.",
+  "worthKnowing": [
+    "A $10.6 billion Bitcoin options expiry is approaching with traders heavily positioned for downside scenarios as low as $35,000 — the largest such expiry in recent months.",
+    "US lawmakers sent letters to financial and crypto firms this week demanding evidence of quantum-resistant infrastructure, escalating a debate that has been building in technical circles for years.",
+    "A leading proposal to make Bitcoin quantum-resistant would charge small wallet holders more than 1% in fees to complete the upgrade, raising accessibility concerns about any future protocol change.",
+    "SOL Strategies disclosed it has sold 35% of its Solana holdings since September to meet debt obligations, adding institutional selling-pressure context to Solana's subdued price near $59."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1772577827420,
+    "btcDominancePct": 53.888,
+    "ethDominancePct": 10.5985,
+    "fearGreedIndex": 13
+  },
+  "tags": [
+    "bitcoin-options-expiry",
+    "quantum-cryptography",
+    "rate-hike-macro",
+    "hyperliquid",
+    "sol-strategies",
+    "extreme-fear"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-21-extreme-fear-persists-as-bitcoin-slips-to-45-858-amid-security-c"
+  }
+}
