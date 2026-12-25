@@ -15,7 +15,7 @@ There is no SQL injection surface, no XSS via user-generated content, no IDOR, a
 | Secret | Where it lives | Exposed to client? | Notes |
 |---|---|---|---|
 | `GITHUB_TOKEN` | Auto-injected by GitHub Actions | No | Never set manually in repo secrets; Actions injects it per-job |
-| `ANTHROPIC_API_KEY` | GitHub Actions secret (local: `.env`) | No | Optional fallback LLM provider; set a hard usage cap via prepaid credit at console.anthropic.com |
+| `ANTHROPIC_API_KEY` | GitHub Actions secret (local: `.env`) | No | The only LLM provider (D-16); set a hard usage cap via prepaid credit at console.anthropic.com |
 | `STRIPE_PAYMENT_LINK_WEEKLY_PRO` | GitHub Actions / Vercel env | Yes (in href) | Static Stripe URL; intended public surface; not a secret |
 | `STRIPE_PAYMENT_LINK_MONTHLY_BUNDLE` | GitHub Actions / Vercel env | Yes (in href) | Static Stripe URL; intended public surface; not a secret |
 | `NEXT_PUBLIC_SITE_URL` | Vercel env | Yes (NEXT_PUBLIC_) | Canonical URL — not sensitive |
@@ -47,11 +47,13 @@ There is no SQL injection surface, no XSS via user-generated content, no IDOR, a
 
 ### Dependabot
 
-`.github/dependabot.yml` configures weekly Dependabot scans for both npm packages and GitHub Actions. Non-major updates are batched into a single PR per week to reduce noise. Major version bumps arrive as individual PRs for human review.
+`.github/dependabot.yml` configures weekly Dependabot scans for both npm packages and GitHub Actions. Non-major updates are batched into a single PR per week to reduce noise. Major version bumps arrive as individual PRs for human review. The `dependencies` and `github-actions` labels it applies must exist in the repository; Dependabot does not create labels that are missing.
 
 ### npm audit in CI
 
 `npm audit --production --audit-level=high` runs in CI (`.github/workflows/ci.yml`) before the test suite. CI fails on any high-severity or critical production vulnerability. Moderate and low advisories are tracked via Dependabot and do not block CI.
+
+A scheduled workflow (`.github/workflows/weekly-npm-audit.yml`, D-20) also audits the lockfile on `main` every Wednesday. It fails on any high or critical advisory in the whole tree, dev dependencies included, and emails the operator. It catches new advisories against code that no PR is touching.
 
 ### Audit baseline (established WCP-109, threshold restored WCP-121)
 
@@ -97,12 +99,15 @@ Dependabot (github-actions ecosystem) keeps SHAs updated automatically.
 | Workflow | Permissions |
 |---|---|
 | `ci.yml` | `contents: read` |
-| `weekly-report-automation.yml` | `contents: write`, `models: read` |
+| `weekly-report-automation.yml` | `contents: write` |
+| `llm-smoke.yml` | `contents: read` |
 | `codeql.yml` | `contents: read`, `security-events: write` |
 
 ### Workflow trigger safety
 
 No workflow uses `pull_request_target` (which runs untrusted code with repo secrets in scope). The `ci.yml` trigger is `pull_request` (safe — runs in the PR head context without access to secrets from the base repo). Verified.
+
+`llm-smoke.yml` also runs on `pull_request` and does use a secret (`ANTHROPIC_API_KEY`). It runs only for branches of this repository, whose authors already have write access; GitHub gives fork and Dependabot PRs no Actions secrets, and the job skips them.
 
 ---
 

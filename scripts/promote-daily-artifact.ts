@@ -8,12 +8,13 @@
  * approved the draft.
  */
 
-import { readFile, rm, unlink, writeFile } from 'node:fs/promises';
+import { readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { DailyArtifact } from '../domain/daily';
 import { validateDailyV1_0 } from '../lib/reports/artifact-validator';
 import { assertRecord } from '../lib/reports/json-assertions';
+import { resolveDailyTargetDate } from '../lib/daily/target-date';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -91,7 +92,7 @@ export const promoteDailyArtifact = async (targetDate: string): Promise<string> 
 // ---------------------------------------------------------------------------
 
 const main = async (): Promise<void> => {
-  const targetDate = process.env['DAILY_TARGET_DATE'] ?? new Date().toISOString().slice(0, 10);
+  const targetDate = resolveDailyTargetDate();
   await promoteDailyArtifact(targetDate);
 };
 

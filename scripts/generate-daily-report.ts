@@ -27,15 +27,15 @@ import { validateDailyV1_2 } from '../lib/reports/artifact-validator';
 import { loadAgentSpec } from '../lib/agents/load-spec';
 import type { JsonRecord } from '../lib/reports/json-assertions';
 import type { DailyResearcherInput } from './generate-daily-input';
+import { resolveDailyTargetDate } from '../lib/daily/target-date';
 
 // ---------------------------------------------------------------------------
 // LLM config
 // ---------------------------------------------------------------------------
 
+// Writer: Sonnet 4.6 for editorial quality (D-16, D-07).
 const WRITER_LLM = {
-  model: 'gpt-4o-mini' as const, // used only by github-models fallback; anthropic always uses Sonnet 4.6
-  primary: 'anthropic' as const,
-  secondary: 'github-models' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -115,7 +115,7 @@ VOICE RULES (critical):
 - Jargon: ETF, market cap, dominance, TVL are assumed known. Define other terms once in parentheses on first use.
 
 HEADLINE RULES:
-- Must name the specific story that mattered today. Not just price action — a specific event, catalyst, level, or absence-of-news.
+- Must name the specific story that mattered that day. Not just price action — a specific event, catalyst, level, or absence-of-news.
 - FORBIDDEN headline patterns (hard reject): "mixed results", "modest gains/losses", "slight/minor movement", "crypto market sees/shows X", "Bitcoin slightly up/down". These describe nothing.
 - Good headline: "Circle and Ripple raise $422M as crypto waits on the Senate stablecoin vote."
 - Good quiet-day headline: "A quiet day in crypto, with regulation on deck." or "Bitcoin holds $80k for a third day as markets wait."
@@ -173,7 +173,8 @@ const buildUserPrompt = (input: DailyResearcherInput, revisionNotes: string | nu
 
   const revisionSection = revisionNotes ? `\n${revisionNotes}\n\nFix ALL of the above issues in this new attempt.\n` : '';
 
-  return `${revisionSection}Generate a daily report for ${targetDate}.
+  return `${revisionSection}Generate the daily report covering ${targetDate} (UTC).
+Readers get it the next morning: write about ${targetDate} in the past tense; name it by date or weekday, and do not call it "today", "this morning" or "tonight". Market figures are a snapshot taken when the run started; "24h" changes cover the 24 hours before that snapshot.
 
 MARKET SNAPSHOT
 - Total market cap: $${(marketSnapshot.totalMarketCapUsd / 1e12).toFixed(3)}T
@@ -400,7 +401,7 @@ export const generateDailyReport = async (targetDate: string): Promise<void> => 
       jsonMode: true,
       maxTokens: 4096
     },
-    { primary: WRITER_LLM.primary, secondary: WRITER_LLM.secondary, requestId: `daily-report-${targetDate}` }
+    { requestId: `daily-report-${targetDate}` }
   );
   console.log(`  LLM: ${llmResponse.provider} | ${llmResponse.usage.inputTokens}in / ${llmResponse.usage.outputTokens}out`);
 
@@ -437,7 +438,7 @@ export const generateDailyReport = async (targetDate: string): Promise<void> => 
         jsonMode: true,
         maxTokens: 4096
       },
-      { primary: WRITER_LLM.primary, secondary: WRITER_LLM.secondary, requestId: `daily-report-correction-${targetDate}` }
+      { requestId: `daily-report-correction-${targetDate}` }
     );
     writerOutput = parseAndValidateLlmJson(correctionResponse.content, validateWriterOutput, correctionResponse.provider);
     draft = assembleDraft(targetDate, writerOutput, researcherInput, weeklySlug);
@@ -481,7 +482,7 @@ export const generateDailyReport = async (targetDate: string): Promise<void> => 
 // ---------------------------------------------------------------------------
 
 const main = async (): Promise<void> => {
-  const targetDate = process.env['DAILY_TARGET_DATE'] ?? new Date().toISOString().slice(0, 10);
+  const targetDate = resolveDailyTargetDate();
   await generateDailyReport(targetDate);
 };
 

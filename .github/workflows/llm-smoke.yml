@@ -1,0 +1,50 @@
+name: LLM smoke test
+
+# Makes one minimal real call per pipeline model (D-16), to prove that the API
+# key, the credit balance and the model names work before a pipeline needs them.
+# Not scheduled: the daily pipeline already exercises both models every day and
+# emails the operator when it fails.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'lib/llm/**'
+      - 'scripts/smoke-llm.ts'
+      - '.github/workflows/llm-smoke.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: llm-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke-llm:
+    # Fork and Dependabot PRs get no Actions secrets, so the call could only fail.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Call every pipeline model once
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run smoke:llm

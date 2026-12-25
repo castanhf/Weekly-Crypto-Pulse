@@ -16,7 +16,7 @@ This file records architectural and operational decisions that shaped the projec
 | `STRIPE_PAYMENT_LINK_MONTHLY_BUNDLE` | Stripe Payment Link for Monthly Bundle CTA | R1 |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata and share links | R1 |
 | `NEXT_PUBLIC_X_HANDLE` | Optional X/Twitter handle for Open Graph metadata | R1 |
-| `ANTHROPIC_API_KEY` | Anthropic API key for LLM fallback when GitHub Models is unavailable | R2.0 (WCP-105), swapped R2.1 (WCP-132) |
+| `ANTHROPIC_API_KEY` | Anthropic API key. Required by both pipelines: Anthropic is the only LLM provider (D-16) | R2.0 (WCP-105), swapped R2.1 (WCP-132) |
 | `BEEHIIV_API_KEY` | Beehiiv API key for email list management and broadcast sends | R2.1 (WCP-136) |
 | `BEEHIIV_PUBLICATION_ID` | Beehiiv publication ID scoping all API calls to the Crypto Pulse publication | R2.1 (WCP-136) |
 
@@ -27,6 +27,8 @@ This file records architectural and operational decisions that shaped the projec
 **Original constraint (R1):** "no more than four env vars." Enforced strictly through R1.
 
 **Updated constraint (R2.0):** Minimal env vars; justified additions only. Each addition requires a documented reason in this register.
+
+> The two notes below on `ANTHROPIC_API_KEY` are history. Since D-16 (r2.4.0) there is no fallback and the key is required.
 
 **Justification for ANTHROPIC_API_KEY (added WCP-105 as OPENAI_API_KEY, swapped to Anthropic in WCP-132):** Pipeline reliability. GitHub Models (the primary LLM provider) is a free tier with rate limits and occasional availability gaps. The weekly pipeline is time-critical (Monday 06:00 UTC automation). Anthropic serves as a fallback provider in `lib/llm/client.ts` — the client retries on the primary, then falls back automatically. A hard usage cap via prepaid credit is set at console.anthropic.com to prevent runaway costs. The key is optional at runtime (the pipeline attempts GitHub Models first), but strongly recommended.
 
@@ -56,6 +58,8 @@ This file records architectural and operational decisions that shaped the projec
 ---
 
 ## D-03 — Two-provider LLM architecture
+
+> Superseded by D-16 (r2.4.0): Anthropic is the only provider; GitHub Models was removed. The retry/backoff policy below still applies.
 
 **Decision:** GitHub Models is the primary LLM provider; Anthropic is the sole fallback. No third provider.
 
@@ -181,6 +185,8 @@ Adaptive section labels: on all-positive days (all-loser candidates have positiv
 
 ## D-07 — Per-agent LLM configuration (R2.1.1)
 
+> Amended by D-16 (r2.4.0): each `*_LLM` constant now sets the Anthropic model (`model` only; no primary/secondary). The per-script rule is unchanged.
+
 **Decision (WCP-152):** Each pipeline script defines its own `*_LLM` constant specifying primary and secondary providers. The writer, editor, and Sunday digest writer use `primary: 'anthropic'` (Sonnet 4.6); the researcher uses `primary: 'github-models'` (gpt-4o-mini).
 
 **Rationale:** Editorial quality requires Sonnet 4.6. Researcher tasks are structured data gathering, where gpt-4o-mini is sufficient and free (via GITHUB_TOKEN). Separating the config per script makes provider routing explicit and auditable.
@@ -218,9 +224,9 @@ const finalOutput = {
 
 **Decision (WCP-224):** Dependabot PRs are triaged automatically via two GitHub Actions workflows:
 1. `dependabot-triage.yml` — triggers on PR open/reopen by `dependabot[bot]`; classifies the update as patch / minor / major; auto-approves and enables auto-merge for patches; posts a manual-review comment for major updates. **Superseded by D-13:** the workflow no longer approves or merges anything.
-2. `dependabot-stuck-ci-watch.yml` — runs Monday 09:00 UTC; flags PRs open >7 days with non-passing CI; opens a GitHub issue with the stuck-PR report.
+2. `dependabot-stuck-ci-watch.yml` — runs Monday 09:00 UTC; flags PRs open >7 days with non-passing CI in a GitHub issue. Since WCP-242 (r2.4.0) there is one tracking issue with a fixed title: the run creates it when a PR gets stuck, updates it every week (with a comment when another PR joins the list) and closes it when no PR is stuck. Before that, every run opened a new issue.
 
-**Companion scripts:** `scripts/dependabot-triage.mjs`, `scripts/dependabot-stuck-ci-watch.mjs` (Node.js ESM, no added npm dependencies — use `gh` CLI and `node:child_process` only).
+**Companion scripts:** `scripts/dependabot-triage.mjs`, `scripts/dependabot-stuck-ci-watch.mjs`, `scripts/dependabot-stuck-issue.mjs` (Node.js ESM, no added npm dependencies — use `gh` CLI and `node:child_process` only).
 
 **Agent spec:** `.claude/agents/dependabot-triage.md` — for manual triage sweeps or edge cases the automation cannot handle.
 
@@ -322,3 +328,98 @@ const finalOutput = {
 **Rationale:** Urgent fixes should not wait for a release, but they should stay visible and countable, and each one should leave a written lesson.
 
 **Re-examine condition:** If hotfixes become frequent (for example more than one per release), the release cadence or the CI checks need to change.
+
+---
+
+## D-16 — Anthropic is the only LLM provider; model chosen per script (r2.4.0)
+
+**Decision (operator, 2026-12-16; editor model revised 2026-12-17):** The pipeline uses one LLM provider, Anthropic. GitHub Models is removed from the code, the workflows and the docs. Each script sets its model in its own `*_LLM` constant (D-07), and the Anthropic provider sends that model unchanged:
+- Daily researcher (`generate-daily-input.ts`): **Claude Haiku 4.5**.
+- Daily editor (`review-daily-report.ts`), daily writer (`generate-daily-report.ts`), weekly report (`generate-report-input.ts`, which writes the full published report in one call) and Sunday digest writer: **Claude Sonnet 4.6**.
+
+**Rationale:** GitHub retired GitHub Models on 2026-07-30. Since then every researcher call failed, spent about 13 minutes in retries and then fell back to Anthropic, which already ran every call. Keeping a dead provider cost run time and hid the real dependency. Anthropic is paid from prepaid credit, so cost per run matters: Haiku 4.5 costs a third of Sonnet 4.6 per token ($1/$5 vs $3/$15 per million input/output tokens) and is enough for structured extraction. Writers stay on Sonnet 4.6 because editorial quality was the reason for D-07.
+
+**Why the editor stays on Sonnet (operator, 2026-12-17):** The plan was to run the editor on Haiku 4.5 too, with a target of at least 30% lower cost per daily run. Three test dailies with Haiku as researcher and editor cost $0.076 each against $0.113–0.116 for the all-Sonnet baseline (−33 to −35%). But the Haiku editor approved all three in the first round although the drafts had factual errors: an internal contradiction about which asset fell more, and historical comparisons with no source. The operator chose quality over the cost target. With only the researcher on Haiku, the measured saving is about 11% per one-round daily (about 4% on a three-round day).
+
+**Implementation constraints:**
+- `LlmProvider` is `'anthropic'`; `LlmModel` lists the models in use. `callLlm` retries with the D-03 backoff and has no cross-provider fallback.
+- The provider logs one `"event":"usage"` line (model, input and output tokens) per call, so the cost of a run can be summed from the workflow log.
+- Workflows no longer request the `models: read` permission, and LLM steps no longer receive `GITHUB_TOKEN`.
+- `npm run smoke:llm` checks every model in use.
+- Cost per run is checked from the usage lines against list prices. The original target (at least 30% lower) is not met with the editor on Sonnet; see above.
+
+**Re-examine condition:** If the Haiku researcher's output is observably worse (missed or invented catalysts), move it back to Sonnet 4.6. To cut cost further, test a cheaper editor against the same drafts and check whether it catches the errors the Sonnet editor catches before switching. Revisit when a newer model offers a better price for the same quality, or if Anthropic becomes unreliable enough that a second provider is worth its cost.
+
+---
+
+## D-17 — What a version number means (r2.4.0)
+
+**Decision (operator, 2026-12-23):** Releases are numbered `X.Y.Z`, read from the reader's side, because nobody consumes this project as a library:
+- **Major (X)** — something breaks for the reader or the business model changes. Examples: a paywall, subscriptions, content that stops being free, URLs that stop working.
+- **Minor (Y)** — new features and improvements that take nothing away. Example: r2.4.0.
+- **Patch (Z)** — maintenance only: fixes, dependencies, docs. Small visible additions are acceptable. Example: r2.3.1.
+
+**Rationale:** r2.3.1, r2.4.0 and 3.0 were planned side by side and there was no written rule for which change belongs where. The number should tell the operator and readers how much changes.
+
+**Implementation constraints:**
+- The release branch is `release/rX.Y.Z`. The tag is `vX.Y.Z`, created on `main` after the merge. `package.json` carries the same number, updated in the release's docs WCP.
+- Every release has notes in `docs/releases/RX.Y.Z-release-notes.md`.
+- A hotfix does not change the version (D-15); it ships in the notes of the next release.
+- A new artifact schema version (D-02) does not by itself require a major release, because old artifacts stay valid.
+
+**Re-examine condition:** If someone starts to depend on this project programmatically (a public API or data feed), breaking changes to that interface become major too.
+
+---
+
+## D-18 — The daily covers the previous UTC day (r2.4.0)
+
+**Decision (operator, 2026-12-16):** The daily is a morning paper. The run that starts around 06:00 UTC covers the previous UTC day, and that day is the artifact's date (`publishedAt` and the slug prefix). The run on 2026-12-18 publishes the daily for 2026-12-17.
+
+**Rationale:** Before this, the 06:00 run was dated the day it ran, but 18 of the 24 hours its figures covered and most of its news belonged to the day before, so the date and the content did not match. Dating the daily by the day it covers makes the archive honest and fits the "morning edition" promise of D-14.
+
+**Implementation constraints:**
+- `lib/daily/target-date.ts` resolves the day: `DAILY_TARGET_DATE` when set, otherwise the previous UTC day. Every daily script uses it.
+- The workflow targets the previous UTC day. A scheduled run that GitHub starts after midnight UTC still belongs to the previous day's slot, so it targets the day before that slot. An explicit `target_date` input is the covered day and bypasses the idempotency check (D-14).
+- News is limited to items published during the covered day (00:00–24:00 UTC).
+- Market data (prices, 24h changes, market cap, dominance, Fear & Greed) is still a snapshot taken when the run starts. At 06:00 UTC the "24h" window is 06:00 to 06:00, so it overlaps the covered day by 18 hours, not all 24. The prompts say so; the writer must not present those figures as the exact close of the day.
+- Writer and editor prompts treat the covered day in the past tense; prose that calls it "today" fails the editor's Factual Traceability check.
+- Daily pages show "Covers <date> (UTC)" instead of "Published <date>". The schema is unchanged.
+- **Switch-over:** the last daily before this change is dated the day it ran. The first run after the deploy targets that same date, finds it, and skips, so there is no new daily on that one morning. No date is published twice.
+
+**Re-examine condition:** If readers need exact day-close figures (for example for a price table), take them from a historical price endpoint instead of the live snapshot.
+
+---
+
+## D-19 — Checkout paused until release 3.0 decides the paid model (r2.4.0)
+
+**Decision (operator, 2026-12-16):** Paid checkout is paused. Both Stripe Payment Links (Weekly Pro single issue and Monthly Bundle) are deactivated in Stripe, and the site no longer renders any link to them. Every former buy CTA (home page, `/pro`, and the end-of-report block on weekly and daily pages) is now a disabled grey button with no link, followed by the note: "Premium plans — coming soon. We're building deeper analysis for readers who want more." Prices are no longer shown anywhere on the site. The checkout stays paused until release 3.0 decides the paid model.
+
+**Rationale:** The paid model is being reconsidered as a whole in release 3.0: one-time purchases vs. subscriptions, what stays free and what becomes paid, and how fulfilment is tracked (see D-11). Taking money for a product whose format may change soon would create obligations the new model might not honour. Pausing is reversible and keeps the free product unchanged.
+
+**Implementation constraints:**
+- `lib/pro-offers.ts` offer cards carry no checkout target. No page may render a `buy.stripe.com` link; the e2e smoke test builds the site with test Payment Link values set and checks that none of them appears in the HTML.
+- The `STRIPE_PAYMENT_LINK_WEEKLY_PRO` and `STRIPE_PAYMENT_LINK_MONTHLY_BUNDLE` environment variables may stay configured; nothing renders them while checkout is paused.
+- Copy must not promise that free content stays free, and must not announce that it will become paid. That choice belongs to release 3.0.
+- The WCP-134 rule still applies: no gating language ("gated", "paywall", "locked content", "preview only") and no content hidden from free readers.
+- The `/pro` page still describes what the Pro Pack contains. Payment-flow copy (pay through Stripe, delivery within 24 hours, "no subscription") was removed because it describes a checkout that is not available.
+
+**Re-examine condition:** When release 3.0 decides the paid model. Re-enabling checkout means new or reactivated Payment Links (or another checkout), new CTA copy and prices, and an update to this entry.
+
+---
+
+## D-20 — Weekly npm audit on main (r2.4.0)
+
+**Decision (operator, 2026-12-16):** A scheduled workflow, `weekly-npm-audit.yml`, audits the lockfile on `main` every Wednesday at 07:41 UTC and can also be started by hand. It fails on any high or critical advisory in the whole dependency tree and emails the operator through the existing pipeline-failure email. Moderate and low advisories are listed in the run summary but do not fail the run. CI keeps its own audit on every PR (production dependencies, high and above).
+
+**Rationale:** HF-001: a critical Next.js advisory sat in production for a month because nothing turned red. The CI audit only runs when a PR is opened, so a new advisory against code that is not changing goes unseen. The Dependabot npm updater is also broken on GitHub's side (`ERR_REQUIRE_ESM`), so it cannot be relied on to raise security PRs. A weekly audit is the safety net.
+
+**Implementation constraints:**
+- The audit reads `package-lock.json` only (`npm audit --package-lock-only`): no install and no install scripts.
+- It covers dev dependencies too, because build and pipeline tooling runs in Actions next to the pipeline secrets.
+- The failure email never fails the job itself (same script as the pipelines). The notifier installs `nodemailer` in a temporary folder.
+- The job uses GitHub's scheduler, not Vercel Cron: D-14 does not apply, because a delay of a few hours does not matter for a weekly check.
+- No issue is opened for a failure: this is a public repository and security notices do not go there.
+
+**Re-examine condition:** When the Dependabot npm updater works again or another updater (such as Renovate) raises security PRs reliably, or if the weekly run is too noisy.
+
+**Update (2026-12-23):** The npm updater is opening PRs again (#345, #346). The weekly audit stays: a PR that is raised but not merged is how HF-001 happened.

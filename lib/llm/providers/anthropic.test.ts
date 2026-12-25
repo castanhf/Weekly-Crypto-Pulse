@@ -4,7 +4,7 @@ import { LlmError } from '@/lib/llm/types';
 import { callAnthropic } from './anthropic';
 
 const VALID_REQUEST = {
-  model: 'gpt-4o-mini' as const,
+  model: 'claude-haiku-4-5' as const,
   messages: [
     { role: 'system' as const, content: 'You are a helpful assistant.' },
     { role: 'user' as const, content: 'Hello' }
@@ -49,9 +49,34 @@ describe('callAnthropic', () => {
 
     expect(result.content).toBe('{"result": true}');
     expect(result.provider).toBe('anthropic');
-    expect(result.model).toBe('claude-sonnet-4-6');
+    expect(result.model).toBe('claude-haiku-4-5');
     expect(result.usage.inputTokens).toBe(15);
     expect(result.usage.outputTokens).toBe(10);
+  });
+
+  it('sends the requested model in the body (model is set per script, D-16)', async () => {
+    mockFetch.mockResolvedValue(makeOkResponse('ok'));
+
+    await callAnthropic(VALID_REQUEST);
+    await callAnthropic({ ...VALID_REQUEST, model: 'claude-sonnet-4-6' });
+
+    const bodies = mockFetch.mock.calls.map(([, init]) => JSON.parse((init as RequestInit).body as string) as { model: string });
+    expect(bodies.map((body) => body.model)).toEqual(['claude-haiku-4-5', 'claude-sonnet-4-6']);
+  });
+
+  it('logs token usage for each call', async () => {
+    mockFetch.mockResolvedValue(makeOkResponse('ok'));
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    await callAnthropic(VALID_REQUEST, 'req-1');
+
+    const usageLines = errorSpy.mock.calls
+      .map(([line]) => JSON.parse(String(line)) as Record<string, unknown>)
+      .filter((entry) => entry['event'] === 'usage');
+    expect(usageLines).toEqual([
+      { requestId: 'req-1', provider: 'anthropic', event: 'usage', model: 'claude-haiku-4-5', inputTokens: 15, outputTokens: 10 }
+    ]);
+    errorSpy.mockRestore();
   });
 
   it('sends x-api-key header with ANTHROPIC_API_KEY', async () => {
@@ -131,6 +156,41 @@ describe('callAnthropic', () => {
       kind: 'auth',
       provider: 'anthropic',
       retryable: false
+    });
+  });
+
+  it('keeps the reason from the error body in the message', async () => {
+    mockFetch.mockResolvedValue({
+      ok: false,
+      status: 400,
+      statusText: 'Bad Request',
+      json: async () => ({
+        type: 'error',
+        error: { type: 'invalid_request_error', message: 'Your credit balance is too low' }
+      })
+    });
+
+    await expect(callAnthropic(VALID_REQUEST)).rejects.toMatchObject({
+      kind: 'unknown',
+      retryable: false,
+      message: 'Anthropic HTTP 400: Bad Request — invalid_request_error: Your credit balance is too low'
+    });
+  });
+
+  it('still maps the status when the error body is not JSON', async () => {
+    mockFetch.mockResolvedValue({
+      ok: false,
+      status: 502,
+      statusText: 'Bad Gateway',
+      json: async () => {
+        throw new SyntaxError('Unexpected token <');
+      }
+    });
+
+    await expect(callAnthropic(VALID_REQUEST)).rejects.toMatchObject({
+      kind: 'transient',
+      retryable: true,
+      message: 'Anthropic HTTP 502: Bad Gateway'
     });
   });
 

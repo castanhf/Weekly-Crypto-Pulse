@@ -22,15 +22,16 @@ import { callLlm } from '../lib/llm/client';
 import { parseAndValidateLlmJson } from '../lib/llm/json-validation';
 import { loadAgentSpec } from '../lib/agents/load-spec';
 import type { DailyResearcherInput } from './generate-daily-input';
+import { resolveDailyTargetDate } from '../lib/daily/target-date';
 
 // ---------------------------------------------------------------------------
 // LLM config
 // ---------------------------------------------------------------------------
 
+// Editor: Sonnet 4.6. Haiku 4.5 passed drafts with factual errors in the
+// WCP-238 comparison, so the editor stays on Sonnet (D-16, D-07).
 const EDITOR_LLM = {
-  model: 'gpt-4o-mini' as const, // used only by github-models fallback; anthropic always uses Sonnet 4.6
-  primary: 'anthropic' as const,
-  secondary: 'github-models' as const
+  model: 'claude-sonnet-4-6' as const
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -146,6 +147,8 @@ const buildReviewPrompt = (
 
   return `Review the following daily report draft (round ${revisionRound}).
 
+TIME FRAME: the draft covers the UTC day in the researcher's targetDate and readers get it the next morning (D-18). Naming the covered date or its weekday ("on Wednesday", "December 16") is correct, and so is ordinary present tense for describing what the numbers show. Fail only words that place the covered day at the reader's present: "today", "this morning", "tonight", "so far today". Report such a word under Checklist Item 8 (Factual Traceability).
+
 RESEARCHER'S FINDINGS:
 ${researcherInput}
 
@@ -243,6 +246,28 @@ const validateEditorResponse = (parsed: unknown): EditorLlmOutput => {
 // Main export
 // ---------------------------------------------------------------------------
 
+/**
+ * The researcher data the editor checks the draft against. topTracked keeps
+ * priceUsd and marketCapUsd: Checklist Item 8 lists them as traceable sources,
+ * so dropping them made the editor fail correct BTC/ETH prices as untraceable.
+ */
+export function buildResearcherSummary(input: DailyResearcherInput): string {
+  return JSON.stringify({
+    targetDate: input.targetDate,
+    marketSnapshot: input.marketSnapshot,
+    topTracked: input.topTracked.map((a) => ({
+      symbol: a.symbol,
+      priceUsd: a.priceUsd,
+      changePct24h: a.changePct24h,
+      marketCapUsd: a.marketCapUsd,
+      isStablecoin: a.isStablecoin,
+      isWrappedOrDerivative: a.isWrappedOrDerivative
+    })),
+    movers: input.movers,
+    newsItems: input.newsItems
+  }, null, 2);
+}
+
 export const reviewDailyReport = async (targetDate: string, revisionRound: number): Promise<ReviewOutcome> => {
   console.log(`[daily-review] Reviewing draft for ${targetDate} (round ${revisionRound})…`);
 
@@ -303,13 +328,7 @@ export const reviewDailyReport = async (targetDate: string, revisionRound: numbe
 
   // Format inputs for LLM (truncate researcher for prompt size)
   const researcherInput = JSON.parse(researcherContent) as DailyResearcherInput;
-  const researcherSummary = JSON.stringify({
-    targetDate: researcherInput.targetDate,
-    marketSnapshot: researcherInput.marketSnapshot,
-    topTracked: researcherInput.topTracked.map((a) => ({ symbol: a.symbol, changePct24h: a.changePct24h, isStablecoin: a.isStablecoin, isWrappedOrDerivative: a.isWrappedOrDerivative })),
-    movers: researcherInput.movers,
-    newsItems: researcherInput.newsItems
-  }, null, 2);
+  const researcherSummary = buildResearcherSummary(researcherInput);
 
   // Call LLM
   console.log('  Calling LLM (editor)…');
@@ -323,7 +342,7 @@ export const reviewDailyReport = async (targetDate: string, revisionRound: numbe
       jsonMode: true,
       maxTokens: 4096
     },
-    { primary: EDITOR_LLM.primary, secondary: EDITOR_LLM.secondary, requestId: `daily-review-${targetDate}-r${revisionRound}` }
+    { requestId: `daily-review-${targetDate}-r${revisionRound}` }
   );
   console.log(`  LLM: ${llmResponse.provider} | ${llmResponse.usage.inputTokens}in / ${llmResponse.usage.outputTokens}out`);
 
@@ -352,7 +371,7 @@ export const reviewDailyReport = async (targetDate: string, revisionRound: numbe
 // ---------------------------------------------------------------------------
 
 const main = async (): Promise<void> => {
-  const targetDate = process.env['DAILY_TARGET_DATE'] ?? new Date().toISOString().slice(0, 10);
+  const targetDate = resolveDailyTargetDate();
   const revisionRound = Number(process.env['EDITOR_ROUND'] ?? '1');
   const result = await reviewDailyReport(targetDate, revisionRound);
   if (result.verdict === 'revision-requested') {

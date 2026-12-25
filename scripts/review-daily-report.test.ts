@@ -49,8 +49,8 @@ const APPROVED_RESPONSE = {
       '4 — Stablecoin/Derivative Narration Check', '5 — Length Check', '6 — Section Completeness',
       '7 — Schema Check', '8 — Factual Traceability Check', '9 — Footer Check']
   }),
-  provider: 'github-models' as const,
-  model: 'gpt-4o-mini' as const,
+  provider: 'anthropic' as const,
+  model: 'claude-sonnet-4-6' as const,
   usage: { inputTokens: 1000, outputTokens: 200 },
   rawResponse: {}
 };
@@ -61,8 +61,8 @@ const REVISION_RESPONSE = {
     failedItems: [{ checkItem: '2 — Advisory Framing Check', verdict: 'FAIL' as const, detail: 'Found advisory phrasing', quotedText: 'you should' }],
     passingItems: ['1 — Register Check']
   }),
-  provider: 'github-models' as const,
-  model: 'gpt-4o-mini' as const,
+  provider: 'anthropic' as const,
+  model: 'claude-sonnet-4-6' as const,
   usage: { inputTokens: 1000, outputTokens: 200 },
   rawResponse: {}
 };
@@ -144,14 +144,23 @@ describe('reviewDailyReport', () => {
     expect(userMessage?.content).toContain('round 2');
   });
 
-  it('calls Anthropic as primary provider', async () => {
+  it('tells the editor to fail prose that calls the covered day "today" (D-18)', async () => {
+    vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
+
+    await reviewDailyReport(TARGET_DATE, 1);
+
+    const userMessage = vi.mocked(callLlm).mock.calls[0][0].messages.find((m) => m.role === 'user');
+    expect(userMessage?.content).toContain('TIME FRAME');
+    expect(userMessage?.content).toContain('Checklist Item 8');
+  });
+
+  it('uses Sonnet 4.6 for the editor (D-16)', async () => {
     vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
 
     await reviewDailyReport(TARGET_DATE, 1);
 
     const llmCall = vi.mocked(callLlm).mock.calls[0];
-    expect(llmCall[1]?.primary).toBe('anthropic');
-    expect(llmCall[1]?.secondary).toBe('github-models');
+    expect(llmCall[0].model).toBe('claude-sonnet-4-6');
   });
 
   it('ReviewOutcome includes passCount equal to passingItems length on approval', async () => {
@@ -177,5 +186,47 @@ describe('reviewDailyReport', () => {
 
     expect(result.verdict).toBe('approved');
     expect(result.passCount).toBe(0);
+  });
+});
+describe('buildResearcherSummary', () => {
+  it('passes topTracked prices and market caps to the editor (Checklist Item 8 sources)', async () => {
+    const { buildResearcherSummary } = await import('./review-daily-report');
+    const input = {
+      ...JSON.parse(MOCK_RESEARCHER),
+      topTracked: [{
+        symbol: 'BTC', name: 'Bitcoin', marketCapRank: 1, priceUsd: 95_123.45, changePct24h: 1.2,
+        marketCapUsd: 1_890_000_000_000, isStablecoin: false, isWrappedOrDerivative: false
+      }]
+    };
+    const summary = JSON.parse(buildResearcherSummary(input));
+    expect(summary.topTracked[0]).toEqual({
+      symbol: 'BTC', priceUsd: 95_123.45, changePct24h: 1.2, marketCapUsd: 1_890_000_000_000,
+      isStablecoin: false, isWrappedOrDerivative: false
+    });
+  });
+
+  it('sends the topTracked prices in the editor prompt', async () => {
+    vi.mocked(callLlm).mockReset();
+    vi.mocked(fs.access).mockReset().mockRejectedValue({ code: 'ENOENT' });
+    const researcher = JSON.stringify({
+      ...JSON.parse(MOCK_RESEARCHER),
+      topTracked: [{
+        symbol: 'ETH', name: 'Ethereum', marketCapRank: 2, priceUsd: 3_456.78, changePct24h: -0.8,
+        marketCapUsd: 417_000_000_000, isStablecoin: false, isWrappedOrDerivative: false
+      }]
+    });
+    vi.mocked(fs.readFile).mockReset().mockImplementation((async (p: unknown) => {
+      const filePath = String(p);
+      if (filePath.includes(`draft-${TARGET_DATE}.json`)) return MOCK_DRAFT;
+      if (filePath.includes('local-daily-input')) return researcher;
+      throw { code: 'ENOENT' };
+    }) as unknown as typeof fs.readFile);
+    vi.mocked(callLlm).mockResolvedValue(APPROVED_RESPONSE);
+
+    await reviewDailyReport(TARGET_DATE, 1);
+
+    const prompt = vi.mocked(callLlm).mock.calls.at(-1)![0].messages.at(-1)!.content as string;
+    expect(prompt).toContain('"priceUsd": 3456.78');
+    expect(prompt).toContain('"marketCapUsd": 417000000000');
   });
 });

@@ -1,38 +1,34 @@
-import { describe, test, expect, vi, beforeEach } from 'vitest';
+import { describe, test, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-import type { CheckoutTarget } from '@/lib/pro-offers';
-
 vi.mock('next/link', () => ({
-  default: ({ href, children, className, onClick, target, rel }: {
-    href: string;
-    children: React.ReactNode;
-    className?: string;
-    onClick?: () => void;
-    target?: string;
-    rel?: string;
-  }) => (
-    <a className={className} href={href} onClick={onClick} rel={rel} target={target}>
+  default: ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => (
+    <a className={className} href={href}>
       {children}
     </a>
   )
 }));
 
-vi.mock('@/lib/analytics/events', () => ({ trackEvent: vi.fn() }));
-
-const UNAVAILABLE: CheckoutTarget = { kind: 'checkoutUnavailable', href: '/pro#checkout-unavailable' };
-
-vi.mock('@/lib/pro-offers', () => ({
-  getProCheckoutTarget: vi.fn(() => UNAVAILABLE)
-}));
-
 import { PaidBlock } from '@/components/conversion/PaidBlock';
+import { PRO_COMING_SOON_NOTE } from '@/components/pro/pro-cta';
+
+const FORBIDDEN_GATING_MARKERS = /gated|paywall|locked content|preview only/i;
+
+const expectPausedCheckout = (container: HTMLElement): void => {
+  const button = screen.getByRole('button', { name: 'Coming soon' });
+  expect(button).toBeDisabled();
+  expect(button).toHaveAttribute('aria-disabled', 'true');
+  expect(button).not.toHaveAttribute('href');
+  expect(button.className).not.toMatch(/line-through/);
+  expect(screen.getByText(PRO_COMING_SOON_NOTE)).toBeInTheDocument();
+
+  expect(container.querySelector('a[href*="stripe.com"]')).toBeNull();
+  expect(screen.queryByRole('link', { name: /buy/i })).toBeNull();
+  expect(container.textContent).not.toMatch(/\$\d/);
+  expect(container.textContent).not.toMatch(FORBIDDEN_GATING_MARKERS);
+};
 
 describe('PaidBlock', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
   describe('inline variant (default)', () => {
     test('renders "The Pro Pack" eyebrow', () => {
       render(<PaidBlock />);
@@ -44,9 +40,9 @@ describe('PaidBlock', () => {
       expect(screen.getByText('The decision layer on top of the free report.')).toBeInTheDocument();
     });
 
-    test('renders the primary CTA link', () => {
-      render(<PaidBlock />);
-      expect(screen.getByRole('link', { name: "Buy this week's Pro Pack" })).toBeInTheDocument();
+    test('renders a disabled coming-soon button instead of a buy link', () => {
+      const { container } = render(<PaidBlock />);
+      expectPausedCheckout(container);
     });
 
     test('renders "Compare plans" link to /pro', () => {
@@ -57,20 +53,14 @@ describe('PaidBlock', () => {
   });
 
   describe('standalone variant', () => {
-    test('renders "Ready to add Pro?" eyebrow', () => {
-      render(<PaidBlock variant="standalone" />);
-      expect(screen.getByText('Ready to add Pro?')).toBeInTheDocument();
-    });
-
     test('renders the standalone heading', () => {
       render(<PaidBlock variant="standalone" />);
-      expect(screen.getByText('One payment. Pro Pack by email within 24 hours.')).toBeInTheDocument();
+      expect(screen.getByText('More depth for readers who want it.')).toBeInTheDocument();
     });
 
-    test('renders both Single Issue and Monthly Bundle CTAs', () => {
-      render(<PaidBlock variant="standalone" />);
-      expect(screen.getByRole('link', { name: 'Buy Single Issue — $29' })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Buy Monthly Bundle — $79' })).toBeInTheDocument();
+    test('renders a disabled coming-soon button and no prices', () => {
+      const { container } = render(<PaidBlock variant="standalone" />);
+      expectPausedCheckout(container);
     });
   });
 });
