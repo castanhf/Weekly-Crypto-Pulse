@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-25T07:11:29.678Z",
+  "publishedAt": "2026-12-25",
+  "slug": "2026-12-25-bitcoin-climbs-toward-50k-on-christmas-day-as-zcash-surges-125-on-etf-",
+  "headline": "Bitcoin climbs toward $50K on Christmas Day as Zcash surges 12.5% on ETF flow report",
+  "summary": "A broad market recovery brought Bitcoin within striking distance of $50,000 on Christmas Day, its highest level in months, as easing oil prices and a rebound in tech stocks gave crypto a tailwind. Zcash was the standout mover, jumping 12.5% after a year-end report identified it as an emerging candidate for altcoin ETF flows alongside Hyperliquid. The Fear & Greed index sits at 15 — deep in Extreme Fear territory — meaning the rally is happening against a backdrop of still-cautious sentiment, not euphoria.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "changePct24h": 12.5,
+        "catalyst": "A year-end report from The Block identified ZEC as an emerging contender for altcoin ETF flows in 2026, drawing fresh institutional attention to the privacy coin. The move was amplified by the broader market recovery with BTC approaching $50K, which tends to lift higher-beta altcoins disproportionately.",
+        "priceUsd": 813.2,
+        "priceChange24hUsd": 101.64
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "TAO",
+        "name": "Bittensor",
+        "changePct24h": -1.55,
+        "catalyst": "No specific catalyst identified; TAO was among the few assets to decline on a broadly positive day, likely reflecting profit-taking or position rebalancing.",
+        "priceUsd": 167.57,
+        "priceChange24hUsd": -2.6
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 49737,
+        "changePct24h": 4.45,
+        "marketCapUsd": 1000921615356,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1573.09,
+        "changePct24h": 2.12,
+        "marketCapUsd": 192444636711,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9995,
+        "changePct24h": 0.04,
+        "marketCapUsd": 169850508815,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9998,
+        "changePct24h": 0.01,
+        "marketCapUsd": 69211451760,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 467.99,
+        "changePct24h": 2.55,
+        "marketCapUsd": 61543972715,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.8174,
+        "changePct24h": 4.12,
+        "marketCapUsd": 52108783308,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 61.69,
+        "changePct24h": 3.72,
+        "marketCapUsd": 36805928552,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.042,
+        "changePct24h": 1.55,
+        "marketCapUsd": 29930797348,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2857,
+        "changePct24h": 0.18,
+        "marketCapUsd": 27172944105,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 70.54,
+        "changePct24h": 1.99,
+        "marketCapUsd": 16584620427,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 813.2,
+        "changePct24h": 12.5,
+        "marketCapUsd": 13906365829,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.91,
+        "changePct24h": -0.25,
+        "marketCapUsd": 8197128780,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0504,
+        "changePct24h": 0.92,
+        "marketCapUsd": 7923017276,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 0.9998,
+        "changePct24h": 0,
+        "marketCapUsd": 7555117285,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 386.5,
+        "changePct24h": 3.29,
+        "marketCapUsd": 7284960086,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "Two macro forces converged on Christmas Day to push crypto higher. Oil prices fell, easing inflation concerns, and US tech stocks bounced — a combination that typically reduces pressure on risk assets like Bitcoin. BTC climbed 4.45% to $49,737, its closest approach to the $50,000 level in recent months. The $50K mark matters psychologically: it has acted as a ceiling multiple times this year, and traders watch it closely as a potential inflection point.\n\nThe rally was broad. Ethereum gained 2.12%, XRP rose 4.12%, and Solana added 3.72%. Privacy coins were the standout sector: Zcash jumped 12.5% and Monero gained 3.29%. The Zcash move had a specific trigger — The Block published a year-end review showing XRP and Solana led altcoin ETF inflows in 2026, while ZEC and Hyperliquid emerged as new candidates attracting institutional attention. That report landed on a day when the broader market was already moving up, amplifying the effect.\n\nDespite the green across the board, the Fear & Greed index sits at 15 — firmly in Extreme Fear territory. That reading reflects the market's mood over a longer window than a single day's price action. The gap between today's gains and the underlying sentiment index is worth noting: the rally is happening while most participants remain cautious, not while they are piling in.",
+  "worthKnowing": [
+    "China announced a sweeping ban covering the building, selling, and storage of Bitcoin mining machines — a significant escalation of its crypto crackdown that could disrupt global mining hardware supply chains.",
+    "The US Treasury finalized GENIUS Act-derived rules establishing state-level oversight for stablecoin issuers with under $10 billion in assets, providing the clearest regulatory framework the stablecoin sector has seen.",
+    "Russia's largest bank, Sberbank, launched live cryptocurrency trading for retail customers, marking a major expansion of regulated crypto access in Russia."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1832123484903,
+    "btcDominancePct": 54.5422,
+    "ethDominancePct": 10.4909,
+    "fearGreedIndex": 15
+  },
+  "tags": [
+    "bitcoin-50k",
+    "zcash",
+    "privacy-coins",
+    "altcoin-etf-flows",
+    "china-mining-ban",
+    "genius-act-stablecoins",
+    "sberbank-crypto"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-21-extreme-fear-persists-as-bitcoin-slips-to-45-858-amid-security-c"
+  }
+}
