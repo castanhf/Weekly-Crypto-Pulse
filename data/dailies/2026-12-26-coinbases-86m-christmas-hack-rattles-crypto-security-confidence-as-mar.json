@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-27T06:59:09.572Z",
+  "publishedAt": "2026-12-26",
+  "slug": "2026-12-26-coinbases-86m-christmas-hack-rattles-crypto-security-confidence-as-mar",
+  "headline": "Coinbase's $86M Christmas hack rattles crypto security confidence as markets drift higher",
+  "summary": "A major security breach at Coinbase on Christmas Day — costing the exchange $86 million, more than its last quarterly operating income — dominated the conversation on December 26th even as prices moved modestly upward. Bitcoin rose 0.79% to $49,290 and Ethereum gained 1.55% to $1,580.99, but the Fear & Greed index sat at 16 (Extreme Fear), reflecting how little confidence the broader market has right now. The day's real story was security: two separate hacks, one at Coinbase and one linked to North Korean state actors targeting Binance executives, put custodial risk front and center.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "TAO",
+        "name": "Bittensor",
+        "changePct24h": 5.36,
+        "catalyst": "No single clear catalyst identified — TAO's 5.36% gain appears to be technical movement with no specific news driver on December 26th.",
+        "priceUsd": 180.74,
+        "priceChange24hUsd": 9.68
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "changePct24h": -4.13,
+        "catalyst": "Monero fell 4.13% as the Coinbase Christmas Day hack and North Korean breach of Binance executive systems renewed scrutiny of privacy coins, which tend to attract regulatory and exchange-delisting pressure whenever high-profile security incidents dominate headlines.",
+        "priceUsd": 388.65,
+        "priceChange24hUsd": -16.04
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 49290,
+        "changePct24h": 0.79,
+        "marketCapUsd": 991935162222,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1580.99,
+        "changePct24h": 1.55,
+        "marketCapUsd": 193419859606,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9993,
+        "changePct24h": 0,
+        "marketCapUsd": 169809985914,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0,
+        "marketCapUsd": 69259872807,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 468.92,
+        "changePct24h": 1.45,
+        "marketCapUsd": 61666617731,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.8026,
+        "changePct24h": 0.09,
+        "marketCapUsd": 51161723397,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 60.02,
+        "changePct24h": 0.41,
+        "marketCapUsd": 35816107287,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.076,
+        "changePct24h": 0,
+        "marketCapUsd": 31020381997,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2864,
+        "changePct24h": 0.07,
+        "marketCapUsd": 27233724658,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 68.95,
+        "changePct24h": -0.15,
+        "marketCapUsd": 16204483499,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 808.58,
+        "changePct24h": 1.39,
+        "marketCapUsd": 13827349224,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.9,
+        "changePct24h": -0.12,
+        "marketCapUsd": 8185426185,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 0.9998,
+        "changePct24h": 0.01,
+        "marketCapUsd": 7817334300,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0486,
+        "changePct24h": -1.16,
+        "marketCapUsd": 7638849717,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 388.65,
+        "changePct24h": -4.13,
+        "marketCapUsd": 7325728680,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The headline on December 26th was not price action — it was security. Coinbase disclosed that a Christmas Day hack cost the exchange $86 million, a figure that exceeded its entire operating income from the prior quarter. Separately, North Korean state-sponsored hackers were reported to have compromised the computers of two Binance executives ahead of a distinct $6.3 billion theft. Together, these two incidents put custodial security — the question of whether exchanges can safely hold customer funds — back at the center of the conversation.\n\nAgainst that backdrop, the modest price gains across Bitcoin (+0.79% to $49,290) and Ethereum (+1.55% to $1,580.99) look less like a recovery and more like a market treading water. The Fear & Greed index at 16 — deep in Extreme Fear territory — reflects how cautious the broader market remains. BNB gained 1.45%, possibly absorbing some attention given the Binance-adjacent news, though no direct causal link is clear.\n\nMonero's 4.13% decline fits a recognizable pattern: privacy coins (assets designed to obscure transaction trails) tend to face selling pressure and exchange-delisting threats whenever high-profile hacks dominate headlines, because regulators and exchanges often respond by tightening restrictions on assets that complicate transaction tracing. The Coinbase and Binance incidents provided exactly that kind of headline environment on December 26th. Bittensor's 5.36% gain had no identifiable news catalyst — it appears to be technical movement.",
+  "worthKnowing": [
+    "Coinbase's $86 million Christmas Day loss exceeded the exchange's operating income for the prior quarter, raising fresh questions about custodial security at major US platforms.",
+    "North Korean state-sponsored hackers breached computers belonging to two Binance executives before a separate group carried out a $6.3 billion theft — the incidents are distinct but underscore systemic vulnerabilities at top-tier exchanges.",
+    "Europe's MiCA crypto regulation, two years after rollout, is showing implementation cracks — compliance-focused platforms operating in the EU are navigating a framework that is proving harder to execute than its drafters anticipated.",
+    "An 11-year historical review published on December 26th found that Bitcoin's supposed 'Santa rally' is largely a myth — December has not reliably outperformed other months over the period studied."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1792298997151,
+    "btcDominancePct": 55.2907,
+    "ethDominancePct": 10.7814,
+    "fearGreedIndex": 16
+  },
+  "tags": [
+    "coinbase-hack",
+    "north-korea-binance",
+    "custodial-security",
+    "privacy-coins",
+    "eu-mica",
+    "monero"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-21-extreme-fear-persists-as-bitcoin-slips-to-45-858-amid-security-c"
+  }
+}
