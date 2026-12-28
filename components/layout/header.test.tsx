@@ -1,5 +1,5 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 const mockUsePathname = vi.hoisted(() => vi.fn<() => string>());
 
@@ -8,13 +8,14 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('next/link', () => ({
-  default: ({ href, children, className, 'aria-current': ariaCurrent }: {
+  default: ({ href, children, className, onClick, 'aria-current': ariaCurrent }: {
     href: string;
     children: React.ReactNode;
     className?: string;
+    onClick?: () => void;
     'aria-current'?: 'page' | undefined;
   }) => (
-    <a aria-current={ariaCurrent} className={className} href={href}>
+    <a aria-current={ariaCurrent} className={className} href={href} onClick={onClick}>
       {children}
     </a>
   )
@@ -47,6 +48,56 @@ describe('Header', () => {
       render(<Header />);
       const link = screen.getByRole('link', { name: 'Reports' });
       expect(link).toHaveAttribute('aria-current', 'page');
+    });
+  });
+
+  describe('secondary menu', () => {
+    const SECONDARY_LABELS = ['Methodology', 'Disclaimer', 'Contact', 'Privacy', 'Terms'];
+
+    test('keeps only Reports and Pro visible until the menu is opened', () => {
+      mockUsePathname.mockReturnValue('/reports');
+      render(<Header />);
+      expect(screen.getByRole('link', { name: 'Reports' })).toBeVisible();
+      expect(screen.getByRole('link', { name: 'Pro' })).toBeVisible();
+      for (const label of SECONDARY_LABELS) {
+        expect(screen.queryByRole('link', { name: label })).not.toBeInTheDocument();
+      }
+
+      const button = screen.getByRole('button', { name: 'Open menu' });
+      expect(button).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(button);
+      expect(screen.getByRole('button', { name: 'Close menu' })).toHaveAttribute('aria-expanded', 'true');
+      for (const label of SECONDARY_LABELS) {
+        expect(screen.getByRole('link', { name: label })).toBeVisible();
+      }
+    });
+
+    test('closes with Escape and returns focus to the button', () => {
+      mockUsePathname.mockReturnValue('/reports');
+      render(<Header />);
+      fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(screen.queryByRole('link', { name: 'Contact' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus();
+    });
+
+    test('closes when pressing outside', () => {
+      mockUsePathname.mockReturnValue('/reports');
+      render(<Header />);
+      fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+      fireEvent.pointerDown(document.body);
+      expect(screen.queryByRole('link', { name: 'Contact' })).not.toBeInTheDocument();
+    });
+
+    test('is closed after navigating to another page', () => {
+      mockUsePathname.mockReturnValue('/reports');
+      const { rerender } = render(<Header />);
+      fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+      mockUsePathname.mockReturnValue('/contact');
+      rerender(<Header />);
+      expect(screen.queryByRole('link', { name: 'Contact' })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+      expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('aria-current', 'page');
     });
   });
 

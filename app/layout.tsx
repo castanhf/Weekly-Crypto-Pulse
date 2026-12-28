@@ -44,7 +44,7 @@ export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
           <AnalyticsProvider />
           <SpeedInsights />
           <Header />
-          <main className={`${pageContainerClassName} flex-1 py-10 sm:py-14 lg:py-16`}>{children}</main>
+          <main className={`${pageContainerClassName} flex-1 py-6 sm:py-14 lg:py-16`}>{children}</main>
           <Footer />
         </div>
       </body>

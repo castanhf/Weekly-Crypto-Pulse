@@ -8,6 +8,7 @@ const primaryFooterLinks = [
   { href: '/pro', label: 'Pro offers' },
   { href: '/methodology', label: 'Methodology' },
   { href: '/disclaimer', label: 'Disclaimer' },
+  { href: '/contact', label: 'Contact' },
   { href: '/privacy', label: 'Privacy policy' },
   { href: '/terms', label: 'Terms of use' }
 ] as const;
