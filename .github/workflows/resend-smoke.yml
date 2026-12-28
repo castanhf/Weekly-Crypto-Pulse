@@ -1,0 +1,51 @@
+name: Resend live test
+
+# Sends one real broadcast to the operator's own address, to prove that the API
+# key, the domain and the "never send twice" check work (WCP-249). At most one
+# email per UTC day. Run by hand, or on PRs that change the Resend client.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'lib/email/resend.ts'
+      - 'scripts/smoke-resend.ts'
+      - '.github/workflows/resend-smoke.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  # One at a time across all branches: the duplicate check needs it.
+  group: resend-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke-resend:
+    # Fork and Dependabot PRs get no Actions secrets, so the test could only fail.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Send the test broadcast
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_TEST_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+        run: npm run smoke:resend
