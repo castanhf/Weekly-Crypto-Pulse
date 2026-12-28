@@ -61,8 +61,7 @@ test('homepage renders and links to latest report', async ({ page }) => {
   const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
   await expect(primaryNavigation.getByRole('link', { name: 'Reports' })).toBeVisible();
   await expect(primaryNavigation.getByRole('link', { name: 'Pro' })).toBeVisible();
-  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toBeVisible();
-  await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).toBeVisible();
+  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toBeHidden();
   await expect(primaryNavigation.getByRole('link', { name: 'Pricing' })).toHaveCount(0);
 
   const latestReportLink = page.getByRole('link', { name: 'Read latest free report' });
@@ -183,26 +182,36 @@ test('checkout is paused: no page renders a Stripe link, a buy link or a price (
   }
 });
 
-test('single-page navigation items only activate on their exact routes', async ({ page }) => {
+test('secondary pages open from the header menu and only activate on their exact routes', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
   const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
+  const openMenu = () => primaryNavigation.getByRole('button', { name: 'Open menu' }).click();
 
-  await page.goto('/methodology');
+  await page.goto('/reports');
+  await openMenu();
+  await primaryNavigation.getByRole('link', { name: 'Methodology' }).click();
+  await expect(page).toHaveURL(/\/methodology$/);
+  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toBeHidden();
+
+  await openMenu();
   await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toHaveAttribute('aria-current', 'page');
   await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).not.toHaveAttribute('aria-current', 'page');
 
-  await page.goto('/disclaimer');
-  await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).toHaveAttribute('aria-current', 'page');
+  const notFoundResponse = await page.goto('/methodology/not-a-real-page');
+  expect(notFoundResponse?.status()).toBe(404);
+  await openMenu();
   await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).not.toHaveAttribute('aria-current', 'page');
+});
 
-  const methodologyNotFoundResponse = await page.goto('/methodology/not-a-real-page');
-  expect(methodologyNotFoundResponse?.status()).toBe(404);
-  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).not.toHaveAttribute('aria-current', 'page');
-
-  const disclaimerNotFoundResponse = await page.goto('/disclaimer/not-a-real-page');
-  expect(disclaimerNotFoundResponse?.status()).toBe(404);
-  await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).not.toHaveAttribute('aria-current', 'page');
+test('the header stays on one short line on narrow screens', async ({ page }) => {
+  for (const width of [320, 375, 393, 1280]) {
+    await page.setViewportSize({ width, height: 852 });
+    await page.goto('/pro');
+    const headerBox = await page.getByRole('banner').first().boundingBox();
+    expect(headerBox!.height, `${width}px`).toBeLessThanOrEqual(64);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
+  }
 });
 
 test('invalid report slug returns 404 content', async ({ page }) => {
