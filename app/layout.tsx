@@ -38,7 +38,7 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps): JSX.Element {
   return (
-    <html lang="en">
+    <html data-scroll-behavior="smooth" lang="en">
       <body className="min-h-screen">
         <div className="flex min-h-screen flex-col">
           <AnalyticsProvider />

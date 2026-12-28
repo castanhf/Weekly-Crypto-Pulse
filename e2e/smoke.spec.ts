@@ -113,6 +113,30 @@ test('/reports/[slug] renders report headings', async ({ page }) => {
   await expect(page.getByText(PRO_COMING_SOON_NOTE)).toBeVisible();
 });
 
+test('opening an article from a scrolled list starts at the title, clear of the sticky header', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/reports');
+
+  const articleLink = page.getByRole('main').getByRole('listitem').nth(2).getByRole('heading', { level: 2 }).getByRole('link');
+  await articleLink.scrollIntoViewIfNeeded();
+  const listScrollY = await page.evaluate(() => window.scrollY);
+  expect(listScrollY).toBeGreaterThan(0);
+
+  await articleLink.click();
+  await expect(page).toHaveURL(/\/reports\/.+/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+  // A smooth scroll takes a moment to settle, so poll instead of measuring once.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  const headerBox = await page.getByRole('banner').first().boundingBox();
+  const titleBox = await page.getByRole('heading', { level: 1 }).boundingBox();
+  expect(titleBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/reports$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(listScrollY - 50);
+});
+
 test('/pro renders with checkout paused', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/pro');
