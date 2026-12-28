@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import type { Artifact } from '@/lib/reports/artifact-types';
+import { getReportHeadline } from '@/lib/reports/report-headline';
 
 type ArticleNavigationProps = Readonly<{
   prev: Artifact | null;
@@ -9,7 +10,7 @@ type ArticleNavigationProps = Readonly<{
 
 const getArtifactLabel = (artifact: Artifact): string => {
   if (artifact.kind === 'daily') return artifact.daily.headline;
-  return artifact.report.metadata.title;
+  return getReportHeadline(artifact.report.metadata.title);
 };
 
 const getArtifactKindLabel = (artifact: Artifact): string =>

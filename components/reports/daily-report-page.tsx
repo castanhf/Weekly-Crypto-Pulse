@@ -4,6 +4,7 @@ import type { DailyArtifact } from '@/domain/daily';
 import { PaidBlock } from '@/components/conversion/PaidBlock';
 import { PageSection, PageShell, SurfaceCard } from '@/components/layout/page-shell';
 import { ArticleNavigation } from '@/components/reports/article-navigation';
+import { ArtifactKindBadge } from '@/components/reports/artifact-kind-badge';
 import { formatCompactUsd, formatIsoDate, formatPercent } from '@/components/reports/report-formatters';
 import type { Artifact } from '@/lib/reports/artifact-types';
 
@@ -36,9 +37,7 @@ export function DailyReportPage({ artifact, prev = null, next = null }: DailyRep
       {/* Header */}
       <header className="space-y-4 border-b border-white/10 pb-8 sm:space-y-5 sm:pb-10">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-accent">
-            Daily
-          </span>
+          <ArtifactKindBadge kind="daily" />
           <p className="text-xs text-muted">Covers {formatIsoDate(publishedAt)} (UTC)</p>
         </div>
         <h1 className="max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">{headline}</h1>
