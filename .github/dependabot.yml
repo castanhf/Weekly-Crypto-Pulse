@@ -23,6 +23,11 @@ updates:
       day: "monday"
       time: "08:00"
       timezone: "UTC"
+    groups:
+      # codeql-action/init and codeql-action/analyze must always run the same version.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
     labels:
       - "dependencies"
       - "github-actions"
