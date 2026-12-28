@@ -18,7 +18,7 @@ export function ReportHero({ metadata }: ReportHeroProps): JSX.Element {
         </div>
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{getReportHeadline(metadata.title)}</h1>
         <p className="text-base leading-8 text-muted sm:text-lg">
-          Public weekly orientation for the crypto market, structured for fast scanning before deeper paid work.
+          Public weekly orientation for the crypto market, structured for fast scanning.
         </p>
       </div>
 
