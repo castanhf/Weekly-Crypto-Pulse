@@ -1,21 +1,24 @@
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
+const mockRouterBack = vi.hoisted(() => vi.fn<() => void>());
 const mockUsePathname = vi.hoisted(() => vi.fn<() => string>());
 
 vi.mock('next/navigation', () => ({
-  usePathname: mockUsePathname
+  usePathname: mockUsePathname,
+  useRouter: () => ({ back: mockRouterBack })
 }));
 
 vi.mock('next/link', () => ({
-  default: ({ href, children, className, onClick, 'aria-current': ariaCurrent }: {
+  default: ({ href, children, className, onClick, 'aria-current': ariaCurrent, 'aria-label': ariaLabel }: {
     href: string;
     children: React.ReactNode;
     className?: string;
-    onClick?: () => void;
+    onClick?: React.MouseEventHandler<HTMLAnchorElement>;
     'aria-current'?: 'page' | undefined;
+    'aria-label'?: string;
   }) => (
-    <a aria-current={ariaCurrent} className={className} href={href} onClick={onClick}>
+    <a aria-current={ariaCurrent} aria-label={ariaLabel} className={className} href={href} onClick={onClick}>
       {children}
     </a>
   )
@@ -48,6 +51,47 @@ describe('Header', () => {
       render(<Header />);
       const link = screen.getByRole('link', { name: 'Reports' });
       expect(link).toHaveAttribute('aria-current', 'page');
+    });
+  });
+
+  describe('back arrow', () => {
+    const BACK = { name: 'Back to all reports' };
+    const visit = (rerender: (ui: JSX.Element) => void, pathname: string): void => {
+      mockUsePathname.mockReturnValue(pathname);
+      rerender(<Header />);
+    };
+
+    test('only shows on article pages', () => {
+      mockUsePathname.mockReturnValue('/reports');
+      const { rerender } = render(<Header />);
+      expect(screen.queryByRole('link', BACK)).not.toBeInTheDocument();
+      visit(rerender, '/reports/some-article');
+      expect(screen.getByRole('link', BACK)).toHaveAttribute('href', '/reports');
+    });
+
+    test('goes back in history when the article was opened from the list', () => {
+      mockUsePathname.mockReturnValue('/reports');
+      const { rerender } = render(<Header />);
+      visit(rerender, '/reports/some-article');
+      fireEvent.click(screen.getByRole('link', BACK));
+      expect(mockRouterBack).toHaveBeenCalledTimes(1);
+    });
+
+    test('is a plain link when the article was opened directly', () => {
+      mockUsePathname.mockReturnValue('/reports/some-article');
+      render(<Header />);
+      fireEvent.click(screen.getByRole('link', BACK));
+      expect(mockRouterBack).not.toHaveBeenCalled();
+    });
+
+    test('is a plain link after the browser went back from the list to the article', () => {
+      mockUsePathname.mockReturnValue('/reports/some-article');
+      const { rerender } = render(<Header />);
+      visit(rerender, '/reports');
+      fireEvent.popState(window);
+      visit(rerender, '/reports/some-article');
+      fireEvent.click(screen.getByRole('link', BACK));
+      expect(mockRouterBack).not.toHaveBeenCalled();
     });
   });
 

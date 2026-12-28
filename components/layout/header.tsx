@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { BackToReports } from '@/components/layout/back-to-reports';
 import { HeaderMenu } from '@/components/layout/header-menu';
 import { pageContainerClassName } from '@/components/layout/page-shell';
 import { composeClassNames, getCtaClassName } from '@/components/layout/ui-primitives';
@@ -36,7 +37,7 @@ const isNavItemActive = (item: NavItem, currentPathname: string): boolean => {
   return exactPaths.includes(currentPathname) || prefixPaths.some((prefixPath) => currentPathname.startsWith(prefixPath));
 };
 
-const NAV_ITEM_BASE = 'inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl px-3 py-2.5 text-sm transition sm:px-4';
+const NAV_ITEM_BASE = 'inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl px-3 py-2.5 text-sm transition max-[359px]:px-2.5 sm:px-4';
 
 const getNavItemClassName = (item: NavItem, isActive: boolean): string => {
   if (item.isEmphasized) {
@@ -69,12 +70,15 @@ export function Header(): JSX.Element {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-canvas/95 backdrop-blur-xl supports-[backdrop-filter]:bg-canvas/88">
       <div className={`${pageContainerClassName} flex h-15 items-center justify-between gap-2`}>
-        <Link
-          className="inline-flex min-h-11 items-center whitespace-nowrap text-[1.05rem] font-semibold tracking-tight text-paper sm:text-xl"
-          href="/"
-        >
-          {siteConfig.name}
-        </Link>
+        <div className="flex items-center">
+          <BackToReports currentPathname={pathname} />
+          <Link
+            className="inline-flex min-h-11 items-center whitespace-nowrap text-[1.05rem] max-[359px]:text-[0.95rem] font-semibold tracking-tight text-paper sm:text-xl"
+            href="/"
+          >
+            {siteConfig.name}
+          </Link>
+        </div>
 
         <nav aria-label="Primary navigation" className="-mr-2 flex items-center gap-1 sm:gap-2">
           <ul className="flex items-center gap-1 sm:gap-2">
