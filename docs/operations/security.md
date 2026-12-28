@@ -101,13 +101,14 @@ Dependabot (github-actions ecosystem) keeps SHAs updated automatically.
 | `ci.yml` | `contents: read` |
 | `weekly-report-automation.yml` | `contents: write` |
 | `llm-smoke.yml` | `contents: read` |
+| `resend-smoke.yml` | `contents: read` |
 | `codeql.yml` | `contents: read`, `security-events: write` |
 
 ### Workflow trigger safety
 
 No workflow uses `pull_request_target` (which runs untrusted code with repo secrets in scope). The `ci.yml` trigger is `pull_request` (safe — runs in the PR head context without access to secrets from the base repo). Verified.
 
-`llm-smoke.yml` also runs on `pull_request` and does use a secret (`ANTHROPIC_API_KEY`). It runs only for branches of this repository, whose authors already have write access; GitHub gives fork and Dependabot PRs no Actions secrets, and the job skips them.
+`llm-smoke.yml` and `resend-smoke.yml` also run on `pull_request` and do use secrets (`ANTHROPIC_API_KEY`; `RESEND_API_KEY` and `OPERATOR_EMAIL`). They run only for branches of this repository, whose authors already have write access; GitHub gives fork and Dependabot PRs no Actions secrets, and the jobs skip them.
 
 ---
 
