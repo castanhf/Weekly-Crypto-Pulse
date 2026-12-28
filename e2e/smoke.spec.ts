@@ -86,6 +86,11 @@ test('/reports lists report items', async ({ page }) => {
     'page'
   );
 
+  const list = page.getByRole('main').getByRole('listitem');
+  await expect(list.getByText('Weekly', { exact: true }).first()).toBeVisible();
+  await expect(list.getByText('Daily', { exact: true }).first()).toBeVisible();
+  await expect(list.getByText(/^(risk-on|risk-off|range-bound|transition)$/i)).toHaveCount(0);
+
   const reportItems = page.getByRole('listitem');
   expect(await reportItems.count()).toBeGreaterThan(0);
 });
