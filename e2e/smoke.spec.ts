@@ -136,6 +136,26 @@ test('opening an article from a scrolled list starts at the title, clear of the 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(listScrollY - 50);
 });
 
+test('the back arrow returns to the same place in the list, or to the list after a direct visit', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  const backArrow = page.getByRole('link', { name: 'Back to all reports' });
+
+  await page.goto('/reports');
+  await expect(backArrow).toHaveCount(0);
+  const articleLink = page.getByRole('main').getByRole('listitem').nth(4).getByRole('heading', { level: 2 }).getByRole('link');
+  await articleLink.scrollIntoViewIfNeeded();
+  const listScrollY = await page.evaluate(() => window.scrollY);
+  await articleLink.click();
+  await expect(page).toHaveURL(/\/reports\/.+/);
+  await backArrow.click();
+  await expect(page).toHaveURL(/\/reports$/);
+  await expect.poll(() => page.evaluate((y) => Math.abs(window.scrollY - y), listScrollY)).toBeLessThan(50);
+
+  await page.goto(`/reports/${getLatestDailySlug()}`);
+  await backArrow.click();
+  await expect(page).toHaveURL(/\/reports$/);
+});
+
 test('/pro renders with checkout paused', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/pro');
@@ -207,7 +227,8 @@ test('secondary pages open from the header menu and only activate on their exact
 test('the header stays on one short line on narrow screens', async ({ page }) => {
   for (const width of [320, 375, 393, 1280]) {
     await page.setViewportSize({ width, height: 852 });
-    await page.goto('/pro');
+    // Article pages carry the back arrow, so their header is the fullest one.
+    await page.goto(`/reports/${getLatestReportSlug()}`);
     const headerBox = await page.getByRole('banner').first().boundingBox();
     expect(headerBox!.height, `${width}px`).toBeLessThanOrEqual(64);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
