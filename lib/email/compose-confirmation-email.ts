@@ -1,17 +1,21 @@
+import type { SignupList } from '../signup/signup-list';
 import { CONTACT_EMAIL, SITE_NAME } from '../site';
 import { EMAIL_COLORS, escapeHtml } from './email-theme';
 
 const { accent, canvas, muted, paper } = EMAIL_COLORS;
 
-type ConfirmationEmailInput = Readonly<{ confirmUrl: string; daily: boolean; linkHours: number }>;
+type ConfirmationEmailInput = Readonly<{ confirmUrl: string; list: SignupList; daily: boolean; linkHours: number }>;
 
 export type ConfirmationEmail = Readonly<{ subject: string; html: string; text: string }>;
 
-export const composeConfirmationEmail = ({ confirmUrl, daily, linkHours }: ConfirmationEmailInput): ConfirmationEmail => {
+export const composeConfirmationEmail = ({ confirmUrl, list, daily, linkHours }: ConfirmationEmailInput): ConfirmationEmail => {
   const subject = 'Confirm your email';
-  const intro = `You asked for the free ${daily ? 'weekly and daily reports' : 'weekly report'} from ${SITE_NAME}. Confirm and the next one is yours.`;
+  const isWaitlist = list === 'waitlist';
+  const intro = isWaitlist
+    ? `You asked to join the ${SITE_NAME} Pro waitlist. Confirm and we will email you when Pro opens.`
+    : `You asked for the free ${daily ? 'weekly and daily reports' : 'weekly report'} from ${SITE_NAME}. Confirm and the next one is yours.`;
   const expiry = `This link works for ${linkHours} hours.`;
-  const ignore = 'Did not ask for this? Ignore this email and you will not get the newsletter.';
+  const ignore = `Did not ask for this? Ignore this email and you will not ${isWaitlist ? 'join the list' : 'get the newsletter'}.`;
   const small = `font-size:13px;line-height:1.6;color:${muted};margin:0 0 10px`;
 
   const html = `<!doctype html>

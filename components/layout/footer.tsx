@@ -5,7 +5,7 @@ import { pageContainerClassName } from '@/components/layout/page-shell';
 
 const primaryFooterLinks = [
   { href: '/reports', label: 'Reports archive' },
-  { href: '/pro', label: 'Pro offers' },
+  { href: '/pro', label: 'Pro' },
   { href: '/methodology', label: 'Methodology' },
   { href: '/disclaimer', label: 'Disclaimer' },
   { href: '/contact', label: 'Contact' },

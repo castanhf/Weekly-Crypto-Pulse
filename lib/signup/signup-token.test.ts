@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import { createSignupToken, readSignupToken } from '@/lib/signup/signup-token';
 
-const signup = { email: 'reader@example.com', daily: true, source: 'x' };
+const signup = { list: 'waitlist', email: 'reader@example.com', daily: true, source: 'x' } as const;
 const HOUR = 60 * 60 * 1000;
 
 beforeEach(() => {

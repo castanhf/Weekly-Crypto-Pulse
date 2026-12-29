@@ -53,6 +53,10 @@ export default function PrivacyPage(): JSX.Element {
             still keeps a record of the confirmation email it sent.
           </p>
           <p className="text-base leading-8 text-muted">
+            The Pro waitlist is a separate list and works the same way: we keep your email address and where you found
+            us, and use them only to email you about Pro. Joining it does not sign you up for the newsletter.
+          </p>
+          <p className="text-base leading-8 text-muted">
             Paid reports are not on sale at the moment. For past purchases, payment details were handled by Stripe and are
             not stored on our servers.
           </p>
@@ -89,7 +93,7 @@ export default function PrivacyPage(): JSX.Element {
           </p>
           <ul className="space-y-3.5 text-base leading-8 text-muted">
             <li className="border-l-2 border-line pl-4"><strong className="text-paper">Stripe</strong> — payment processing</li>
-            <li className="border-l-2 border-line pl-4"><strong className="text-paper">Resend</strong> — newsletter list, confirmation emails and newsletter delivery. Resend&apos;s privacy policy: <a className="underline underline-offset-2 hover:text-paper" href="https://resend.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">resend.com/legal/privacy-policy</a></li>
+            <li className="border-l-2 border-line pl-4"><strong className="text-paper">Resend</strong> — newsletter list, Pro waitlist, confirmation emails and email delivery. Resend&apos;s privacy policy: <a className="underline underline-offset-2 hover:text-paper" href="https://resend.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">resend.com/legal/privacy-policy</a></li>
             <li className="border-l-2 border-line pl-4"><strong className="text-paper">Vercel</strong> — site hosting, edge network, and cookieless analytics (Vercel Analytics + Speed Insights). Vercel&apos;s privacy policy: <a className="underline underline-offset-2 hover:text-paper" href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">vercel.com/legal/privacy-policy</a></li>
           </ul>
         </SurfaceCard>
@@ -100,7 +104,7 @@ export default function PrivacyPage(): JSX.Element {
           <h2 className="text-[1.45rem] font-semibold tracking-tight">Your rights</h2>
           <p className="text-base leading-8 text-muted">
             You may request access to, correction of, or deletion of any personal data we hold about you. Every
-            newsletter has an unsubscribe link. To make a request, email us at{' '}
+            newsletter and waitlist email has an unsubscribe link, which stops all emails from us. To make a request, email us at{' '}
             <a className="underline underline-offset-2 hover:text-paper" href="mailto:hello@weekly-crypto-pulse.com">
               hello@weekly-crypto-pulse.com
             </a>{' '}

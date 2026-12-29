@@ -1,5 +1,7 @@
 // Minimal Resend REST client. Docs: https://resend.com/docs/api-reference
 
+import type { SignupList } from '../signup/signup-list';
+
 const RESEND_BASE = 'https://api.resend.com';
 const PAGE_SIZE = 100;
 const RATE_LIMIT_RETRIES = 3;
@@ -42,6 +44,13 @@ export const DAILY_TOPIC: TopicInput = {
 };
 
 export const NEWSLETTER_SEGMENT = 'Newsletter';
+
+/** One segment per list, so joining one never signs a person up for the other. */
+const LIST_SEGMENTS: Record<SignupList, string> = {
+  newsletter: NEWSLETTER_SEGMENT,
+  waitlist: 'Pro waitlist'
+};
+
 const SOURCE_PROPERTY = 'signup_source';
 
 export type EmailInput = Readonly<{
@@ -54,7 +63,7 @@ export type EmailInput = Readonly<{
   idempotencyKey: string;
 }>;
 
-export type SubscriberInput = Readonly<{ email: string; daily: boolean; source: string }>;
+export type SubscriberInput = Readonly<{ list: SignupList; email: string; daily: boolean; source: string }>;
 
 export type BroadcastInput = Readonly<{
   /** Identifies the send: a name is only ever sent once. */
@@ -82,7 +91,7 @@ const readErrorMessage = async (response: Response): Promise<string> => {
 };
 
 const request = async <T>(
-  method: 'GET' | 'POST' | 'PATCH',
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
   path: string,
   body?: unknown,
   extraHeaders: Readonly<Record<string, string>> = {}
@@ -175,12 +184,28 @@ const ensureContactProperty = async (key: string): Promise<void> => {
   }
 };
 
+const leaveSegment = async (contactId: string, name: string): Promise<void> => {
+  const segment = await findByName('/segments', name);
+  if (!segment) {
+    return;
+  }
+
+  try {
+    await request('DELETE', `/contacts/${contactId}/segments/${segment.id}`);
+  } catch (error) {
+    if (!(error instanceof ResendError && error.status === 404)) {
+      throw error;
+    }
+  }
+};
+
 /**
  * Adds somebody who has just confirmed their address. Confirming is a fresh request, so a
- * person who unsubscribed in the past is subscribed again. The first source is kept.
+ * person who unsubscribed in the past is subscribed again, but only to the list they asked
+ * for now. The first source is kept.
  */
-export const addConfirmedSubscriber = async ({ email, daily, source }: SubscriberInput): Promise<void> => {
-  const segmentId = await ensureSegment(NEWSLETTER_SEGMENT);
+export const addConfirmedSubscriber = async ({ list, email, daily, source }: SubscriberInput): Promise<void> => {
+  const segmentId = await ensureSegment(LIST_SEGMENTS[list]);
   const topicIds = daily ? [await ensureTopic(DAILY_TOPIC)] : [];
   const existing = await findContact(email);
 
@@ -197,6 +222,8 @@ export const addConfirmedSubscriber = async ({ email, daily, source }: Subscribe
   }
 
   if (existing.unsubscribed) {
+    // Unsubscribing covers every list. Leave the other one first, or it would start again too.
+    await leaveSegment(existing.id, LIST_SEGMENTS[list === 'newsletter' ? 'waitlist' : 'newsletter']);
     await request('PATCH', `/contacts/${existing.id}`, { unsubscribed: false });
   }
   await ensureContact(email, segmentId, topicIds);

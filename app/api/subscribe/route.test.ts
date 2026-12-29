@@ -35,7 +35,16 @@ describe('POST /api/subscribe', () => {
     expect(to).toBe('reader@example.com');
     const token = /\/subscribe\/confirm\/([\w-]+)/.exec(text)?.[1];
     expect(html).toContain(token);
-    expect(readSignupToken(token)).toEqual({ email: 'reader@example.com', daily: true, source: 'google.com' });
+    expect(readSignupToken(token)).toEqual({ list: 'newsletter', email: 'reader@example.com', daily: true, source: 'google.com' });
+  });
+
+  test('keeps a waitlist request apart from a newsletter one', async () => {
+    await post({ email: 'a@example.com' });
+    const newsletterKey = lastEmail().idempotencyKey;
+    await post({ email: 'a@example.com', list: 'waitlist', daily: true });
+    const { text, idempotencyKey } = lastEmail();
+    expect(idempotencyKey).not.toBe(newsletterKey);
+    expect(readSignupToken(/confirm\/([\w-]+)/.exec(text)?.[1])).toEqual({ list: 'waitlist', email: 'a@example.com', daily: false, source: 'direct' });
   });
 
   test('uses one key per address and choice, so repeats are not sent', async () => {

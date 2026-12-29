@@ -54,7 +54,7 @@ describe('Header', () => {
     });
   });
 
-  test.each(['/subscribe/confirm/some-code', '/subscribe/confirmed'])('shows only the brand on %s', (pathname) => {
+  test.each(['/subscribe/confirm/some-code', '/subscribe/confirmed', '/subscribe/waitlist'])('shows only the brand on %s', (pathname) => {
     mockUsePathname.mockReturnValue(pathname);
     render(<Header />);
     expect(screen.getAllByRole('link')).toHaveLength(1);

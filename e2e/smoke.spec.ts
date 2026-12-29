@@ -7,9 +7,6 @@ import { createSignupToken } from '../lib/signup/signup-token';
 const reportsDirectory = path.join(process.cwd(), 'data/reports');
 const dailiesDirectory = path.join(process.cwd(), 'data/dailies');
 
-// Keep in sync with components/pro/pro-cta.tsx (D-19).
-const PRO_COMING_SOON_NOTE = "Premium plans — coming soon. We're building deeper analysis for readers who want more.";
-
 type ReportArtifact = Readonly<{
   report: Readonly<{
     metadata: Readonly<{
@@ -120,11 +117,8 @@ test('/reports/[slug] renders report headings', async ({ page }) => {
     'page'
   );
 
-  const proPackCta = page.getByRole('button', { name: 'Coming soon' });
-  await expect(proPackCta).toHaveCount(1);
-  await expect(proPackCta).toBeVisible();
-  await expect(proPackCta).toBeDisabled();
-  await expect(page.getByText(PRO_COMING_SOON_NOTE)).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Join the waitlist' }).click();
+  await expect(page).toHaveURL(/\/pro$/);
 });
 
 test('opening an article from a scrolled list starts at the title, clear of the sticky header', async ({ page }) => {
@@ -171,30 +165,35 @@ test('the back arrow returns to the same place in the list, or to the list after
   await expect(page).toHaveURL(/\/reports$/);
 });
 
-test('/pro renders with checkout paused', async ({ page }) => {
+test('/pro takes an email address for the waitlist', async ({ page }) => {
+  let sent: unknown;
+  await page.route('**/api/subscribe', async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ json: { success: true, alreadySent: false } });
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/pro');
 
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: /the decision layer on top of the free weekly\./i
+      name: 'Go deeper than the free reports.'
     })
   ).toBeVisible();
-  await expect(page.getByRole('heading', { level: 3, name: 'Weekly Crypto Pulse Pro — Single Issue' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 3, name: 'Weekly Crypto Pulse Pro — Monthly Bundle' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Pro' })).toHaveAttribute(
     'aria-current',
     'page'
   );
   await expect(page.getByRole('link', { name: /buy/i })).toHaveCount(0);
-  const comingSoonButtons = page.getByRole('button', { name: 'Coming soon' });
-  await expect(comingSoonButtons).toHaveCount(4);
-  for (const button of await comingSoonButtons.all()) {
-    await expect(button).toBeDisabled();
-    await expect(button).toHaveAttribute('aria-disabled', 'true');
-  }
-  await expect(page.getByRole('heading', { level: 2, name: 'Choose your coverage' })).toBeVisible();
+
+  const main = page.getByRole('main');
+  await expect(main.getByText('joining it does not reserve a place')).toBeVisible();
+  await expect(main.getByRole('checkbox')).toHaveCount(0);
+  await expect(main.getByRole('button', { name: 'Join the waitlist' })).toBeInViewport({ ratio: 1 });
+  await main.getByLabel('Your email').fill('reader@example.com');
+  await main.getByRole('button', { name: 'Join the waitlist' }).click();
+  await expect(main.getByRole('heading', { name: 'One more step: check your inbox' })).toBeFocused();
+  expect(sent).toMatchObject({ email: 'reader@example.com', list: 'waitlist', daily: false });
 });
 
 test('checkout is paused: no page renders a Stripe link, a buy link or a price (D-19)', async ({ page, request }) => {
@@ -281,13 +280,13 @@ test('signing up asks the reader to check their inbox and sends where the visit 
   await footer.getByRole('button', { name: 'Get the free report' }).click();
   await expect(footer.getByRole('heading', { name: 'One more step: check your inbox' })).toBeFocused();
   await expect(footer.getByText('reader@example.com')).toBeVisible();
-  expect(sent).toEqual({ email: 'reader@example.com', daily: true, topicRef: '', source: 'x' });
+  expect(sent).toEqual({ email: 'reader@example.com', list: 'newsletter', daily: true, topicRef: '', source: 'x' });
 });
 
 test('a confirmation link asks for one more tap, and an invalid one offers a new link', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
 
-  const token = createSignupToken({ email: 'reader@example.com', daily: false, source: 'direct' });
+  const token = createSignupToken({ list: 'newsletter', email: 'reader@example.com', daily: false, source: 'direct' });
   await page.goto(`/subscribe/confirm/${token}`);
   await expect(page.getByRole('heading', { level: 1, name: 'Ready to confirm?' })).toBeVisible();
   await expect(page.getByText('reader@example.com')).toBeVisible();
@@ -295,11 +294,20 @@ test('a confirmation link asks for one more tap, and an invalid one offers a new
   await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 
+  const waitlistToken = createSignupToken({ list: 'waitlist', email: 'reader@example.com', daily: false, source: 'direct' });
+  await page.goto(`/subscribe/confirm/${waitlistToken}`);
+  await expect(page.getByRole('button', { name: 'Yes, join the waitlist' })).toBeVisible();
+
   await page.goto('/subscribe/confirm/forged');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Ask for a new link here' })).toHaveAttribute('href', '/pro');
   await expect(page.getByRole('heading', { level: 1, name: 'This link does not work.' })).toBeVisible();
   await expect(page.getByLabel('Your email')).toHaveCount(1);
 
   await page.goto('/subscribe/confirmed');
   await expect(page.getByRole('heading', { level: 1, name: 'You are in.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Read it now' })).toHaveAttribute('href', `/reports/${getLatestReportSlug()}`);
+
+  await page.goto('/subscribe/waitlist');
+  await expect(page.getByRole('heading', { level: 1, name: 'You are on the list.' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('button', { name: 'Get the free report' })).toBeVisible();
 });

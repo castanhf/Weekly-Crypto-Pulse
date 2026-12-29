@@ -136,7 +136,7 @@ export const createContactMetadata = (): Metadata =>
 export const createProMetadata = (): Metadata =>
   createPageMetadata({
     title: 'Crypto Pulse Pro',
-    description: 'Weekly Pro and Monthly Bundle: the decision layer on top of the free reports. One-time purchases, delivered by email.',
+    description: 'Deeper analysis on top of the free reports: the thesis, the risks and the levels to watch. Coming soon. Join the waitlist.',
     path: '/pro'
   });
 

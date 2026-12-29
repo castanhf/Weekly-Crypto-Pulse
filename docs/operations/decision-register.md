@@ -397,12 +397,14 @@ const finalOutput = {
 
 ## D-19 — Checkout paused until release 3.0 decides the paid model (r2.4.0)
 
+> Updated by D-22 (r2.5.0): the disabled buttons became a waitlist. Checkout is still paused.
+
 **Decision (operator, 2026-12-16):** Paid checkout is paused. Both Stripe Payment Links (Weekly Pro single issue and Monthly Bundle) are deactivated in Stripe, and the site no longer renders any link to them. Every former buy CTA (home page, `/pro`, and the end-of-report block on weekly and daily pages) is now a disabled grey button with no link, followed by the note: "Premium plans — coming soon. We're building deeper analysis for readers who want more." Prices are no longer shown anywhere on the site. The checkout stays paused until release 3.0 decides the paid model.
 
 **Rationale:** The paid model is being reconsidered as a whole in release 3.0: one-time purchases vs. subscriptions, what stays free and what becomes paid, and how fulfilment is tracked (see D-11). Taking money for a product whose format may change soon would create obligations the new model might not honour. Pausing is reversible and keeps the free product unchanged.
 
 **Implementation constraints:**
-- `lib/pro-offers.ts` offer cards carry no checkout target. No page may render a `buy.stripe.com` link; the e2e smoke test builds the site with test Payment Link values set and checks that none of them appears in the HTML.
+- No page may render a `buy.stripe.com` link; the e2e smoke test builds the site with test Payment Link values set and checks that none of them appears in the HTML.
 - The `STRIPE_PAYMENT_LINK_WEEKLY_PRO` and `STRIPE_PAYMENT_LINK_MONTHLY_BUNDLE` environment variables may stay configured; nothing renders them while checkout is paused.
 - Copy must not promise that free content stays free, and must not announce that it will become paid. That choice belongs to release 3.0.
 - The WCP-134 rule still applies: no gating language ("gated", "paywall", "locked content", "preview only") and no content hidden from free readers.
@@ -449,6 +451,23 @@ const finalOutput = {
 - Nothing is sent until the repository variable `NEWSLETTER_SEND_ENABLED` is `true`.
 
 **Re-examine condition:** When the list nears the free plan's 1,000 contacts, or signups near its 100 emails per day.
+
+---
+
+## D-22 — A Pro waitlist before checkout (r2.5.0, complements D-19)
+
+**Decision (operator, 2026-12-29):** `/pro` takes email addresses for a waitlist, and the block at the end of every report links to it. Checkout stays paused (D-19). The page no longer presents Single Issue and Monthly Bundle.
+
+**Rationale:** The disabled "Coming soon" buttons lost everybody who was interested. A waitlist shows how much interest there is before the paid model is built.
+
+**Implementation constraints:**
+- The form asks for an email address only: no price and no payment.
+- The first 100 people to buy Pro get a founding discount. The page says that joining the waitlist does not reserve a place.
+- The waitlist is its own Resend segment, `Pro waitlist`. Joining it never subscribes anybody to the newsletter, or the other way round. Somebody who unsubscribed from everything and comes back rejoins only the list they ask for.
+- It uses the signup endpoint, double opt-in and abuse limits of D-21.
+- The D-19 copy rules still apply: say that the reports are free, not that they will stay free.
+
+**Re-examine condition:** When checkout opens, or if few people have joined after three months.
 
 ---
 

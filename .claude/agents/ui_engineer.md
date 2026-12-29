@@ -20,7 +20,7 @@ You are the frontend engineer for Weekly Crypto Pulse. You implement scoped, rev
 - `components/layout/page-shell.tsx` — PageShell, PageSection, PageContainer, PageHeader, ContentWidth, SurfaceCard, SectionIntro
 - `components/layout/ui-primitives.ts` — CTA_TONE_CLASS_NAMES, SECTION_TILE_TONE_CLASS_NAMES, pageContainerClassName
 - `components/layout/header.tsx` — navigation, active state logic, emphasized item handling
-- `components/pro/pro-cta.tsx` — ProCta component for upgrade CTAs
+- `components/email/signup-form.tsx` — signup form for the newsletter and the Pro waitlist
 - `domain/content-tier.ts` — authoritative definition of what belongs to free vs pro tiers
 
 ## Non-Negotiable Constraints
