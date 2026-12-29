@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getCtaClassName } from '@/components/layout/ui-primitives';
 import { resolveSignupSource } from '@/lib/signup/signup-source';
 
-type Status = 'idle' | 'loading' | 'sent' | 'invalid' | 'limited' | 'error';
+type Status = 'idle' | 'loading' | 'sent' | 'already-sent' | 'invalid' | 'limited' | 'error';
 
 type Props = Readonly<{
   title?: string;
@@ -28,8 +28,11 @@ const landingSource =
     ? undefined
     : resolveSignupSource({ search: window.location.search, referrer: document.referrer, hostname: window.location.hostname });
 
-const toStatus = (response: Response): Status => {
-  if (response.ok) return 'sent';
+const toStatus = async (response: Response): Promise<Status> => {
+  if (response.ok) {
+    const { alreadySent } = (await response.json()) as { alreadySent?: boolean };
+    return alreadySent ? 'already-sent' : 'sent';
+  }
   if (response.status === 400) return 'invalid';
   return response.status === 429 ? 'limited' : 'error';
 };
@@ -47,11 +50,12 @@ export function NewsletterSignup({
   const sentHeadingRef = useRef<HTMLHeadingElement>(null);
 
   // The form the person was using is gone, so move focus (and screen readers) to what replaced it.
+  const isSent = status === 'sent' || status === 'already-sent';
   useEffect(() => {
-    if (status === 'sent') {
+    if (isSent) {
       sentHeadingRef.current?.focus();
     }
-  }, [status]);
+  }, [isSent]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -63,22 +67,23 @@ export function NewsletterSignup({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, daily, topicRef, source: landingSource })
       });
-      setStatus(toStatus(response));
+      setStatus(await toStatus(response));
     } catch {
       setStatus('error');
     }
   };
 
-  if (status === 'sent') {
+  if (isSent) {
     return (
       <div className="max-w-md space-y-3">
         <Heading className="text-xl font-semibold tracking-tight focus:outline-none" ref={sentHeadingRef} tabIndex={-1}>
           One more step: check your inbox
         </Heading>
         <p className="text-base leading-7 text-muted">
-          We sent a link to <strong className="font-semibold break-words text-paper">{email.trim()}</strong>. Open it to confirm, and you are in.
+          We {status === 'sent' ? 'sent' : 'already sent'} a link to <strong className="font-semibold break-words text-paper">{email.trim()}</strong>
+          {status === 'sent' ? '.' : ' a few minutes ago.'} Open it to confirm, and you are in.
         </p>
-        <p className="text-sm leading-6 text-muted">Nothing after a few minutes? Look in Spam, Promotions or Updates.</p>
+        <p className="text-sm leading-6 text-muted">Nothing after a few minutes? Look in Spam, Promotions or Updates. You can ask for a new link after 10 minutes.</p>
         <button
           className="min-h-11 cursor-pointer text-sm text-paper underline underline-offset-2"
           type="button"

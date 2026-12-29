@@ -280,14 +280,14 @@ test('a confirmation link asks for one more tap, and an invalid one offers a new
   await page.setViewportSize({ width: 393, height: 852 });
 
   const token = createSignupToken({ email: 'reader@example.com', daily: false, source: 'direct' });
-  await page.goto(`/subscribe/confirm?token=${token}`);
+  await page.goto(`/subscribe/confirm/${token}`);
   await expect(page.getByRole('heading', { level: 1, name: 'Ready to confirm?' })).toBeVisible();
   await expect(page.getByText('reader@example.com')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Yes, sign me up' })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 
-  await page.goto('/subscribe/confirm?token=forged');
-  await expect(page.getByRole('heading', { level: 1, name: 'This link has expired.' })).toBeVisible();
+  await page.goto('/subscribe/confirm/forged');
+  await expect(page.getByRole('heading', { level: 1, name: 'This link does not work.' })).toBeVisible();
   await expect(page.getByLabel('Your email')).toHaveCount(1);
 
   await page.goto('/subscribe/confirmed');

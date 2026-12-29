@@ -19,6 +19,6 @@ export async function POST(request: Request): Promise<Response> {
     return redirectTo('/subscribe/confirmed');
   } catch (error) {
     console.error('Signup confirmation failed:', error instanceof Error ? error.message : error);
-    return redirectTo(`/subscribe/confirm?token=${encodeURIComponent(String(token))}&failed=1`);
+    return redirectTo(`/subscribe/confirm/${encodeURIComponent(String(token))}?failed=1`);
   }
 }

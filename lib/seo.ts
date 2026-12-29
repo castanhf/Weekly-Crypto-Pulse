@@ -10,7 +10,8 @@ const stripTrailingSlash = (value: string): string => value.replace(/\/$/, '');
 
 const getSiteUrl = (): string => {
   const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const vercelUrl = process.env.VERCEL_URL?.trim();
+  // On previews, the branch address stays the same between deployments and is the one people open.
+  const vercelUrl = (process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL)?.trim();
 
   if (configuredSiteUrl && configuredSiteUrl.length > 0) {
     return stripTrailingSlash(configuredSiteUrl);

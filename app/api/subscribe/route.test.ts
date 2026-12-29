@@ -21,6 +21,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
@@ -32,7 +33,7 @@ describe('POST /api/subscribe', () => {
 
     const { to, text, html } = lastEmail();
     expect(to).toBe('reader@example.com');
-    const token = /\/subscribe\/confirm\?token=([\w-]+)/.exec(text)?.[1];
+    const token = /\/subscribe\/confirm\/([\w-]+)/.exec(text)?.[1];
     expect(html).toContain(token);
     expect(readSignupToken(token)).toEqual({ email: 'reader@example.com', daily: true, source: 'google.com' });
   });
@@ -48,10 +49,19 @@ describe('POST /api/subscribe', () => {
     expect(keys.join()).not.toContain('example.com');
   });
 
-  test('gives the same answer when the email was already sent today', async () => {
-    const first = await (await post({ email: 'a@example.com' })).json();
+  test('says when a link was sent minutes ago, and allows a new one after 10 minutes', async () => {
+    vi.useFakeTimers({ now: 0 });
+    await post({ email: 'a@example.com' });
+    const { idempotencyKey } = lastEmail();
+
+    vi.setSystemTime(9 * 60 * 1000);
     vi.mocked(sendEmailOnce).mockResolvedValue(false);
-    expect(await (await post({ email: 'a@example.com' })).json()).toEqual(first);
+    expect(await (await post({ email: 'a@example.com' })).json()).toEqual({ success: true, alreadySent: true });
+    expect(lastEmail().idempotencyKey).toBe(idempotencyKey);
+
+    vi.setSystemTime(10 * 60 * 1000);
+    await post({ email: 'a@example.com' });
+    expect(lastEmail().idempotencyKey).not.toBe(idempotencyKey);
   });
 
   test('sends nothing when the hidden field is filled in', async () => {

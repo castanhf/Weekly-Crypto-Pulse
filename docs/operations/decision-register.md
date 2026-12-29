@@ -438,9 +438,9 @@ const finalOutput = {
 
 **Implementation constraints:**
 - **Double opt-in.** The form only sends a confirmation email. The address joins the list after the person opens the link and presses a button. Opening the link is not enough, because mail scanners open links by themselves.
-- **No database.** The confirmation link carries the signup, encrypted with `SIGNUP_TOKEN_SECRET`, and works for 48 hours. No address is readable in a URL.
-- The form gives the same answer whether or not the address is already on the list.
-- **Abuse limits:** a per-IP rate limit in the Vercel Firewall on `POST /api/subscribe`, a hidden field that only bots fill in, and at most one confirmation email per address and choice every 24 hours.
+- **No database.** The confirmation link carries the signup, encrypted with `SIGNUP_TOKEN_SECRET`, and works for 48 hours. No address is readable in a URL. The code is part of the path, not a query parameter, because logins and link cleaners can drop parameters.
+- The form never says whether an address is already on the list.
+- **Abuse limits:** a per-IP rate limit in the Vercel Firewall on `POST /api/subscribe`, a hidden field that only bots fill in, and at most one confirmation email per address and choice every 10 minutes. Resend's free plan stops at 100 emails per day in total.
 - One Resend segment, `Newsletter`, holds every subscriber. The `Daily email` topic is opt-in; the weekly report goes to everybody in the segment.
 - `signup_source` records where the visit came from: `utm_source`, else the referring site, else `direct`. It is read from the page and never stored in the browser.
 - Newsletter emails are a short summary with a link, not the full report.

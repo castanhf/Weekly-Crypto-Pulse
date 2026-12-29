@@ -155,7 +155,7 @@ The following files contain hardcoded asset classification data that requires pe
 
 `POST /api/subscribe` is public and sends email, so it is the endpoint most open to abuse. Design and limits: D-21.
 
-- The per-IP limit is a rule in the Vercel Firewall, not in code. The free plan includes one such rule per project. If it is removed, only the hidden field and the 24-hour limit per address remain.
+- The per-IP limit is a rule in the Vercel Firewall, not in code. The free plan includes one such rule per project. If it is removed, only the hidden field and the 10-minute limit per address remain.
 - Confirmation links are encrypted and authenticated (AES-256-GCM). A changed, expired or invented link is rejected. Rotating `SIGNUP_TOKEN_SECRET` breaks links already sent and nothing else.
 - Logs record the error message from Resend, never the address or the link.
 

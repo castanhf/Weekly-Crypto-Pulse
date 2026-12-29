@@ -40,7 +40,7 @@ test('lets the person try again when Resend fails', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.mocked(addConfirmedSubscriber).mockRejectedValue(new Error('down'));
   const token = createSignupToken(signup);
-  expect(await confirm(token)).toBe(`/subscribe/confirm?token=${token}&failed=1`);
+  expect(await confirm(token)).toBe(`/subscribe/confirm/${token}?failed=1`);
 });
 
 function createExpired(): () => string {

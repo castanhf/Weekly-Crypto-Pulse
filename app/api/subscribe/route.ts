@@ -12,10 +12,13 @@ import { EMAIL_FROM } from '@/lib/site';
 const MAX_EMAIL_LENGTH = 320;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Somebody whose email got lost can ask again soon, and nobody can flood another person's inbox.
+const RESEND_AFTER_MS = 10 * 60 * 1000;
+
 const invalid = (error: string): Response => Response.json({ error }, { status: 400 });
 
 /**
- * Emails a confirmation link. Nothing is stored here, and the answer is the same whether or not
+ * Emails a confirmation link. Nothing is stored here, and the answer never says whether
  * the address is already subscribed. Repeated requests per IP are limited in the Vercel Firewall.
  */
 export async function POST(request: Request): Promise<Response> {
@@ -47,21 +50,22 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const token = createSignupToken({ email, daily, source: sanitizeSource(source) });
     const { subject, html, text } = composeConfirmationEmail({
-      confirmUrl: toAbsoluteUrl(`/subscribe/confirm?token=${token}`),
+      confirmUrl: toAbsoluteUrl(`/subscribe/confirm/${token}`),
       daily,
       linkHours: SIGNUP_LINK_HOURS
     });
 
-    await sendEmailOnce({
+    const period = Math.floor(Date.now() / RESEND_AFTER_MS);
+    const sent = await sendEmailOnce({
       to: email,
       from: EMAIL_FROM,
       subject,
       html,
       text,
-      idempotencyKey: `signup-${createHash('sha256').update(`${email}|${daily}`).digest('hex')}`
+      idempotencyKey: `signup-${createHash('sha256').update(`${email}|${daily}|${period}`).digest('hex')}`
     });
 
-    return Response.json({ success: true });
+    return Response.json({ success: true, alreadySent: !sent });
   } catch (error) {
     if (error instanceof ResendError && error.status === 422) {
       return invalid('Invalid email');

@@ -9,20 +9,24 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false }
 };
 
-type Props = Readonly<{ searchParams: Promise<Readonly<{ token?: string | string[]; failed?: string }>> }>;
+type Props = Readonly<{
+  params: Promise<Readonly<{ token?: string[] }>>;
+  searchParams: Promise<Readonly<{ failed?: string }>>;
+}>;
 
 /** Asks for one more tap instead of confirming on load: mail scanners open links by themselves. */
-export default async function ConfirmSignupPage({ searchParams }: Props): Promise<JSX.Element> {
-  const { token, failed } = await searchParams;
+export default async function ConfirmSignupPage({ params, searchParams }: Props): Promise<JSX.Element> {
+  const [token] = (await params).token ?? [];
+  const { failed } = await searchParams;
   const signup = readSignupToken(token);
 
   if (!signup) {
     return (
       <NewsletterSignup
-        description={`Links work for ${SIGNUP_LINK_HOURS} hours. Enter your email and we will send you a new one.`}
+        description={`It may be incomplete or older than ${SIGNUP_LINK_HOURS} hours. Enter your email and we will send you a new one.`}
         headingLevel="h1"
         submitLabel="Send a new link"
-        title="This link has expired."
+        title="This link does not work."
       />
     );
   }
@@ -40,7 +44,7 @@ export default async function ConfirmSignupPage({ searchParams }: Props): Promis
         </p>
       ) : null}
       <form action="/api/subscribe/confirm" method="post">
-        <input name="token" type="hidden" value={String(token)} />
+        <input name="token" type="hidden" value={token} />
         <button className={getCtaClassName({ className: 'min-h-12 w-full cursor-pointer text-base font-semibold' })} type="submit">
           Yes, sign me up
         </button>
