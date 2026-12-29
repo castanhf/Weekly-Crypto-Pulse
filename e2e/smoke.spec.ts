@@ -54,30 +54,29 @@ const getLatestDailySlug = (): string => {
   return latestDailyFile.replace(/\.json$/, '');
 };
 
-test('homepage renders and links to latest report', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+test('visitors land on the reports, with the first one in view', async ({ page, request }) => {
+  const response = await request.get('/?utm_source=x', { maxRedirects: 0 });
+  expect(response.status()).toBe(307);
+  expect(response.headers()['location']).toBe('/reports?utm_source=x');
 
-  await expect(page.getByRole('heading', { level: 1, name: /read the market\. then decide how deep you need to go\./i })).toBeVisible();
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/reports$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/reports$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'What moved crypto, and why.' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toBeInViewport({ ratio: 1 });
 
   const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
   await expect(primaryNavigation.getByRole('link', { name: 'Reports' })).toBeVisible();
   await expect(primaryNavigation.getByRole('link', { name: 'Pro' })).toBeVisible();
   await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toBeHidden();
   await expect(primaryNavigation.getByRole('link', { name: 'Pricing' })).toHaveCount(0);
-
-  const latestReportLink = page.getByRole('link', { name: 'Read latest free report' });
-  await expect(latestReportLink).toBeVisible();
-  await expect(latestReportLink).toHaveAttribute('href', `/reports/${getLatestReportSlug()}`);
-  await expect(page.getByRole('link', { name: 'Explore Pro products' })).toBeVisible();
 });
 
 test('/reports lists report items', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/reports');
 
-  await expect(page.getByRole('heading', { level: 1, name: /all reports, free to read\./i })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Compare Weekly Pro and Monthly Bundle' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Reports' })).toHaveAttribute(
     'aria-current',
     'page'
@@ -92,15 +91,24 @@ test('/reports lists report items', async ({ page }) => {
   await expect(list.getByText('Daily', { exact: true }).first()).toBeVisible();
   await expect(list.getByText(/^(risk-on|risk-off|range-bound|transition)$/i)).toHaveCount(0);
 
-  const reportItems = page.getByRole('listitem');
-  expect(await reportItems.count()).toBeGreaterThan(0);
+  // 20 reports, with the newsletter form after the third.
+  await expect(list).toHaveCount(21);
+  await expect(list.nth(3).getByRole('button', { name: 'Get the free report' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'See all reports' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'All reports' })).toBeVisible();
+  expect(await list.count()).toBeGreaterThan(200);
+  await list.nth(50).getByRole('link').click();
+  await expect(page.getByRole('link', { name: 'Back to all reports' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to all reports' }).click();
+  await expect(page).toHaveURL(/\/reports\/archive$/);
 });
 
 test('/reports/[slug] renders report headings', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/reports');
 
-  const firstReportLink = page.getByRole('link', { name: 'Read free report' }).first();
+  const firstReportLink = page.locator(`main a[href="/reports/${getLatestReportSlug()}"]`);
   await expect(firstReportLink).toBeVisible();
   await firstReportLink.click();
 
@@ -123,7 +131,7 @@ test('opening an article from a scrolled list starts at the title, clear of the 
   await page.setViewportSize({ width: 393, height: 852 });
   await page.goto('/reports');
 
-  const articleLink = page.getByRole('main').getByRole('listitem').nth(2).getByRole('heading', { level: 2 }).getByRole('link');
+  const articleLink = page.getByRole('main').getByRole('listitem').nth(8).getByRole('heading', { level: 2 }).getByRole('link');
   await articleLink.scrollIntoViewIfNeeded();
   const listScrollY = await page.evaluate(() => window.scrollY);
   expect(listScrollY).toBeGreaterThan(0);
@@ -190,7 +198,7 @@ test('/pro renders with checkout paused', async ({ page }) => {
 });
 
 test('checkout is paused: no page renders a Stripe link, a buy link or a price (D-19)', async ({ page, request }) => {
-  const paths = ['/', '/pro', '/reports', `/reports/${getLatestReportSlug()}`, `/reports/${getLatestDailySlug()}`];
+  const paths = ['/pro', '/reports', '/reports/archive', `/reports/${getLatestReportSlug()}`, `/reports/${getLatestDailySlug()}`];
 
   for (const pagePath of paths) {
     const response = await request.get(pagePath);
@@ -260,8 +268,8 @@ test('signing up asks the reader to check their inbox and sends where the visit 
 
   // Moving to another page of the site must not lose the source.
   await page.goto('/?utm_source=x');
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Reports' }).click();
-  await expect(page).toHaveURL(/\/reports$/);
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Pro' }).click();
+  await expect(page).toHaveURL(/\/pro$/);
 
   const footer = page.getByRole('contentinfo');
   await footer.getByLabel('Your email').fill('reader@example.com');

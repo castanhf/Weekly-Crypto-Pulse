@@ -76,7 +76,7 @@ export function Header(): JSX.Element {
           <BackToReports currentPathname={pathname} />
           <Link
             className="inline-flex min-h-11 items-center whitespace-nowrap text-[1.05rem] max-[359px]:text-[0.95rem] font-semibold tracking-tight text-paper sm:text-xl"
-            href="/"
+            href="/reports"
           >
             {siteConfig.name}
           </Link>

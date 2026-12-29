@@ -446,3 +446,19 @@ const finalOutput = {
 - Newsletter emails are a short summary with a link, not the full report.
 
 **Re-examine condition:** When the list nears the free plan's 1,000 contacts, or signups near its 100 emails per day.
+
+---
+
+## D-27 — Visitors land on the reports (r2.5.0)
+
+**Decision (operator, 2026-12-28):** The home page is removed. `/` redirects to `/reports`, which opens with a one-line introduction and the 20 latest reports. Older ones are at `/reports/archive`.
+
+**Rationale:** The reports are the product, and the home page put a sales pitch before them. Nielsen Norman Group recommends real, recent content on the first page and a short line that says what the site is. No study was found that proves a list raises readership, so this is a bet to measure.
+
+**Implementation constraints:**
+- The redirect is temporary (307), so it can be undone. Query parameters such as `utm_source` are kept.
+- `/reports` is the canonical address and carries the site title and description. `/` is not in the sitemap.
+- The first report must be visible without scrolling on a 393 × 852 screen.
+- The newsletter form sits after the third report.
+
+**Re-examine condition:** After four weeks of data: if fewer visitors open a report than before, reconsider the landing page. If it holds, make the redirect permanent (308).

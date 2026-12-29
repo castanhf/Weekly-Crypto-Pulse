@@ -81,20 +81,21 @@ const createPageMetadata = ({ title, description, path }: PageSeoInput): Metadat
   };
 };
 
-export const createHomeMetadata = (): Metadata => {
+/** `/reports` is the landing page, so it carries the site name and description. */
+export const createReportsMetadata = (): Metadata => {
   const base = createPageMetadata({
     title: siteConfig.name,
     description: 'Weekly and daily crypto market reports. Free to read. We cover what happened and what it means.',
-    path: '/'
+    path: '/reports'
   });
   return { ...base, title: { absolute: siteConfig.name } };
 };
 
 export const createReportsArchiveMetadata = (): Metadata =>
   createPageMetadata({
-    title: 'Reports archive',
+    title: 'All reports',
     description: 'Every Crypto Pulse report, free to read, newest first.',
-    path: '/reports'
+    path: '/reports/archive'
   });
 
 export const createMethodologyMetadata = (): Metadata =>
@@ -181,6 +182,6 @@ export const createDailyMetadata = (daily: DailyArtifact): Metadata => {
   };
 };
 
-export const getDiscoverableRoutes = (): ReadonlyArray<string> => ['/', '/reports', '/pro', '/methodology', '/disclaimer', '/privacy', '/terms', '/contact'];
+export const getDiscoverableRoutes = (): ReadonlyArray<string> => ['/reports', '/reports/archive', '/pro', '/methodology', '/disclaimer', '/privacy', '/terms', '/contact'];
 
 export const getSiteOrigin = (): string => getSiteUrl();

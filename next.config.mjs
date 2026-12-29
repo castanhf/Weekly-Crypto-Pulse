@@ -4,6 +4,10 @@ const withAnalyzer = withBundleAnalyzer({ enabled: process.env['ANALYZE'] === 't
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Visitors land on the reports (D-27). Temporary, so browsers and search engines do not make it permanent.
+  async redirects() {
+    return [{ source: '/', destination: '/reports', permanent: false }];
+  },
   async headers() {
     return [
       {
