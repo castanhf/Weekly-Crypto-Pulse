@@ -33,7 +33,7 @@ const formatWeekEndDate = (dailies: ReadonlyArray<DailyArtifact>): string => {
   return new Date(last.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 };
 
-const renderSundayDigestHtml = (dailies: ReadonlyArray<DailyArtifact>, framing: string): string => {
+const renderSundayDigestHtml = (dailies: ReadonlyArray<DailyArtifact>, framing: string, unsubscribeUrl?: string): string => {
   const entriesHtml = dailies.map(renderDailyEntryHtml).join('\n');
   const preheader = escapeHtml(framing.slice(0, 140));
 
@@ -63,7 +63,7 @@ Want to get these daily, not Sunday?
 <footer style="border-top:1px solid rgba(255,255,255,0.1);margin-top:32px;padding-top:16px">
 <p style="font-size:12px;color:${MUTED};margin:0">
 <a href="${SITE_URL}/reports" style="color:${MUTED}">Browse all reports</a> ·
-This digest is informational only and is not investment advice.
+${unsubscribeUrl ? `<a href="${unsubscribeUrl}" style="color:${MUTED}">Unsubscribe or choose what you get</a> ·\n` : ''}This digest is informational only and is not investment advice.
 </p>
 </footer>
 </main>
@@ -71,7 +71,7 @@ This digest is informational only and is not investment advice.
 </html>`;
 };
 
-const renderSundayDigestPlaintext = (dailies: ReadonlyArray<DailyArtifact>, framing: string): string => {
+const renderSundayDigestPlaintext = (dailies: ReadonlyArray<DailyArtifact>, framing: string, unsubscribeUrl?: string): string => {
   const entries = dailies.map(renderDailyEntryPlaintext).join('\n\n');
 
   return `${SITE_NAME} — Week in dailies
@@ -83,7 +83,7 @@ ${entries}
 Want to get these daily, not Sunday? Opt in from the homepage: ${SITE_URL}
 
 ---
-Browse all reports: ${SITE_URL}/reports
+Browse all reports: ${SITE_URL}/reports${unsubscribeUrl ? `\nUnsubscribe or choose what you get: ${unsubscribeUrl}` : ''}
 This digest is informational only and is not investment advice.`;
 };
 
@@ -95,17 +95,19 @@ export type SundayDigestComposition = {
 
 export const composeSundayDigest = ({
   weekDailies,
-  framing
+  framing,
+  unsubscribeUrl
 }: {
   weekDailies: ReadonlyArray<DailyArtifact>;
   framing: string;
+  unsubscribeUrl?: string;
 }): SundayDigestComposition => {
   const formattedDate = formatWeekEndDate(weekDailies);
   const subject = `${SITE_NAME} — Week in dailies${formattedDate ? ` (${formattedDate})` : ''}`;
 
   return {
     subject,
-    htmlBody: renderSundayDigestHtml(weekDailies, framing),
-    plaintextBody: renderSundayDigestPlaintext(weekDailies, framing)
+    htmlBody: renderSundayDigestHtml(weekDailies, framing, unsubscribeUrl),
+    plaintextBody: renderSundayDigestPlaintext(weekDailies, framing, unsubscribeUrl)
   };
 };

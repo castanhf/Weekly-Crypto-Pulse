@@ -3,6 +3,7 @@
  *
  * Loads the past week's daily artifacts (Mon–Sat), calls the LLM to produce a framing
  * paragraph, composes the Sunday digest email, and sends it to all subscribers via EmailSender.
+ * Does nothing unless SUNDAY_DIGEST_ENABLED=true (D-10).
  *
  * Run by the daily-pipeline.yml workflow on Sundays after the daily artifact is committed.
  * Also callable locally: npm run run:sunday-digest
@@ -14,7 +15,7 @@ dotenv.config({ path: '.env' });
 
 import { loadAllArtifacts } from '../lib/reports/artifact-repository';
 import { callLlm } from '../lib/llm/client';
-import { createEmailSender } from '../lib/email/email-sender-factory';
+import { ResendEmailSender } from '../lib/email/resend-email-sender';
 import type { DailyArtifact as RawDailyArtifact } from '../domain/daily';
 
 // ---------------------------------------------------------------------------
@@ -104,6 +105,11 @@ const generateFramingParagraph = async (dailies: ReadonlyArray<RawDailyArtifact>
 const main = async (): Promise<void> => {
   console.log('\n=== Sunday Digest Pipeline ===\n');
 
+  if (process.env.SUNDAY_DIGEST_ENABLED !== 'true') {
+    console.log('[sunday-digest] The digest is off (D-10). Nothing generated or sent.');
+    return;
+  }
+
   const weekDailies = getPastWeekDailies();
 
   if (weekDailies.length === 0) {
@@ -116,8 +122,8 @@ const main = async (): Promise<void> => {
   const framing = await generateFramingParagraph(weekDailies);
   console.log(`[sunday-digest] Framing paragraph generated (${framing.split(/\s+/).length} words).`);
 
-  const emailSender = createEmailSender();
-  await emailSender.sendSundayDigest(weekDailies, framing);
+  const { outcome } = await new ResendEmailSender().sendSundayDigest(weekDailies, framing);
+  console.log(`[sunday-digest] ${outcome}`);
 
   console.log('\n=== Sunday Digest Pipeline — COMPLETE ===\n');
 };

@@ -127,9 +127,9 @@ Clean up draft-phase files: delete `data/daily-drafts/draft-{targetDate}.json`, 
 
 ---
 
-**Step 5 — Email push (Beehiiv integration — R2.1):**
+**Step 5 — Email:**
 
-*This step is defined here for completeness but is not yet implemented. When Beehiiv integration ships in R2.1, this step will call the Beehiiv API to send the daily digest email. Until then, skip this step and note it in the pipeline summary.*
+Do not send email. The GitHub Actions workflows do it with `npm run send:newsletter` after the artifact is committed and its page is online (D-21).
 
 ---
 
