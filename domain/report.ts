@@ -53,6 +53,13 @@ export type PlainspokenOpening = Readonly<{
   body: string;
 }>;
 
+/** Short copy for the weekly email. Limits: lib/reports/email-teaser.ts. */
+export type EmailTeaser = Readonly<{
+  subject: string;
+  hook: string;
+  alsoInside: ReadonlyArray<Readonly<{ lead: string; detail: string }>>;
+}>;
+
 export type { CapitalFlows } from './market-data';
 
 export type Report = Readonly<{
@@ -68,6 +75,8 @@ export type Report = Readonly<{
   capitalFlows?: CapitalFlows;
   /** Weekly v1.3 additive field. Adaptive labels based on market regime (all-positive/all-negative/mixed). */
   sectionLabels?: Readonly<{ winners: string; losers: string }>;
+  /** Weekly v1.4 additive field. Absent on older artifacts, or when the model's copy broke the limits. */
+  emailTeaser?: EmailTeaser;
 }>;
 
 export type ReportArtifact = Readonly<{

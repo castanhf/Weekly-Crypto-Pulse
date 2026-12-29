@@ -48,7 +48,7 @@ This file records architectural and operational decisions that shaped the projec
 
 | Artifact type | Current version | Notes |
 |---|---|---|
-| Weekly report | `weekly@1.3` | Introduced in WCP-153. Adds optional `sectionLabels` field. `weekly@1.2` = capitalFlows (WCP-123). `weekly@1.1` = plainspokenOpening. `weekly@1.0` = legacy. |
+| Weekly report | `weekly@1.4` | Introduced in WCP-262. Adds optional `emailTeaser` field, so the weekly email can be short. `weekly@1.3` = sectionLabels (WCP-153). `weekly@1.2` = capitalFlows (WCP-123). `weekly@1.1` = plainspokenOpening. `weekly@1.0` = legacy. |
 | Daily report | `daily@1.2` | Introduced in WCP-153. Top-N winners/losers (N=1); `MoverEntry` gains `priceUsd`+`priceChange24hUsd`; `whatMoved` gains `sectionLabels`. `daily@1.1` = weeklyFooter (WCP-132). `daily@1.0` = initial (WCP-102). |
 
 **Bump rules:** Minor bumps for additive optional fields. Major bumps for breaking structural changes. A major bump requires a migration plan (new validator branch + documentation update here).

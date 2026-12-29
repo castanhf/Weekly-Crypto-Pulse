@@ -1,4 +1,4 @@
-import { WEEKLY_SCHEMA_V1_0, WEEKLY_SCHEMA_V1_1, WEEKLY_SCHEMA_V1_2, WEEKLY_SCHEMA_V1_3, type SchemaVersion } from '../../domain/schema-version';
+import { WEEKLY_SCHEMA_V1_0, WEEKLY_SCHEMA_V1_1, WEEKLY_SCHEMA_V1_2, WEEKLY_SCHEMA_V1_3, WEEKLY_SCHEMA_V1_4, type SchemaVersion } from '../../domain/schema-version';
 import type { CapitalFlows, ChainTvlEntry, NotableTvlMovement } from '../../domain/market-data';
 import {
   type MarketSnapshot,
@@ -12,6 +12,7 @@ import {
   type ReportSignals,
   type WatchlistLevel
 } from '../../domain/report';
+import { parseEmailTeaser } from './email-teaser';
 import { assertArray, assertNumber, assertRecord, assertString, assertStringArray } from './json-assertions';
 
 const VALID_REGIMES: ReadonlySet<Regime> = new Set(['risk-on', 'risk-off', 'range-bound', 'transition']);
@@ -22,7 +23,8 @@ const SUPPORTED_SCHEMA_VERSIONS: ReadonlySet<string> = new Set([
   WEEKLY_SCHEMA_V1_0,
   WEEKLY_SCHEMA_V1_1,
   WEEKLY_SCHEMA_V1_2,
-  WEEKLY_SCHEMA_V1_3
+  WEEKLY_SCHEMA_V1_3,
+  WEEKLY_SCHEMA_V1_4
 ]);
 
 const parseMetadata = (value: unknown): ReportMetadata => {
@@ -193,7 +195,8 @@ const parseReportShape = (rawReport: unknown): Report => {
     signals: parseSignals(report.signals),
     plainspokenOpening: parsePlainspokenOpening(report.plainspokenOpening),
     ...(report.capitalFlows !== undefined ? { capitalFlows: parseCapitalFlows(report.capitalFlows) } : {}),
-    ...(report.sectionLabels !== undefined ? { sectionLabels: parseSectionLabels(report.sectionLabels) } : {})
+    ...(report.sectionLabels !== undefined ? { sectionLabels: parseSectionLabels(report.sectionLabels) } : {}),
+    ...(report.emailTeaser !== undefined ? { emailTeaser: parseEmailTeaser(report.emailTeaser) } : {})
   };
 };
 

@@ -1,4 +1,5 @@
-import { DAILY_SCHEMA_V1_0, DAILY_SCHEMA_V1_1, DAILY_SCHEMA_V1_2, WEEKLY_SCHEMA_V1_0, WEEKLY_SCHEMA_V1_1, WEEKLY_SCHEMA_V1_2, WEEKLY_SCHEMA_V1_3, isValidSchemaVersion } from '../../domain/schema-version';
+import { DAILY_SCHEMA_V1_0, DAILY_SCHEMA_V1_1, DAILY_SCHEMA_V1_2, WEEKLY_SCHEMA_V1_0, WEEKLY_SCHEMA_V1_1, WEEKLY_SCHEMA_V1_2, WEEKLY_SCHEMA_V1_3, WEEKLY_SCHEMA_V1_4, isValidSchemaVersion } from '../../domain/schema-version';
+import { parseEmailTeaser } from './email-teaser';
 import { assertArray, assertNumber, assertRecord, assertString, assertStringArray } from './json-assertions';
 import type { JsonRecord } from './json-assertions';
 
@@ -129,6 +130,19 @@ export const validateWeeklyV1_3 = (artifact: JsonRecord, fileName: string): void
     }
   } catch (error) {
     throw new Error(`${fileName} (weekly@1.3): ${error instanceof Error ? error.message : String(error)}`);
+  }
+};
+
+export const validateWeeklyV1_4 = (artifact: JsonRecord, fileName: string): void => {
+  validateWeeklyV1_3(artifact, fileName);
+
+  const { emailTeaser } = artifact.report as JsonRecord;
+  if (emailTeaser === undefined) return;
+
+  try {
+    parseEmailTeaser(emailTeaser);
+  } catch (error) {
+    throw new Error(`${fileName} (weekly@1.4): ${error instanceof Error ? error.message : String(error)}`);
   }
 };
 
@@ -392,6 +406,11 @@ export const validateArtifact = (rawArtifact: string, fileName: string): void =>
 
   if (raw === WEEKLY_SCHEMA_V1_3) {
     validateWeeklyV1_3(artifact, fileName);
+    return;
+  }
+
+  if (raw === WEEKLY_SCHEMA_V1_4) {
+    validateWeeklyV1_4(artifact, fileName);
     return;
   }
 

@@ -26,6 +26,8 @@ import { parseAndValidateLlmJson } from '../lib/llm/json-validation';
 import { wrapNewsItemsForPrompt } from '../lib/llm/prompt-helpers';
 import { getCached } from '../lib/cache/file-cache';
 import { isExcludedFromMovers, isStablecoin, isWrappedOrDerivative } from '../lib/markets/asset-categories';
+import type { EmailTeaser } from '../domain/report';
+import { parseEmailTeaser } from '../lib/reports/email-teaser';
 import { computeMovers } from '../lib/markets/winners-losers';
 import type { SectionLabels } from '../lib/markets/winners-losers';
 import { detectNotableTvlMovements, fetchTopChainsTvl } from '../lib/markets/defi-llama';
@@ -110,6 +112,7 @@ type RawReportInput = {
   };
   capitalFlows?: CapitalFlows;
   sectionLabels?: SectionLabels;
+  emailTeaser?: EmailTeaser;
 };
 
 // ---------------------------------------------------------------------------
@@ -304,6 +307,13 @@ SCHEMA (all fields required):
   "plainspokenOpening": {
     "headline": "<plainspoken headline, different voice than the main headline — specific story, no forbidden patterns>",
     "body": "<200–300 word plainspoken summary of the week in plain English — see PLAINSPOKEN RULES below>"
+  },
+  "emailTeaser": {
+    "subject": "<email subject, at most 50 characters>",
+    "hook": "<1–2 short sentences, at most 110 characters in total>",
+    "alsoInside": [
+      { "lead": "<at most 35 characters, ends with a period>", "detail": "<at most 60 characters, ends with a period>" }
+    ]
   }
 }
 
@@ -322,7 +332,14 @@ PLAINSPOKEN RULES (apply only to plainspokenOpening):
 - Headline forbidden patterns: "mixed results", "modest gains/losses", "slight/minor movement", "crypto market sees/shows X". These describe nothing.
 - Good plainspoken headline: "Bitcoin holds $90k for a third week as stablecoin rules edge closer." Bad: "Crypto market sees mixed results." (NEVER produce this)
 - Body: 200–300 words. Tell the week's story in plain English. What happened, what drove it, what does it mean for next week. Weave in key data points naturally. Do not pad.
-- The plainspokenOpening.headline must be DIFFERENT from the main headline — same event, different angle or voice.`;
+- The plainspokenOpening.headline must be DIFFERENT from the main headline — same event, different angle or voice.
+
+EMAIL TEASER RULES (apply only to emailTeaser, the short email that links to the report):
+- Same voice and forbidden phrases as the PLAINSPOKEN RULES. Count characters: longer copy is discarded.
+- subject: the single most striking fact of the week, with its number or name. Do not write "Weekly Crypto Pulse", emojis or all caps.
+- hook: add what the subject leaves out, so the reader wants the explanation. Do not repeat the subject.
+- alsoInside: EXACTLY 3 items, each about a different topic, none repeating the subject. lead states the fact, detail says what the report explains about it.
+- Every number must match the report. Only tease what movers, sections or plainspokenOpening really explain. Never tease anything found only in signals, which readers of the free report do not see.`;
 
 const buildUserPrompt = (
   publishedAt: string,
@@ -397,6 +414,16 @@ const validateReportInput = (input: unknown): RawReportInput => {
   return typed;
 };
 
+/** Bad email copy must never stop the report: the email then falls back to the headline and summary. */
+const parseTeaserOrSkip = (value: unknown): EmailTeaser | undefined => {
+  try {
+    return parseEmailTeaser(value);
+  } catch (error) {
+    console.warn(`  Email teaser skipped: ${error instanceof Error ? error.message : String(error)}`);
+    return undefined;
+  }
+};
+
 // ---------------------------------------------------------------------------
 // Main (exported for testing)
 // ---------------------------------------------------------------------------
@@ -467,11 +494,14 @@ export const generateReportInput = async (publishedAt: string): Promise<void> =>
     marketCapUsd: 0
   }));
   const { sectionLabels } = computeMovers(moverCandidates, 'weekly');
+  const { emailTeaser: rawTeaser, ...reportWithoutTeaser } = reportInput;
+  const emailTeaser = parseTeaserOrSkip(rawTeaser);
   const finalOutput: RawReportInput = {
-    ...reportInput,
+    ...reportWithoutTeaser,
     snapshot: { ...reportInput.snapshot, totalMarketCapUsd: marketData.totalMarketCapUsd },
     capitalFlows,
-    sectionLabels
+    sectionLabels,
+    ...(emailTeaser ? { emailTeaser } : {})
   };
 
   // 7. Write output

@@ -7,11 +7,12 @@ import path from 'node:path';
 
 import { createEmailSender } from '../lib/email/email-sender-factory';
 
-import { WEEKLY_SCHEMA_V1_3 } from '../domain/schema-version';
+import { WEEKLY_SCHEMA_V1_4 } from '../domain/schema-version';
 import {
   type CapitalFlows,
   type MarketSnapshot,
   type Mover,
+  type EmailTeaser,
   type PlainspokenOpening,
   type Regime,
   type ReportArtifact,
@@ -26,6 +27,7 @@ import {
   assertString,
   assertStringArray
 } from '../lib/reports/json-assertions';
+import { parseEmailTeaser } from '../lib/reports/email-teaser';
 
 type LocalReportWeekInput = Readonly<{
   publishedAt: string;
@@ -46,6 +48,7 @@ type LocalReportInput = Readonly<{
   plainspokenOpening?: PlainspokenOpening;
   capitalFlows?: CapitalFlows;
   sectionLabels?: Readonly<{ winners: string; losers: string }>;
+  emailTeaser?: EmailTeaser;
 }>;
 
 const VALID_REGIMES: ReadonlySet<Regime> = new Set(['risk-on', 'risk-off', 'range-bound', 'transition']);
@@ -258,7 +261,8 @@ const parseInput = (rawInput: string): LocalReportInput => {
     signals: parseSignals(root.signals),
     plainspokenOpening: parsePlainspokenOpening(root.plainspokenOpening),
     capitalFlows: parseCapitalFlows(root.capitalFlows),
-    sectionLabels: parseSectionLabels(root.sectionLabels)
+    sectionLabels: parseSectionLabels(root.sectionLabels),
+    ...(root.emailTeaser !== undefined ? { emailTeaser: parseEmailTeaser(root.emailTeaser) } : {})
   };
 };
 
@@ -279,7 +283,7 @@ const buildArtifact = (input: LocalReportInput): ReportArtifact => {
   const slug = toSlug(publishedAt, input.headline);
 
   return {
-    schemaVersion: WEEKLY_SCHEMA_V1_3,
+    schemaVersion: WEEKLY_SCHEMA_V1_4,
     generatedAt: buildGeneratedAt(publishedAt),
     report: {
       metadata: {
@@ -297,7 +301,8 @@ const buildArtifact = (input: LocalReportInput): ReportArtifact => {
       signals: input.signals,
       ...(input.plainspokenOpening !== undefined ? { plainspokenOpening: input.plainspokenOpening } : {}),
       ...(input.capitalFlows !== undefined ? { capitalFlows: input.capitalFlows } : {}),
-      ...(input.sectionLabels !== undefined ? { sectionLabels: input.sectionLabels } : {})
+      ...(input.sectionLabels !== undefined ? { sectionLabels: input.sectionLabels } : {}),
+      ...(input.emailTeaser !== undefined ? { emailTeaser: input.emailTeaser } : {})
     }
   };
 };
