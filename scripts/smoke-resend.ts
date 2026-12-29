@@ -27,6 +27,17 @@ const FROM = 'Crypto Pulse <hello@weekly-crypto-pulse.com>';
 const STATUS_CHECKS = 12;
 const STATUS_INTERVAL_MS = 5_000;
 
+// Temporary: no published report has a teaser yet. Removed after the first live test.
+const SAMPLE_TEASER = {
+  subject: 'Coinbase lost $86 million on Christmas Day',
+  hook: 'Bitcoin still ended the week higher. So why is the market this scared?',
+  alsoInside: [
+    { lead: 'Zcash jumped 19%.', detail: 'What sent it up on Christmas Eve.' },
+    { lead: 'A first for Bitcoin mining.', detail: 'It got easier over a full year.' },
+    { lead: 'Into 2027.', detail: 'The price level to watch.' }
+  ]
+};
+
 const pass = (label: string): void => console.log(`✓ ${label}`);
 
 const run = async (): Promise<void> => {
@@ -56,7 +67,7 @@ const run = async (): Promise<void> => {
   }
   pass('Test contact ready');
 
-  const { subject, htmlBody, plaintextBody } = composeWeeklyEmail(report, { unsubscribeUrl: RESEND_UNSUBSCRIBE_PLACEHOLDER });
+  const { subject, htmlBody, plaintextBody } = composeWeeklyEmail({ emailTeaser: SAMPLE_TEASER, ...report }, { unsubscribeUrl: RESEND_UNSUBSCRIBE_PLACEHOLDER });
   const broadcast = {
     name: `live-test-${new Date().toISOString().slice(0, 10)}`,
     segmentId,
