@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { createSignupToken } from '../lib/signup/signup-token';
+
 const reportsDirectory = path.join(process.cwd(), 'data/reports');
 const dailiesDirectory = path.join(process.cwd(), 'data/dailies');
 
@@ -245,4 +247,50 @@ test('invalid report slug returns 404 content', async ({ page }) => {
 
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1, name: 'Report not found' })).toBeVisible();
+});
+
+test('signing up asks the reader to check their inbox and sends where the visit came from', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  let status = 429;
+  let sent: unknown;
+  await page.route('**/api/subscribe', async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status, json: {} });
+  });
+
+  // Moving to another page of the site must not lose the source.
+  await page.goto('/?utm_source=x');
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Reports' }).click();
+  await expect(page).toHaveURL(/\/reports$/);
+
+  const footer = page.getByRole('contentinfo');
+  await footer.getByLabel('Your email').fill('reader@example.com');
+  await footer.getByRole('button', { name: 'Get the free report' }).click();
+  await expect(footer.getByRole('alert')).toHaveText(/wait 10 minutes/i);
+
+  status = 200;
+  await footer.getByLabel('Also send me the daily report').check();
+  await footer.getByRole('button', { name: 'Get the free report' }).click();
+  await expect(footer.getByRole('heading', { name: 'One more step: check your inbox' })).toBeFocused();
+  await expect(footer.getByText('reader@example.com')).toBeVisible();
+  expect(sent).toEqual({ email: 'reader@example.com', daily: true, topicRef: '', source: 'x' });
+});
+
+test('a confirmation link asks for one more tap, and an invalid one offers a new link', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+
+  const token = createSignupToken({ email: 'reader@example.com', daily: false, source: 'direct' });
+  await page.goto(`/subscribe/confirm?token=${token}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Ready to confirm?' })).toBeVisible();
+  await expect(page.getByText('reader@example.com')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Yes, sign me up' })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+
+  await page.goto('/subscribe/confirm?token=forged');
+  await expect(page.getByRole('heading', { level: 1, name: 'This link has expired.' })).toBeVisible();
+  await expect(page.getByLabel('Your email')).toHaveCount(1);
+
+  await page.goto('/subscribe/confirmed');
+  await expect(page.getByRole('heading', { level: 1, name: 'You are in.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read it now' })).toHaveAttribute('href', `/reports/${getLatestReportSlug()}`);
 });

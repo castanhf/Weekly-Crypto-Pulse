@@ -196,15 +196,8 @@ export default function HomePage(): JSX.Element {
         title="How each tier is meant to be used"
       />
 
-      <PageSection aria-labelledby="newsletter-heading">
-        <SurfaceCard className="space-y-5">
-          <h2 className="text-xl font-semibold tracking-tight" id="newsletter-heading">
-            Get Crypto Pulse in your inbox
-          </h2>
-          <p className="text-base leading-8 text-muted">
-            Weekly anchor reports on Mondays. Sunday digest of the week&apos;s daily coverage. Opt in for daily emails if you
-            want them — most readers don&apos;t.
-          </p>
+      <PageSection>
+        <SurfaceCard>
           <NewsletterSignup />
         </SurfaceCard>
       </PageSection>

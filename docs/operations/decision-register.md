@@ -8,7 +8,7 @@ This file records architectural and operational decisions that shaped the projec
 
 **Decision:** Minimal env vars; justified additions only.
 
-**Current set (7 live, excluding auto-injected GITHUB_TOKEN and dev-only ENABLE_FULFILLMENT_ASSIST and NEXT_PUBLIC_ANALYTICS_ENABLED):**
+**Current set (9 live, excluding auto-injected GITHUB_TOKEN and dev-only ENABLE_FULFILLMENT_ASSIST and NEXT_PUBLIC_ANALYTICS_ENABLED):**
 
 | Variable | Purpose | When added |
 |---|---|---|
@@ -17,6 +17,8 @@ This file records architectural and operational decisions that shaped the projec
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata and share links | R1 |
 | `NEXT_PUBLIC_X_HANDLE` | Optional X/Twitter handle for Open Graph metadata | R1 |
 | `ANTHROPIC_API_KEY` | Anthropic API key. Required by both pipelines: Anthropic is the only LLM provider (D-16) | R2.0 (WCP-105), swapped R2.1 (WCP-132) |
+| `RESEND_API_KEY` | Resend API key: signup confirmation, subscriber list and newsletter sends (D-21). Separate keys in Vercel and GitHub Actions | r2.5.0 (WCP-249) |
+| `SIGNUP_TOKEN_SECRET` | Encrypts newsletter confirmation links, so no database is needed. Vercel only | r2.5.0 (WCP-250) |
 | `BEEHIIV_API_KEY` | Beehiiv API key for email list management and broadcast sends | R2.1 (WCP-136) |
 | `BEEHIIV_PUBLICATION_ID` | Beehiiv publication ID scoping all API calls to the Crypto Pulse publication | R2.1 (WCP-136) |
 
@@ -153,6 +155,8 @@ Retry/backoff policy unchanged: 60s/180s/540s exponential backoff on retryable e
 ---
 
 ## D-05 — Email distribution deferred (Option B1 minimal abstraction) (R2.1.1)
+
+> Updated by D-21 (r2.5.0): Resend replaces Beehiiv.
 
 **Decision (WCP-150):** Email distribution is disabled via `BEEHIIV_BROADCAST_ENABLED=false`. Pipeline orchestrators are decoupled from any specific ESP via the `EmailSender` interface in `lib/email/email-sender.ts`. Beehiiv-specific code is preserved at `lib/email/beehiiv-email-sender.ts` for future reuse.
 
@@ -423,3 +427,22 @@ const finalOutput = {
 **Re-examine condition:** When the Dependabot npm updater works again or another updater (such as Renovate) raises security PRs reliably, or if the weekly run is too noisy.
 
 **Update (2026-12-23):** The npm updater is opening PRs again (#345, #346). The weekly audit stays: a PR that is raised but not merged is how HF-001 happened.
+
+---
+
+## D-21 — Resend replaces Beehiiv (r2.5.0, updates D-05)
+
+**Decision (operator, 2026-12-28):** Resend handles newsletter signup, confirmation and sends. Beehiiv is removed. There was no list to migrate.
+
+**Rationale:** Beehiiv allows sending through its API only on the Enterprise tier (D-05). Resend allows it on the free plan, and a live test delivered a real broadcast (WCP-249).
+
+**Implementation constraints:**
+- **Double opt-in.** The form only sends a confirmation email. The address joins the list after the person opens the link and presses a button. Opening the link is not enough, because mail scanners open links by themselves.
+- **No database.** The confirmation link carries the signup, encrypted with `SIGNUP_TOKEN_SECRET`, and works for 48 hours. No address is readable in a URL.
+- The form gives the same answer whether or not the address is already on the list.
+- **Abuse limits:** a per-IP rate limit in the Vercel Firewall on `POST /api/subscribe`, a hidden field that only bots fill in, and at most one confirmation email per address and choice every 24 hours.
+- One Resend segment, `Newsletter`, holds every subscriber. The `Daily email` topic is opt-in; the weekly report goes to everybody in the segment.
+- `signup_source` records where the visit came from: `utm_source`, else the referring site, else `direct`. It is read from the page and never stored in the browser.
+- Newsletter emails are a short summary with a link, not the full report.
+
+**Re-examine condition:** When the list nears the free plan's 1,000 contacts, or signups near its 100 emails per day.

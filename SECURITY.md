@@ -19,14 +19,13 @@ You will receive an initial response within 48 hours. A fix and disclosure timel
 - The deployed website and its API routes (Vercel deployment)
 - GitHub Actions workflows — secrets handling, supply chain risks
 - Pipeline scripts and their handling of env vars and credentials
-- Email distribution via Beehiiv — subscriber data handling, API key exposure
+- Newsletter signup and email distribution via Resend — subscriber data handling, API key exposure
 - Configuration handling — env vars, `.env` files committed to history
 
 ## What's out of scope
 
 - Vulnerabilities in upstream dependencies — report those to the upstream project directly
 - Issues that require physical access to the operator's machine
-- Brute force or rate-limiting issues on the subscription form (Beehiiv handles rate limiting)
 - Phishing attempts unrelated to this product
 
 ## Disclosure

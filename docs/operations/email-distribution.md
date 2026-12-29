@@ -1,5 +1,7 @@
 # Email Distribution
 
+> Signup already uses Resend (D-21). The sections below describe the pipeline sender, which still targets Beehiiv until it is moved to Resend.
+
 ## Current State
 
 Email distribution is **deferred** as of R2.1.1.

@@ -125,7 +125,7 @@ Security headers are applied via `next.config.mjs` to all routes (`/(.*)`):
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Limits referrer leakage on cross-origin requests |
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), interest-cohort=()` | Disables browser features not used by the site |
 
-**CSP notes:** `'unsafe-inline'` and `'unsafe-eval'` in `script-src` are required by Next.js hydration. `'unsafe-inline'` in `style-src` is required by Tailwind. These are known limitations of Next.js + strict CSP and are not avoidable without nonce-based CSP (a more complex setup not warranted for this architecture). The `connect-src` and `frame-src` directives pre-allowlist Beehiiv (R2.1) and Stripe (active) to avoid revisiting headers at each feature addition.
+**CSP notes:** `'unsafe-inline'` and `'unsafe-eval'` in `script-src` are required by Next.js hydration. `'unsafe-inline'` in `style-src` is required by Tailwind. These are known limitations of Next.js + strict CSP and are not avoidable without nonce-based CSP (a more complex setup not warranted for this architecture). `frame-src` and `form-action` allow Stripe. Newsletter requests go to our own API routes, so no email provider is listed.
 
 ---
 
@@ -148,6 +148,16 @@ Both researcher pipelines include layered prompt-injection defenses:
 
 The following files contain hardcoded asset classification data that requires periodic review to remain accurate:
 - `lib/markets/asset-categories.ts` — `STABLECOIN_SYMBOLS` and `WRAPPED_DERIVATIVE_SYMBOLS` sets. Review quarterly (next review: 2026-08-07) to add newly launched stablecoins or wrapped tokens that appear in the top-50.
+
+---
+
+## Newsletter signup
+
+`POST /api/subscribe` is public and sends email, so it is the endpoint most open to abuse. Design and limits: D-21.
+
+- The per-IP limit is a rule in the Vercel Firewall, not in code. The free plan includes one such rule per project. If it is removed, only the hidden field and the 24-hour limit per address remain.
+- Confirmation links are encrypted and authenticated (AES-256-GCM). A changed, expired or invented link is rejected. Rotating `SIGNUP_TOKEN_SECRET` breaks links already sent and nothing else.
+- Logs record the error message from Resend, never the address or the link.
 
 ---
 

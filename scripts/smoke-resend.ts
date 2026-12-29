@@ -14,6 +14,7 @@ dotenv.config({ path: '.env' });
 
 import { composeWeeklyEmail } from '../lib/email/compose-weekly-email';
 import {
+  DAILY_TOPIC,
   RESEND_UNSUBSCRIBE_PLACEHOLDER,
   ensureContact,
   ensureSegment,
@@ -22,8 +23,8 @@ import {
   sendBroadcastOnce
 } from '../lib/email/resend';
 import { getLatestReport } from '../lib/reports/report-repository';
+import { EMAIL_FROM } from '../lib/site';
 
-const FROM = 'Crypto Pulse <hello@weekly-crypto-pulse.com>';
 const STATUS_CHECKS = 12;
 const STATUS_INTERVAL_MS = 5_000;
 
@@ -43,11 +44,7 @@ const run = async (): Promise<void> => {
   const segmentId = await ensureSegment('Test');
   pass('API key can manage contacts; test segment ready');
 
-  const topicId = await ensureTopic({
-    name: 'Daily email',
-    description: 'The short daily briefing. The weekly report is sent either way.',
-    defaultSubscription: 'opt_out'
-  });
+  const topicId = await ensureTopic(DAILY_TOPIC);
   pass('Topic for the daily email ready');
 
   const contact = await ensureContact(testEmail, segmentId, [topicId]);
@@ -61,7 +58,7 @@ const run = async (): Promise<void> => {
     name: `live-test-${new Date().toISOString().slice(0, 10)}`,
     segmentId,
     topicId,
-    from: FROM,
+    from: EMAIL_FROM,
     subject: `[Test] ${subject}`,
     html: htmlBody,
     text: plaintextBody
