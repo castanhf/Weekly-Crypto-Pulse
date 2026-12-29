@@ -4,6 +4,8 @@ const RESEND_BASE = 'https://api.resend.com';
 const PAGE_SIZE = 100;
 const RATE_LIMIT_RETRIES = 3;
 const DEFAULT_RETRY_SECONDS = 1;
+// A longer wait means a spent quota, not a burst, and somebody may be waiting for the page.
+const MAX_RETRY_SECONDS = 5;
 
 export const RESEND_UNSUBSCRIBE_PLACEHOLDER = '{{{RESEND_UNSUBSCRIBE_URL}}}';
 
@@ -32,6 +34,28 @@ export type TopicInput = Readonly<{
   defaultSubscription: 'opt_in' | 'opt_out';
 }>;
 
+/** Everybody in the newsletter gets the weekly report. The daily one goes only to people who chose it. */
+export const DAILY_TOPIC: TopicInput = {
+  name: 'Daily email',
+  description: 'The short daily briefing. The weekly report is sent either way.',
+  defaultSubscription: 'opt_out'
+};
+
+export const NEWSLETTER_SEGMENT = 'Newsletter';
+const SOURCE_PROPERTY = 'signup_source';
+
+export type EmailInput = Readonly<{
+  to: string;
+  from: string;
+  subject: string;
+  html: string;
+  text: string;
+  /** A second email with the same key within 24 hours is not sent. */
+  idempotencyKey: string;
+}>;
+
+export type SubscriberInput = Readonly<{ email: string; daily: boolean; source: string }>;
+
 export type BroadcastInput = Readonly<{
   /** Identifies the send: a name is only ever sent once. */
   name: string;
@@ -57,7 +81,12 @@ const readErrorMessage = async (response: Response): Promise<string> => {
   }
 };
 
-const request = async <T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown): Promise<T> => {
+const request = async <T>(
+  method: 'GET' | 'POST' | 'PATCH',
+  path: string,
+  body?: unknown,
+  extraHeaders: Readonly<Record<string, string>> = {}
+): Promise<T> => {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     throw new ResendError('RESEND_API_KEY must be set.', 0);
@@ -66,7 +95,7 @@ const request = async <T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?:
   for (let attempt = 0; ; attempt++) {
     const response = await fetch(`${RESEND_BASE}${path}`, {
       method,
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', ...extraHeaders },
       ...(body === undefined ? {} : { body: JSON.stringify(body) })
     });
 
@@ -75,8 +104,9 @@ const request = async <T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?:
     }
 
     // A rate-limited request was not processed, so repeating it is safe. Nothing else is retried here.
-    if (response.status === 429 && attempt < RATE_LIMIT_RETRIES) {
-      await sleep((Number(response.headers.get('retry-after')) || DEFAULT_RETRY_SECONDS) * 1000);
+    const retrySeconds = Number(response.headers.get('retry-after')) || DEFAULT_RETRY_SECONDS;
+    if (response.status === 429 && attempt < RATE_LIMIT_RETRIES && retrySeconds <= MAX_RETRY_SECONDS) {
+      await sleep(retrySeconds * 1000);
       continue;
     }
 
@@ -136,6 +166,53 @@ export const ensureContact = async (email: string, segmentId: string, topicIds: 
   }
 
   return contact;
+};
+
+const ensureContactProperty = async (key: string): Promise<void> => {
+  const { data } = await request<ListPage<{ id: string; key: string }>>('GET', `/contact-properties?limit=${PAGE_SIZE}`);
+  if (!data.some((property) => property.key === key)) {
+    await request('POST', '/contact-properties', { key, type: 'string' });
+  }
+};
+
+/**
+ * Adds somebody who has just confirmed their address. Confirming is a fresh request, so a
+ * person who unsubscribed in the past is subscribed again. The first source is kept.
+ */
+export const addConfirmedSubscriber = async ({ email, daily, source }: SubscriberInput): Promise<void> => {
+  const segmentId = await ensureSegment(NEWSLETTER_SEGMENT);
+  const topicIds = daily ? [await ensureTopic(DAILY_TOPIC)] : [];
+  const existing = await findContact(email);
+
+  if (!existing) {
+    await ensureContactProperty(SOURCE_PROPERTY);
+    await request('POST', '/contacts', {
+      email,
+      unsubscribed: false,
+      properties: { [SOURCE_PROPERTY]: source },
+      segments: [{ id: segmentId }],
+      topics: topicIds.map((id) => ({ id, subscription: 'opt_in' }))
+    });
+    return;
+  }
+
+  if (existing.unsubscribed) {
+    await request('PATCH', `/contacts/${existing.id}`, { unsubscribed: false });
+  }
+  await ensureContact(email, segmentId, topicIds);
+};
+
+/** Sends one email. Returns false when the same key was already used in the last 24 hours. */
+export const sendEmailOnce = async ({ idempotencyKey, to, ...email }: EmailInput): Promise<boolean> => {
+  try {
+    await request('POST', '/emails', { ...email, to: [to] }, { 'Idempotency-Key': idempotencyKey });
+    return true;
+  } catch (error) {
+    if (error instanceof ResendError && error.status === 409) {
+      return false;
+    }
+    throw error;
+  }
 };
 
 /**

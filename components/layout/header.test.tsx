@@ -54,6 +54,13 @@ describe('Header', () => {
     });
   });
 
+  test.each(['/subscribe/confirm/some-code', '/subscribe/confirmed'])('shows only the brand on %s', (pathname) => {
+    mockUsePathname.mockReturnValue(pathname);
+    render(<Header />);
+    expect(screen.getAllByRole('link')).toHaveLength(1);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
   describe('back arrow', () => {
     const BACK = { name: 'Back to all reports' };
     const visit = (rerender: (ui: JSX.Element) => void, pathname: string): void => {

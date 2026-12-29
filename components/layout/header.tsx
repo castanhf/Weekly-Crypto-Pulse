@@ -66,6 +66,8 @@ const getNavItemClassName = (item: NavItem, isActive: boolean): string => {
 
 export function Header(): JSX.Element {
   const pathname = normalizePathname(usePathname() ?? '/');
+  // The signup pages ask for one thing only, so nothing in the header competes with it.
+  const isSignupStep = pathname.startsWith('/subscribe/');
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-canvas/95 backdrop-blur-xl supports-[backdrop-filter]:bg-canvas/88">
@@ -80,22 +82,24 @@ export function Header(): JSX.Element {
           </Link>
         </div>
 
-        <nav aria-label="Primary navigation" className="-mr-2 flex items-center gap-1 sm:gap-2">
-          <ul className="flex items-center gap-1 sm:gap-2">
-            {navItems.map((item) => {
-              const isActive = isNavItemActive(item, pathname);
+        {!isSignupStep && (
+          <nav aria-label="Primary navigation" className="-mr-2 flex items-center gap-1 sm:gap-2">
+            <ul className="flex items-center gap-1 sm:gap-2">
+              {navItems.map((item) => {
+                const isActive = isNavItemActive(item, pathname);
 
-              return (
-                <li key={item.href}>
-                  <Link aria-current={isActive ? 'page' : undefined} className={getNavItemClassName(item, isActive)} href={item.href}>
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <HeaderMenu currentPathname={pathname} key={pathname} />
-        </nav>
+                return (
+                  <li key={item.href}>
+                    <Link aria-current={isActive ? 'page' : undefined} className={getNavItemClassName(item, isActive)} href={item.href}>
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <HeaderMenu currentPathname={pathname} key={pathname} />
+          </nav>
+        )}
       </div>
     </header>
   );

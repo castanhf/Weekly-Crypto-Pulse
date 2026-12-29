@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { ensureContact, ensureSegment, sendBroadcastOnce, type BroadcastInput } from '@/lib/email/resend';
+import {
+  addConfirmedSubscriber,
+  ensureContact,
+  ensureSegment,
+  sendBroadcastOnce,
+  sendEmailOnce,
+  type BroadcastInput
+} from '@/lib/email/resend';
 
 type Call = Readonly<{ method: string; path: string; body: unknown }>;
 type Reply = Readonly<{ status?: number; body?: unknown; headers?: Record<string, string> }>;
@@ -100,5 +107,60 @@ describe('request handling', () => {
     const error = await ensureSegment('Weekly').catch((e: unknown) => e as Error);
     expect(String(error)).toContain('This API key is restricted');
     expect(String(error)).not.toContain('test-key');
+  });
+});
+
+describe('sendEmailOnce', () => {
+  const email = { to: 'a@example.com', from: 'b@example.com', subject: 'S', html: 'H', text: 'T', idempotencyKey: 'key' };
+
+  test('sends with the idempotency key', async () => {
+    const fetchMock = vi.fn(async () => new Response('{"id":"e1"}'));
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(sendEmailOnce(email)).resolves.toBe(true);
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(init.headers).toMatchObject({ 'Idempotency-Key': 'key' });
+    expect(JSON.parse(init.body as string)).toEqual({ to: ['a@example.com'], from: 'b@example.com', subject: 'S', html: 'H', text: 'T' });
+  });
+
+  test('reports a repeated key as not sent', async () => {
+    mockApi(() => ({ status: 409, body: { message: 'key already used' } }));
+    await expect(sendEmailOnce(email)).resolves.toBe(false);
+  });
+
+  test('fails at once when the daily quota is spent', async () => {
+    mockApi(() => ({ status: 429, headers: { 'retry-after': '3600' }, body: { message: 'daily quota' } }));
+    await expect(sendEmailOnce(email)).rejects.toMatchObject({ status: 429 });
+    expect(calls).toHaveLength(1);
+  });
+});
+
+describe('addConfirmedSubscriber', () => {
+  const reply = (existing?: { unsubscribed: boolean }) => (call: Call): Reply => {
+    if (call.path.startsWith('/segments?')) return list([{ id: 'seg', name: 'Newsletter' }]);
+    if (call.path.startsWith('/topics?')) return list([{ id: 'daily', name: 'Daily email' }]);
+    if (call.path.startsWith('/contact-properties?')) return list([]);
+    if (call.method === 'GET') return existing ? { body: { id: 'c1', ...existing } } : { status: 404 };
+    return { body: { id: 'c1' } };
+  };
+  const writes = (): string[] => calls.filter((c) => c.method !== 'GET').map((c) => `${c.method} ${c.path}`);
+
+  test('creates a new contact with its source, list and daily choice', async () => {
+    mockApi(reply());
+    await addConfirmedSubscriber({ email: 'a@example.com', daily: true, source: 'x' });
+    expect(writes()).toEqual(['POST /contact-properties', 'POST /contacts']);
+    expect(calls.at(-1)?.body).toEqual({
+      email: 'a@example.com',
+      unsubscribed: false,
+      properties: { signup_source: 'x' },
+      segments: [{ id: 'seg' }],
+      topics: [{ id: 'daily', subscription: 'opt_in' }]
+    });
+  });
+
+  test('subscribes again somebody who had left and confirmed a new request', async () => {
+    mockApi(reply({ unsubscribed: true }));
+    await addConfirmedSubscriber({ email: 'a@example.com', daily: false, source: 'x' });
+    expect(writes()).toEqual(['PATCH /contacts/c1', 'POST /contacts/c1/segments/seg']);
+    expect(calls.find((c) => c.method === 'PATCH')?.body).toEqual({ unsubscribed: false });
   });
 });

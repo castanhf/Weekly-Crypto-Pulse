@@ -1,12 +1,8 @@
 import type { EmailTeaser, Mover, Report } from '../../domain/report';
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from '../site';
+import { EMAIL_COLORS, escapeHtml } from './email-theme';
 
-const ACCENT = '#F7931A';
-const CANVAS = '#0d1b2e';
-const SURFACE = '#132238';
-const MUTED = '#94a3b8';
-const PAPER = '#F5F7FA';
-const LINE = '#25344a';
+const { accent: ACCENT, canvas: CANVAS, surface: SURFACE, muted: MUTED, paper: PAPER, line: LINE } = EMAIL_COLORS;
 const UP = '#4ade80';
 const DOWN = '#f87171';
 
@@ -24,14 +20,6 @@ type WeeklyEmailCopy = Readonly<{
   reportUrl: string;
   unsubscribeUrl?: string;
 }>;
-
-const escapeHtml = (value: string): string =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 
 const extractHeadline = (report: Report): string => {
   const colon = report.metadata.title.indexOf(':');

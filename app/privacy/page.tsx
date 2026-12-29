@@ -34,9 +34,14 @@ export default function PrivacyPage(): JSX.Element {
         <SurfaceCard className="space-y-5">
           <h2 className="text-[1.45rem] font-semibold tracking-tight">What we collect</h2>
           <p className="text-base leading-8 text-muted">
-            When you subscribe to our newsletter or purchase a paid report, we collect your email address and, where
-            required for payment processing, billing details. Payment details are handled by Stripe and are not stored
-            on our servers.
+            When you ask for our newsletter, we email you a link to confirm. You join the list only after you confirm.
+            We then keep your email address, whether you chose the daily report, and where you found us (for example, the
+            name of the site that linked to us). If you never confirm, you are not added to the list; our email provider
+            still keeps a record of the confirmation email it sent.
+          </p>
+          <p className="text-base leading-8 text-muted">
+            Paid reports are not on sale at the moment. For past purchases, payment details were handled by Stripe and are
+            not stored on our servers.
           </p>
           <p className="text-base leading-8 text-muted">
             We use Vercel Analytics and Vercel Speed Insights to understand how the site is used and how it performs.
@@ -71,7 +76,7 @@ export default function PrivacyPage(): JSX.Element {
           </p>
           <ul className="space-y-3.5 text-base leading-8 text-muted">
             <li className="border-l-2 border-line pl-4"><strong className="text-paper">Stripe</strong> — payment processing</li>
-            <li className="border-l-2 border-line pl-4"><strong className="text-paper">beehiiv</strong> — newsletter delivery</li>
+            <li className="border-l-2 border-line pl-4"><strong className="text-paper">Resend</strong> — newsletter list, confirmation emails and newsletter delivery. Resend&apos;s privacy policy: <a className="underline underline-offset-2 hover:text-paper" href="https://resend.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">resend.com/legal/privacy-policy</a></li>
             <li className="border-l-2 border-line pl-4"><strong className="text-paper">Vercel</strong> — site hosting, edge network, and cookieless analytics (Vercel Analytics + Speed Insights). Vercel&apos;s privacy policy: <a className="underline underline-offset-2 hover:text-paper" href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">vercel.com/legal/privacy-policy</a></li>
           </ul>
         </SurfaceCard>
@@ -81,8 +86,8 @@ export default function PrivacyPage(): JSX.Element {
         <SurfaceCard className="space-y-5">
           <h2 className="text-[1.45rem] font-semibold tracking-tight">Your rights</h2>
           <p className="text-base leading-8 text-muted">
-            You may request access to, correction of, or deletion of any personal data we hold about you. To make a
-            request, or to unsubscribe from communications, email us at{' '}
+            You may request access to, correction of, or deletion of any personal data we hold about you. Every
+            newsletter has an unsubscribe link. To make a request, email us at{' '}
             <a className="underline underline-offset-2 hover:text-paper" href="mailto:hello@weekly-crypto-pulse.com">
               hello@weekly-crypto-pulse.com
             </a>{' '}
