@@ -32,6 +32,19 @@ export default function PrivacyPage(): JSX.Element {
 
       <PageSection>
         <SurfaceCard className="space-y-5">
+          <h2 className="text-[1.45rem] font-semibold tracking-tight">Who is responsible</h2>
+          <p className="text-base leading-8 text-muted">
+            Crypto Pulse is run by Filipe Castanheira, who is responsible for the personal data described on this page. Contact:{' '}
+            <a className="underline underline-offset-2 hover:text-paper" href="mailto:hello@weekly-crypto-pulse.com">
+              hello@weekly-crypto-pulse.com
+            </a>
+            .
+          </p>
+        </SurfaceCard>
+      </PageSection>
+
+      <PageSection>
+        <SurfaceCard className="space-y-5">
           <h2 className="text-[1.45rem] font-semibold tracking-tight">What we collect</h2>
           <p className="text-base leading-8 text-muted">
             When you ask for our newsletter, we email you a link to confirm. You join the list only after you confirm.
