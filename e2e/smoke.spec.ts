@@ -284,6 +284,7 @@ test('a confirmation link asks for one more tap, and an invalid one offers a new
   await expect(page.getByRole('heading', { level: 1, name: 'Ready to confirm?' })).toBeVisible();
   await expect(page.getByText('reader@example.com')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Yes, sign me up' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 
   await page.goto('/subscribe/confirm/forged');
