@@ -9,8 +9,10 @@ describe('sitemap', () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
 
-    expect(urls.some((u) => u.endsWith('/'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/reports'))).toBe(true);
+    expect(urls.some((u) => u.endsWith('/reports/archive'))).toBe(true);
+    // The root only redirects, so it does not belong in the sitemap.
+    expect(urls.some((u) => new URL(u).pathname === '/')).toBe(false);
     expect(urls.some((u) => u.endsWith('/pro'))).toBe(true);
   });
 
@@ -50,7 +52,7 @@ describe('sitemap', () => {
 
     const reportEntries = entries.filter((e) => {
       const slug = e.url.split('/reports/')[1];
-      return slug !== undefined;
+      return slug !== undefined && slug !== 'archive';
     });
 
     for (const entry of reportEntries) {

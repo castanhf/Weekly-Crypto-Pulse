@@ -84,6 +84,14 @@ describe('Header', () => {
       expect(mockRouterBack).toHaveBeenCalledTimes(1);
     });
 
+    test('goes back to the archive when the article was opened from there', () => {
+      mockUsePathname.mockReturnValue('/reports/archive');
+      const { rerender } = render(<Header />);
+      visit(rerender, '/reports/some-article');
+      fireEvent.click(screen.getByRole('link', BACK));
+      expect(mockRouterBack).toHaveBeenCalledTimes(1);
+    });
+
     test('is a plain link when the article was opened directly', () => {
       mockUsePathname.mockReturnValue('/reports/some-article');
       render(<Header />);
