@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-29T06:58:22.682Z",
+  "publishedAt": "2026-12-28",
+  "slug": "2026-12-28-us-military-strike-on-cuba-sends-bitcoin-below-48500-as-mt-gox-moves-1",
+  "headline": "U.S. military strike on Cuba sends Bitcoin below $48,500 as Mt. Gox moves $1.6B in BTC",
+  "summary": "A U.S. military strike on Cuba on December 28th triggered a sharp risk-off move across financial markets, pushing Bitcoin briefly below $48,500 before a partial recovery. The geopolitical shock landed alongside two other unsettling headlines: Mt. Gox transferred $1.66 billion in Bitcoin after six months of silence, raising fears of creditor sell pressure, and Lido moved $400 million in Ether following a contractor security breach. Despite the turbulence, most top assets ended the day in the green — the Fear & Greed index at 12 tells the fuller story of where sentiment actually sits.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "VVV",
+        "name": "Venice Token",
+        "changePct24h": 16.41,
+        "catalyst": "Venice Token surged 16.41% on December 28th; no specific public catalyst was identified, and the move appears to be driven by speculative trading activity.",
+        "priceUsd": 38.18,
+        "priceChange24hUsd": 6.27
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "LTC",
+        "name": "Litecoin",
+        "changePct24h": -3.31,
+        "catalyst": "Broad market risk-off sentiment amid geopolitical escalation and macro headwinds drove the top loser down 3.31% on the day.",
+        "priceUsd": 39.8,
+        "priceChange24hUsd": -1.32
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 48930,
+        "changePct24h": 1.09,
+        "marketCapUsd": 984682842165,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1571.8,
+        "changePct24h": 1.4,
+        "marketCapUsd": 192304490783,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9991,
+        "changePct24h": -0.02,
+        "marketCapUsd": 169194805747,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0,
+        "marketCapUsd": 69185390544,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 462.69,
+        "changePct24h": 0.94,
+        "marketCapUsd": 60847338112,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.767,
+        "changePct24h": -1.44,
+        "marketCapUsd": 48893266233,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 60.06,
+        "changePct24h": 1.83,
+        "marketCapUsd": 35844565411,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.011,
+        "changePct24h": 0,
+        "marketCapUsd": 29159912381,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2863,
+        "changePct24h": 0.28,
+        "marketCapUsd": 27228977771,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 69,
+        "changePct24h": 1.26,
+        "marketCapUsd": 16211445022,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 822.34,
+        "changePct24h": 5.51,
+        "marketCapUsd": 14062653225,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.99,
+        "changePct24h": -0.02,
+        "marketCapUsd": 8267178767,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 7831591081,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0475,
+        "changePct24h": -0.47,
+        "marketCapUsd": 7462254851,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 392.26,
+        "changePct24h": 1.48,
+        "marketCapUsd": 7394260977,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The dominant driver on December 28th was geopolitical: a U.S. military strike on Cuba sent investors toward traditional safe havens and away from risk assets. Bitcoin dipped below $48,500 during the initial reaction before recovering to close around $48,930, up 1.09% on the 24-hour window — a figure that flatters the session, since the snapshot captures the recovery, not the trough. Gold moved in the same direction as Bitcoin during the selloff, an unusual pairing that underscores how quickly crypto can trade like a risk asset when genuine fear enters the room. The Fear & Greed index reading of 12 — deep in Extreme Fear territory — reflects the mood more accurately than the closing prices.\n\nLayered on top of the geopolitical shock were two crypto-specific pressure points. Mt. Gox, the defunct exchange that collapsed in 2014, transferred $1.66 billion in Bitcoin to fresh wallets after six months of inactivity. The move itself does not mean those coins are being sold, but creditors who have waited over a decade for repayment have historically liquidated quickly once funds move — and the market knows it. Separately, Lido, the largest liquid staking protocol for Ethereum, disclosed a contractor security breach that triggered a $400 million ETH transfer and reduced staking yields. Liquid staking protocols let users earn rewards on their ETH while keeping it accessible; a breach at the market leader rattled confidence in that model. Zcash was the standout gainer in the top 15, rising 5.51%, though no specific catalyst was identified — the move appears technical. Litecoin was the session's biggest loser among tracked assets, falling 3.31% as risk-off sentiment hit lower-liquidity assets harder.",
+  "worthKnowing": [
+    "The SEC proposed rules on December 28th that would allow tokenized assets — blockchain-based representations of stocks, bonds, or other securities — to be held in traditional brokerage accounts, a potential on-ramp for institutional crypto adoption.",
+    "Vietnam granted SCEX the country's first regulated crypto exchange license, marking a significant step toward a formal digital asset market in Southeast Asia.",
+    "Venice Token (VVV) led all tracked assets with a 16.41% gain on the day, though no specific public catalyst was identified for the move."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1779101187798,
+    "btcDominancePct": 55.2886,
+    "ethDominancePct": 10.7988,
+    "fearGreedIndex": 12
+  },
+  "tags": [
+    "mt-gox",
+    "lido-breach",
+    "geopolitical-risk",
+    "fear-greed-extreme-fear",
+    "sec-tokenized-assets",
+    "zcash"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-28-bitcoin-rebounds-to-48-361-as-extreme-fear-grips-year-end-market"
+  }
+}
