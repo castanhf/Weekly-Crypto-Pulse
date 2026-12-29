@@ -56,18 +56,15 @@ const run = async (): Promise<void> => {
   }
   pass('Test contact ready');
 
-  const { subject, htmlBody, plaintextBody } = composeWeeklyEmail(report);
+  const { subject, htmlBody, plaintextBody } = composeWeeklyEmail(report, { unsubscribeUrl: RESEND_UNSUBSCRIBE_PLACEHOLDER });
   const broadcast = {
     name: `live-test-${new Date().toISOString().slice(0, 10)}`,
     segmentId,
     topicId,
     from: FROM,
     subject: `[Test] ${subject}`,
-    html: htmlBody.replace(
-      '</footer>',
-      `<p style="font-size:12px;color:#94a3b8;margin:8px 0 0"><a href="${RESEND_UNSUBSCRIBE_PLACEHOLDER}" style="color:#94a3b8">Unsubscribe or choose what you get</a></p>\n</footer>`
-    ),
-    text: `${plaintextBody}\nUnsubscribe or choose what you get: ${RESEND_UNSUBSCRIBE_PLACEHOLDER}`
+    html: htmlBody,
+    text: plaintextBody
   };
 
   const first = await sendBroadcastOnce(broadcast);

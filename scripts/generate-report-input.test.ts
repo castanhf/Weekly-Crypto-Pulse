@@ -332,6 +332,21 @@ describe('generateReportInput', () => {
     expect(wordCount).toBeLessThanOrEqual(350);
   });
 
+  it.each([
+    ['keeps a valid email teaser', 'Coinbase lost $86 million on Christmas Day', true],
+    ['drops an email teaser over the limit but still writes the report', 'x'.repeat(61), false]
+  ])('%s', async (_label, subject, kept) => {
+    const item = { lead: 'Zcash jumped 19%.', detail: 'What sent it up.' };
+    const emailTeaser = { subject, hook: 'Bitcoin still ended the week higher.', alsoInside: [item, item, item] };
+    mockedCallLlm.mockResolvedValue({ ...MOCK_LLM_RESPONSE, content: JSON.stringify({ ...VALID_REPORT_INPUT, emailTeaser }) });
+
+    await generateReportInput(PUBLISHED_AT);
+
+    const output = JSON.parse(vi.mocked(fs.writeFile).mock.calls[0]![1] as string) as { headline: string; emailTeaser?: unknown };
+    expect(output.headline).toBe(VALID_REPORT_INPUT.headline);
+    expect(output.emailTeaser).toEqual(kept ? emailTeaser : undefined);
+  });
+
   it('validates regime and throws on invalid LLM output', async () => {
     mockedCallLlm.mockResolvedValue({
       ...MOCK_LLM_RESPONSE,

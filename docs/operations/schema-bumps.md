@@ -97,3 +97,4 @@ Before merging a schema bump PR, verify:
 | `weekly@1.1` | — | Additive `plainspokenOpening` field |
 | `weekly@1.2` | WCP-123 | Additive `capitalFlows` field (DeFiLlama TVL data) |
 | `weekly@1.3` | WCP-153 | Additive `sectionLabels` field on report (adaptive winners/losers labels) |
+| `weekly@1.4` | WCP-262 | Additive `emailTeaser` field on report (short copy for the weekly email) |
