@@ -6,11 +6,10 @@
  *   2. Writer      → data/daily-drafts/draft-{date}.json
  *   3. Editor loop → up to 5 rounds (auto-approve on round 5)
  *   4. Promotion   → data/dailies/{slug}.json
- *   5. Email       → daily digest via EmailSender (non-fatal)
  *
  * On researcher catastrophic failure: runs the placeholder path.
  * On write/promote catastrophic failure: runs the placeholder path.
- * Email failures are non-fatal and do not block artifact commit.
+ * The email goes out later, once the page is online: see send-newsletter.ts.
  *
  * Called by the daily-pipeline.yml GitHub Actions workflow and by
  * `npm run run:daily-pipeline` for local testing.
@@ -28,7 +27,6 @@ import { generateDailyReport } from './generate-daily-report';
 import { reviewDailyReport } from './review-daily-report';
 import { promoteDailyArtifact } from './promote-daily-artifact';
 import { generateDailyPlaceholder } from './generate-daily-placeholder';
-import { createEmailSender } from '../lib/email/email-sender-factory';
 import { isStuckLoop } from '../lib/agents/stuck-loop';
 
 // ---------------------------------------------------------------------------
@@ -163,21 +161,6 @@ const main = async (): Promise<void> => {
     await generateDailyPlaceholder(targetDate);
     console.log('\n=== Daily Pipeline — PLACEHOLDER SHIPPED ===\n');
     return;
-  }
-
-  const slug = path.basename(outputPath, '.json');
-
-  // Step 5: Daily digest email — non-fatal: email failure must not prevent artifact from being committed.
-  console.log('\n--- Daily digest email ---');
-  try {
-    const emailSender = createEmailSender();
-    await emailSender.sendDailyDigest(slug, targetDate);
-  } catch (emailErr) {
-    const emailMsg = emailErr instanceof Error ? emailErr.message : String(emailErr);
-    // GitHub Actions warning annotation — surfaces as yellow warning in workflow UI without failing the job.
-    console.log(`::warning::Daily digest email failed: ${emailMsg}`);
-    console.warn(`[pipeline] WARNING: Daily digest email failed: ${emailMsg}`);
-    console.warn('[pipeline] The artifact has been published. Email failure does not block artifact commit.');
   }
 
   console.log(`\n=== Daily Pipeline — COMPLETE ===`);

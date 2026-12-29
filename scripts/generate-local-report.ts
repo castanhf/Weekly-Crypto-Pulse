@@ -5,8 +5,6 @@ dotenv.config({ path: '.env' });
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { createEmailSender } from '../lib/email/email-sender-factory';
-
 import { WEEKLY_SCHEMA_V1_4 } from '../domain/schema-version';
 import {
   type CapitalFlows,
@@ -318,9 +316,6 @@ const main = async (): Promise<void> => {
   await writeFile(outputPath, `${JSON.stringify(artifact, null, 2)}\n`, 'utf-8');
 
   console.log(`Generated report: ${path.relative(process.cwd(), outputPath)}`);
-
-  const emailSender = createEmailSender();
-  await emailSender.sendWeeklyEmail(artifact);
 };
 
 main().catch((error: unknown) => {

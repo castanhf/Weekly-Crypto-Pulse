@@ -1,25 +1,18 @@
-import type { ReportArtifact } from '../../domain/report';
 import type { DailyArtifact } from '../../domain/daily';
+import type { Report } from '../../domain/report';
+import type { BroadcastResult } from './resend';
 
 /**
- * Minimal interface capturing exactly what the pipeline orchestrators need from
- * an email distribution service. Implementations: BeehiivEmailSender (live sends)
- * and NoOpEmailSender (disabled / deferred).
+ * What the pipelines need from an email service (D-05), so the service can change
+ * without touching them. Every send happens at most once per edition.
  */
 export interface EmailSender {
-  /**
-   * Send the daily digest to the daily_digest_opt_in segment.
-   * Implementations may skip silently on Sundays (Sunday digest handles that day).
-   */
-  sendDailyDigest(slug: string, targetDate: string): Promise<void>;
+  /** To subscribers who asked for the daily report. */
+  sendDaily(daily: DailyArtifact): Promise<BroadcastResult>;
 
-  /**
-   * Send the Monday weekly email to all subscribers.
-   */
-  sendWeeklyEmail(artifact: ReportArtifact): Promise<void>;
+  /** To every subscriber. */
+  sendWeekly(report: Report): Promise<BroadcastResult>;
 
-  /**
-   * Send the Sunday weekly digest framing email to all subscribers.
-   */
-  sendSundayDigest(weekDailies: ReadonlyArray<DailyArtifact>, framing: string): Promise<void>;
+  /** To every subscriber. Disabled (D-10). */
+  sendSundayDigest(weekDailies: ReadonlyArray<DailyArtifact>, framing: string): Promise<BroadcastResult>;
 }

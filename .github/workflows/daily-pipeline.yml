@@ -83,6 +83,8 @@ jobs:
             if git ls-tree --name-only FETCH_HEAD data/dailies/ | grep -q "^data/dailies/${TARGET_DATE}-"; then
               echo "Daily for $TARGET_DATE already exists on $GITHUB_REF_NAME; skipping this run."
               SKIP=true
+              # The email step below needs the published file.
+              git checkout --quiet FETCH_HEAD -- data/dailies
             fi
           fi
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
@@ -99,8 +101,6 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
-          BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
           DAILY_TARGET_DATE: ${{ steps.target.outputs.date }}
         run: npm run run:daily-pipeline
 
@@ -136,12 +136,24 @@ jobs:
           done
           exit 1
 
+      # After the push: waits until the page is online, then emails subscribers
+      # (D-21). Also runs when the guard skipped, so the backup run retries a
+      # send that failed. An edition is never sent twice, and old ones never.
+      - name: Email subscribers
+        if: github.ref_name == 'main'
+        env:
+          NEWSLETTER_SEND_ENABLED: ${{ vars.NEWSLETTER_SEND_ENABLED }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EDITION_DATE: ${{ steps.target.outputs.date }}
+        run: npm run send:newsletter -- daily "$EDITION_DATE"
+
+      # Off (D-10): needs its own SUNDAY_DIGEST_ENABLED repository variable.
       - name: Run Sunday digest (Sundays only)
-        if: steps.guard.outputs.skip != 'true' && steps.day-check.outputs.is_sunday == 'true'
+        if: vars.SUNDAY_DIGEST_ENABLED == 'true' && steps.guard.outputs.skip != 'true' && steps.day-check.outputs.is_sunday == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
-          BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SUNDAY_DIGEST_ENABLED: ${{ vars.SUNDAY_DIGEST_ENABLED }}
         run: npm run run:sunday-digest
 
       # Email the operator on any failure or timeout, so a broken pipeline is

@@ -8,7 +8,7 @@ This file records architectural and operational decisions that shaped the projec
 
 **Decision:** Minimal env vars; justified additions only.
 
-**Current set (9 live, excluding auto-injected GITHUB_TOKEN and dev-only ENABLE_FULFILLMENT_ASSIST and NEXT_PUBLIC_ANALYTICS_ENABLED):**
+**Current set (8 live, excluding auto-injected GITHUB_TOKEN and dev-only ENABLE_FULFILLMENT_ASSIST and NEXT_PUBLIC_ANALYTICS_ENABLED):**
 
 | Variable | Purpose | When added |
 |---|---|---|
@@ -19,8 +19,7 @@ This file records architectural and operational decisions that shaped the projec
 | `ANTHROPIC_API_KEY` | Anthropic API key. Required by both pipelines: Anthropic is the only LLM provider (D-16) | R2.0 (WCP-105), swapped R2.1 (WCP-132) |
 | `RESEND_API_KEY` | Resend API key: signup confirmation, subscriber list and newsletter sends (D-21). Separate keys in Vercel and GitHub Actions | r2.5.0 (WCP-249) |
 | `SIGNUP_TOKEN_SECRET` | Encrypts newsletter confirmation links, so no database is needed. Vercel only | r2.5.0 (WCP-250) |
-| `BEEHIIV_API_KEY` | Beehiiv API key for email list management and broadcast sends | R2.1 (WCP-136) |
-| `BEEHIIV_PUBLICATION_ID` | Beehiiv publication ID scoping all API calls to the Crypto Pulse publication | R2.1 (WCP-136) |
+| `NEWSLETTER_SEND_ENABLED` | Switch for the automatic emails: only `true` sends. A GitHub Actions repository variable, not a secret (D-21) | r2.5.0 (WCP-251) |
 
 **R2.1 audit note (WCP-136):** Reconciled actual env var count with documentation. Previous D-01 listed `BEEHIIV_API_KEY` as "planned" and omitted `BEEHIIV_PUBLICATION_ID`. Both are now live. The daily-pipeline.yml workflow was also corrected to use `ANTHROPIC_API_KEY` instead of the legacy `OPENAI_API_KEY` reference (the OpenAI→Anthropic swap happened in WCP-132 but the workflow env var was not updated).
 
@@ -156,7 +155,7 @@ Retry/backoff policy unchanged: 60s/180s/540s exponential backoff on retryable e
 
 ## D-05 — Email distribution deferred (Option B1 minimal abstraction) (R2.1.1)
 
-> Updated by D-21 (r2.5.0): Resend replaces Beehiiv.
+> Updated by D-21 (r2.5.0): Resend replaces Beehiiv, and the Beehiiv code is gone. The architecture constraint below still holds.
 
 **Decision (WCP-150):** Email distribution is disabled via `BEEHIIV_BROADCAST_ENABLED=false`. Pipeline orchestrators are decoupled from any specific ESP via the `EmailSender` interface in `lib/email/email-sender.ts`. Beehiiv-specific code is preserved at `lib/email/beehiiv-email-sender.ts` for future reuse.
 
@@ -252,7 +251,9 @@ const finalOutput = {
 
 **Implementation note:** The pipeline is fully built in `scripts/run-sunday-digest-pipeline.ts` and wired into `daily-pipeline.yml` (fires on `date +%u == 7`). One env var flip — `BEEHIIV_BROADCAST_ENABLED=true` in Vercel — enables it. The `sunday_digest_writer` agent spec is at `.claude/agents/sunday-digest-writer.md`. Note that Beehiiv Send API requires Enterprise tier (see D-05).
 
-**Constraint:** Do not enable `BEEHIIV_BROADCAST_ENABLED=true` in any environment without first resolving the content phase and confirming the Beehiiv tier is sufficient.
+**Constraint:** Do not enable the digest in any environment without first resolving the content phase.
+
+**Update (r2.5.0, WCP-251):** The digest has its own switch, the repository variable `SUNDAY_DIGEST_ENABLED`, so turning on the daily and weekly emails does not turn it on. While it is off, no model call is made.
 
 ---
 
@@ -308,7 +309,7 @@ const finalOutput = {
 - Idempotency: each workflow first checks the latest `main`. If the artifact for the day (`data/dailies/<date>-*`) or the week (`data/reports/<monday>-*`) already exists, the run skips itself, so the backup schedule never publishes twice. An explicit `target_date` (daily) or `force` (weekly) input bypasses the check.
 - Both workflows use a concurrency group that queues, so a second run waits for the first and then sees its artifact.
 - On the Vercel Hobby plan a daily cron may fire at any minute within the scheduled hour (06:00–06:59 UTC); that is still a morning edition.
-- If the 06:00 run publishes the artifact and then fails in a later step (e.g. the Sunday digest), the backup run skips; the failure email tells the operator to finish it manually.
+- If the 06:00 run publishes the artifact and then fails to email it, the backup run skips the generation and tries the email again (D-21).
 
 **Re-examine condition:** If Vercel Cron becomes unreliable or its plan limits change, or if GitHub's scheduler is punctual again for several months.
 
@@ -444,6 +445,8 @@ const finalOutput = {
 - One Resend segment, `Newsletter`, holds every subscriber. The `Daily email` topic is opt-in; the weekly report goes to everybody in the segment.
 - `signup_source` records where the visit came from: `utm_source`, else the referring site, else `direct`. It is read from the page and never stored in the browser.
 - Newsletter emails are a short summary with a link, not the full report.
+- **Sending (WCP-251).** The pipelines email an edition after the commit, and only once its page is online. If the page is not online within 10 minutes, nothing is sent and the operator gets the failure email. Each edition is sent once (`daily-<date>`, `weekly-<date>`). Editions older than 2 days (daily) or 6 days (weekly) and the "markets are quiet" placeholder are never emailed.
+- Nothing is sent until the repository variable `NEWSLETTER_SEND_ENABLED` is `true`.
 
 **Re-examine condition:** When the list nears the free plan's 1,000 contacts, or signups near its 100 emails per day.
 
