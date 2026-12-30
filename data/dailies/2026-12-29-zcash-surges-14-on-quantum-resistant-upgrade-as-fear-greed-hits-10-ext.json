@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-30T06:58:19.149Z",
+  "publishedAt": "2026-12-29",
+  "slug": "2026-12-29-zcash-surges-14-on-quantum-resistant-upgrade-as-fear-greed-hits-10-ext",
+  "headline": "Zcash surges 14% on quantum-resistant upgrade as Fear & Greed hits 10 — extreme fear territory",
+  "summary": "December 29th was defined by two stories running in opposite directions: Zcash jumped nearly 14% after announcing its 'Hinoki' quantum-resistant protocol upgrade, one of the sharpest single-day moves in the top 15. Meanwhile, the broader market sat deep in fear — the Fear & Greed Index registered 10, its lowest range, with Bitcoin slipping 0.54% to $48,628 and Tether's market share hitting a record high as capital parked in stablecoins rather than risk assets. A federal judge also blocked CFTC approval of single-stock perpetual futures on crypto exchanges, closing off a regulatory path that Coinbase and Bitnomial had been pursuing.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "changePct24h": 13.94,
+        "catalyst": "Zcash unveiled its 'Hinoki' upgrade, a quantum-resistant protocol improvement designed to protect private payments from future quantum computing threats. The announcement drove a 13.94% surge, with broader recovery from prior geopolitical concerns adding support.",
+        "priceUsd": 936.28,
+        "priceChange24hUsd": 130.47
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "TAO",
+        "name": "Bittensor",
+        "changePct24h": -6.58,
+        "catalyst": "No specific catalyst identified — Bittensor fell 6.58% in a session marked by broad risk-off sentiment, with the Fear & Greed Index at extreme fear levels and capital rotating into stablecoins.",
+        "priceUsd": 166.2,
+        "priceChange24hUsd": -10.94
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 48628,
+        "changePct24h": -0.54,
+        "marketCapUsd": 978614351629,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1570.49,
+        "changePct24h": 0,
+        "marketCapUsd": 192149050490,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9993,
+        "changePct24h": 0.01,
+        "marketCapUsd": 169242631000,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0,
+        "marketCapUsd": 69092752140,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 458.51,
+        "changePct24h": -0.84,
+        "marketCapUsd": 60297274238,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7541,
+        "changePct24h": -1.62,
+        "marketCapUsd": 48070464816,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 60.03,
+        "changePct24h": 0,
+        "marketCapUsd": 35823737607,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.035,
+        "changePct24h": 0,
+        "marketCapUsd": 29938560724,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2857,
+        "changePct24h": -0.18,
+        "marketCapUsd": 27174698573,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 936.28,
+        "changePct24h": 13.94,
+        "marketCapUsd": 16011020368,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 65.72,
+        "changePct24h": -4.68,
+        "marketCapUsd": 15438543168,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.98,
+        "changePct24h": -0.11,
+        "marketCapUsd": 8257857731,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0,
+        "marketCapUsd": 7814818387,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 399.44,
+        "changePct24h": 1.87,
+        "marketCapUsd": 7529719094,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0465,
+        "changePct24h": -1.99,
+        "marketCapUsd": 7305428630,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The dominant theme on December 29th was fear. The Fear & Greed Index sat at 10 — the extreme fear end of the scale — and the data backed it up: Tether's share of the total crypto market hit a record high, meaning a historically large proportion of crypto capital was parked in stablecoins rather than deployed into risk assets. Bitcoin's 0.54% slip to $48,628 and XRP's 1.62% decline were relatively contained, but the stablecoin dominance reading tells a more uncomfortable story about where sentiment stands heading into year-end.\n\nThe one clear exception was Zcash, which surged 13.94% to $936.28 after the project announced its 'Hinoki' upgrade — a protocol change designed to make Zcash's private payment system resistant to quantum computing attacks. Quantum resistance has become a live topic in crypto: the Bitcoin community separately published draft wallet standards for its own quantum-resistant upgrade on the same day, signaling that protocol-level security against future quantum threats is moving from theoretical to practical across the industry. Zcash's move was specific and catalyst-driven; the rest of the market's drift was not.\n\nHyperliquid fell 4.68%, the sharpest decline among the top 15 outside of Zcash's inverse move, with no specific catalyst identified — consistent with the broader risk-off tone. Monero gained 1.87%, likely benefiting from the same privacy-asset attention that lifted Zcash, though the move was far smaller.",
+  "worthKnowing": [
+    "A federal judge ruled that the CFTC acted unlawfully in approving single-stock perpetual futures, blocking Coinbase, Kalshi, and Bitnomial from expanding into that segment of regulated derivatives trading.",
+    "Kazakhstan, one of the world's largest Bitcoin mining nations, began accumulating domestically mined BTC for state reserves — an early example of a sovereign government building a Bitcoin reserve from its own mining output.",
+    "The Bitcoin community published draft wallet standards for quantum-resistant upgrades, a concrete step toward long-term protocol security that had previously existed only as a discussion topic.",
+    "Tether's share of the total crypto market reached a record streak of dominance, a pattern that has historically accompanied periods of sustained risk-off positioning rather than active market participation."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1804141273335,
+    "btcDominancePct": 54.252,
+    "ethDominancePct": 10.6553,
+    "fearGreedIndex": 10
+  },
+  "tags": [
+    "zcash-hinoki-upgrade",
+    "quantum-resistance",
+    "fear-greed-extreme",
+    "cftc-derivatives-ruling",
+    "kazakhstan-btc-reserve",
+    "stablecoin-dominance"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-28-bitcoin-rebounds-to-48-361-as-extreme-fear-grips-year-end-market"
+  }
+}
