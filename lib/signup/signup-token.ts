@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 
+import { toSignupList, type SignupList } from '@/lib/signup/signup-list';
 import { sanitizeSource } from '@/lib/signup/signup-source';
 
 // The confirmation link carries the whole signup, encrypted, so nothing is stored before the
@@ -12,7 +13,7 @@ const MIN_SECRET_LENGTH = 32;
 
 export const SIGNUP_LINK_HOURS = 48;
 
-export type Signup = Readonly<{ email: string; daily: boolean; source: string }>;
+export type Signup = Readonly<{ list: SignupList; email: string; daily: boolean; source: string }>;
 
 const getKey = (): Buffer => {
   const secret = process.env.SIGNUP_TOKEN_SECRET?.trim() ?? '';
@@ -23,11 +24,11 @@ const getKey = (): Buffer => {
   return createHash('sha256').update(secret).digest();
 };
 
-export const createSignupToken = ({ email, daily, source }: Signup, now: number = Date.now()): string => {
+export const createSignupToken = ({ list, email, daily, source }: Signup, now: number = Date.now()): string => {
   const iv = randomBytes(IV_BYTES);
   const cipher = createCipheriv(ALGORITHM, getKey(), iv);
   const expiresAt = now + SIGNUP_LINK_HOURS * 60 * 60 * 1000;
-  const encrypted = Buffer.concat([cipher.update(JSON.stringify({ email, daily, source, expiresAt }), 'utf8'), cipher.final()]);
+  const encrypted = Buffer.concat([cipher.update(JSON.stringify({ list, email, daily, source, expiresAt }), 'utf8'), cipher.final()]);
 
   return Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString('base64url');
 };
@@ -44,9 +45,9 @@ export const readSignupToken = (token: unknown, now: number = Date.now()): Signu
     const decipher = createDecipheriv(ALGORITHM, key, bytes.subarray(0, IV_BYTES), { authTagLength: TAG_BYTES });
     decipher.setAuthTag(bytes.subarray(IV_BYTES, IV_BYTES + TAG_BYTES));
     const decrypted = Buffer.concat([decipher.update(bytes.subarray(IV_BYTES + TAG_BYTES)), decipher.final()]).toString('utf8');
-    const { email, daily, source, expiresAt } = JSON.parse(decrypted) as Signup & { expiresAt: number };
+    const { list, email, daily, source, expiresAt } = JSON.parse(decrypted) as Signup & { expiresAt: number };
 
-    return expiresAt > now ? { email, daily, source: sanitizeSource(source) } : undefined;
+    return expiresAt > now ? { list: toSignupList(list), email, daily, source: sanitizeSource(source) } : undefined;
   } catch {
     return undefined;
   }

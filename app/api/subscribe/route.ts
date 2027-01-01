@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { composeConfirmationEmail } from '@/lib/email/compose-confirmation-email';
 import { ResendError, sendEmailOnce } from '@/lib/email/resend';
 import { toAbsoluteUrl } from '@/lib/seo';
+import { toSignupList } from '@/lib/signup/signup-list';
 import { sanitizeSource } from '@/lib/signup/signup-source';
 import { SIGNUP_LINK_HOURS, createSignupToken } from '@/lib/signup/signup-token';
 import { EMAIL_FROM } from '@/lib/site';
@@ -33,7 +34,7 @@ export async function POST(request: Request): Promise<Response> {
     return invalid('Invalid request body');
   }
 
-  const { email: rawEmail, daily: rawDaily, source, topicRef } = body as Record<string, unknown>;
+  const { email: rawEmail, list: rawList, daily: rawDaily, source, topicRef } = body as Record<string, unknown>;
 
   // A field people cannot see. Only bots fill it in, and they are told it worked.
   if (topicRef) {
@@ -45,12 +46,14 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const email = rawEmail.trim().toLowerCase();
-  const daily = rawDaily === true;
+  const list = toSignupList(rawList);
+  const daily = list === 'newsletter' && rawDaily === true;
 
   try {
-    const token = createSignupToken({ email, daily, source: sanitizeSource(source) });
+    const token = createSignupToken({ list, email, daily, source: sanitizeSource(source) });
     const { subject, html, text } = composeConfirmationEmail({
       confirmUrl: toAbsoluteUrl(`/subscribe/confirm/${token}`),
+      list,
       daily,
       linkHours: SIGNUP_LINK_HOURS
     });
@@ -62,7 +65,7 @@ export async function POST(request: Request): Promise<Response> {
       subject,
       html,
       text,
-      idempotencyKey: `signup-${createHash('sha256').update(`${email}|${daily}|${period}`).digest('hex')}`
+      idempotencyKey: `signup-${createHash('sha256').update(`${email}|${list}|${daily}|${period}`).digest('hex')}`
     });
 
     return Response.json({ success: true, alreadySent: !sent });

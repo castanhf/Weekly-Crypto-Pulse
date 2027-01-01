@@ -7,7 +7,7 @@ import { createSignupToken } from '@/lib/signup/signup-token';
 
 vi.mock('@/lib/email/resend', () => ({ addConfirmedSubscriber: vi.fn() }));
 
-const signup = { email: 'reader@example.com', daily: false, source: 'direct' };
+const signup = { list: 'newsletter', email: 'reader@example.com', daily: false, source: 'direct' } as const;
 
 const confirm = async (token?: string): Promise<string | null> => {
   const body = new URLSearchParams(token === undefined ? {} : { token });
@@ -26,9 +26,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-test('adds the subscriber and shows the success page', async () => {
-  expect(await confirm(createSignupToken(signup))).toBe('/subscribe/confirmed');
-  expect(addConfirmedSubscriber).toHaveBeenCalledExactlyOnceWith(signup);
+test.each([
+  ['newsletter', '/subscribe/confirmed'],
+  ['waitlist', '/subscribe/waitlist']
+] as const)('adds the person to the %s and shows its success page', async (list, successPage) => {
+  expect(await confirm(createSignupToken({ ...signup, list }))).toBe(successPage);
+  expect(addConfirmedSubscriber).toHaveBeenCalledExactlyOnceWith({ ...signup, list });
 });
 
 test.each([undefined, 'forged', createExpired()])('adds nobody for a link that is not valid', async (token) => {

@@ -5,7 +5,7 @@ import { pageContainerClassName } from '@/components/layout/page-shell';
 
 const primaryFooterLinks = [
   { href: '/reports', label: 'Reports archive' },
-  { href: '/pro', label: 'Pro offers' },
+  { href: '/pro', label: 'Pro' },
   { href: '/methodology', label: 'Methodology' },
   { href: '/disclaimer', label: 'Disclaimer' },
   { href: '/contact', label: 'Contact' },
@@ -21,35 +21,24 @@ export function Footer(): JSX.Element {
           <div className="space-y-4">
             <p className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted">Crypto Pulse</p>
             <p className="max-w-2xl text-base leading-8 text-muted">
-              Static-first weekly crypto research with a clear editorial ladder from free orientation to paid decision and continuity.
+              Daily and weekly crypto reports. Free to read.
             </p>
             <div className="pt-4">
               <FooterSignup />
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 lg:justify-items-end">
-            <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Navigate</p>
-              <ul className="space-y-2.5 text-sm text-muted">
-                {primaryFooterLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link className="transition hover:text-paper" href={link.href}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Positioning</p>
-              <ul className="space-y-2.5 text-sm leading-6 text-muted">
-                <li>Free: weekly orientation</li>
-                <li>Weekly Pro: one decision cycle</li>
-                <li>Monthly Bundle: continuity across the month</li>
-              </ul>
-            </div>
+          <div className="space-y-3 lg:justify-self-end">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Navigate</p>
+            <ul className="space-y-2.5 text-sm text-muted">
+              {primaryFooterLinks.map((link) => (
+                <li key={link.href}>
+                  <Link className="transition hover:text-paper" href={link.href}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

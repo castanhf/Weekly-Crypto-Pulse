@@ -136,7 +136,7 @@ describe('sendEmailOnce', () => {
 
 describe('addConfirmedSubscriber', () => {
   const reply = (existing?: { unsubscribed: boolean }) => (call: Call): Reply => {
-    if (call.path.startsWith('/segments?')) return list([{ id: 'seg', name: 'Newsletter' }]);
+    if (call.path.startsWith('/segments?')) return list([{ id: 'seg', name: 'Newsletter' }, { id: 'wait', name: 'Pro waitlist' }]);
     if (call.path.startsWith('/topics?')) return list([{ id: 'daily', name: 'Daily email' }]);
     if (call.path.startsWith('/contact-properties?')) return list([]);
     if (call.method === 'GET') return existing ? { body: { id: 'c1', ...existing } } : { status: 404 };
@@ -146,7 +146,7 @@ describe('addConfirmedSubscriber', () => {
 
   test('creates a new contact with its source, list and daily choice', async () => {
     mockApi(reply());
-    await addConfirmedSubscriber({ email: 'a@example.com', daily: true, source: 'x' });
+    await addConfirmedSubscriber({ list: 'newsletter', email: 'a@example.com', daily: true, source: 'x' });
     expect(writes()).toEqual(['POST /contact-properties', 'POST /contacts']);
     expect(calls.at(-1)?.body).toEqual({
       email: 'a@example.com',
@@ -159,8 +159,34 @@ describe('addConfirmedSubscriber', () => {
 
   test('subscribes again somebody who had left and confirmed a new request', async () => {
     mockApi(reply({ unsubscribed: true }));
-    await addConfirmedSubscriber({ email: 'a@example.com', daily: false, source: 'x' });
-    expect(writes()).toEqual(['PATCH /contacts/c1', 'POST /contacts/c1/segments/seg']);
+    await addConfirmedSubscriber({ list: 'newsletter', email: 'a@example.com', daily: false, source: 'x' });
+    expect(writes()).toEqual(['DELETE /contacts/c1/segments/wait', 'PATCH /contacts/c1', 'POST /contacts/c1/segments/seg']);
     expect(calls.find((c) => c.method === 'PATCH')?.body).toEqual({ unsubscribed: false });
+  });
+
+  test('puts a newsletter reader on the waitlist without touching the newsletter', async () => {
+    mockApi(reply({ unsubscribed: false }));
+    await addConfirmedSubscriber({ list: 'waitlist', email: 'a@example.com', daily: false, source: 'x' });
+    expect(writes()).toEqual(['POST /contacts/c1/segments/wait']);
+  });
+
+  test('does not restart the newsletter for somebody who left it and joins the waitlist', async () => {
+    mockApi(reply({ unsubscribed: true }));
+    await addConfirmedSubscriber({ list: 'waitlist', email: 'a@example.com', daily: false, source: 'x' });
+    expect(writes()).toEqual(['DELETE /contacts/c1/segments/seg', 'PATCH /contacts/c1', 'POST /contacts/c1/segments/wait']);
+  });
+
+  test('carries on when the person was not on the other list, but stops on other errors', async () => {
+    const failDelete = (status: number) => (call: Call): Reply => (call.method === 'DELETE' ? { status } : reply({ unsubscribed: true })(call));
+    const join = () => addConfirmedSubscriber({ list: 'waitlist', email: 'a@example.com', daily: false, source: 'x' });
+
+    mockApi(failDelete(404));
+    await join();
+    expect(writes()).toContain('PATCH /contacts/c1');
+
+    calls = [];
+    mockApi(failDelete(500));
+    await expect(join()).rejects.toThrow('500');
+    expect(writes()).not.toContain('PATCH /contacts/c1');
   });
 });

@@ -16,7 +16,7 @@ export async function POST(request: Request): Promise<Response> {
     }
 
     await addConfirmedSubscriber(signup);
-    return redirectTo('/subscribe/confirmed');
+    return redirectTo(signup.list === 'waitlist' ? '/subscribe/waitlist' : '/subscribe/confirmed');
   } catch (error) {
     console.error('Signup confirmation failed:', error instanceof Error ? error.message : error);
     return redirectTo(`/subscribe/confirm/${encodeURIComponent(String(token))}?failed=1`);
