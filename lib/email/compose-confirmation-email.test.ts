@@ -19,3 +19,7 @@ test('talks about Pro, not the newsletter, to somebody joining the waitlist', ()
   expect(text).toContain('Pro waitlist');
   expect(text).not.toMatch(/weekly report|newsletter/);
 });
+
+test('gives each list its own subject, so the two emails can be told apart', () => {
+  expect(composeConfirmationEmail({ ...input, list: 'waitlist' }).subject).not.toBe(composeConfirmationEmail(input).subject);
+});
