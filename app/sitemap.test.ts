@@ -26,17 +26,14 @@ describe('sitemap', () => {
     }
   });
 
-  it('contains at most 30 daily entries', () => {
-    const entries = sitemap();
-    const urls = entries.map((e) => e.url);
+  it('contains every daily report, once', () => {
+    const urls = sitemap().map((e) => e.url);
+    const dailies = loadAllArtifacts().filter((a) => a.kind === 'daily');
 
-    const allDailies = loadAllArtifacts().filter((a) => a.kind === 'daily');
-    const dailyUrlsInSitemap = urls.filter((u) => {
-      const slug = u.split('/reports/')[1];
-      return allDailies.some((d) => d.slug === slug);
-    });
-
-    expect(dailyUrlsInSitemap.length).toBeLessThanOrEqual(30);
+    expect(dailies.length).toBeGreaterThan(30);
+    for (const { slug } of dailies) {
+      expect(urls.filter((u) => u.endsWith(`/reports/${slug}`))).toHaveLength(1);
+    }
   });
 
   it('all URLs are absolute', () => {
