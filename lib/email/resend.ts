@@ -229,6 +229,36 @@ export const addConfirmedSubscriber = async ({ list, email, daily, source }: Sub
   await ensureContact(email, segmentId, topicIds);
 };
 
+export type Signup = Readonly<{ source: string; createdAt: string; unsubscribed: boolean }>;
+
+type ContactDetails = ResendContact &
+  Readonly<{ created_at: string; properties?: Readonly<Record<string, Readonly<{ value?: unknown }> | undefined>> }>;
+
+/** Everybody on a list and where they came from, without their addresses. Empty when nobody has joined yet. */
+export const listSignups = async (list: SignupList): Promise<ReadonlyArray<Signup>> => {
+  const segment = await findByName('/segments', LIST_SEGMENTS[list]);
+  if (!segment) {
+    return [];
+  }
+
+  const signups: Signup[] = [];
+  for (let after = ''; ; ) {
+    const page = await request<ListPage<{ id: string }>>('GET', `/contacts?segment_id=${segment.id}&limit=${PAGE_SIZE}${after}`);
+    for (const { id } of page.data) {
+      // The list does not include properties, so each contact is read on its own.
+      const { created_at, unsubscribed, properties } = await request<ContactDetails>('GET', `/contacts/${id}`);
+      const source = properties?.[SOURCE_PROPERTY]?.value;
+      signups.push({ source: typeof source === 'string' ? source : 'unknown', createdAt: created_at, unsubscribed });
+    }
+
+    const last = page.data.at(-1);
+    if (!page.has_more || !last) {
+      return signups;
+    }
+    after = `&after=${encodeURIComponent(last.id)}`;
+  }
+};
+
 /** Sends one email. Returns false when the same key was already used in the last 24 hours. */
 export const sendEmailOnce = async ({ idempotencyKey, to, ...email }: EmailInput): Promise<boolean> => {
   try {

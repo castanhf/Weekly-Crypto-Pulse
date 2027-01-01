@@ -4,6 +4,7 @@ import {
   addConfirmedSubscriber,
   ensureContact,
   ensureSegment,
+  listSignups,
   sendBroadcastOnce,
   sendEmailOnce,
   type BroadcastInput
@@ -188,5 +189,26 @@ describe('addConfirmedSubscriber', () => {
     mockApi(failDelete(500));
     await expect(join()).rejects.toThrow('500');
     expect(writes()).not.toContain('PATCH /contacts/c1');
+  });
+});
+
+describe('listSignups', () => {
+  test('reads the source of every contact on the list, page by page', async () => {
+    mockApi(({ path }) => {
+      if (path.startsWith('/segments')) return list([{ id: 'seg-w', name: 'Pro waitlist' }]);
+      if (path.startsWith('/contacts?')) return path.includes('after=') ? list([{ id: 'c2' }]) : list([{ id: 'c1' }], true);
+      const contact = { created_at: '2026-12-31 10:00:00+00', unsubscribed: false };
+      return { body: path === '/contacts/c1' ? { ...contact, properties: { signup_source: { type: 'string', value: 'x' } } } : contact };
+    });
+
+    const signups = await listSignups('waitlist');
+    expect(signups.map(({ source }) => source)).toEqual(['x', 'unknown']);
+    expect(calls.some(({ path }) => path.includes('segment_id=seg-w') && path.includes('after=c1'))).toBe(true);
+  });
+
+  test('is empty, and creates nothing, before anybody has joined', async () => {
+    mockApi(() => list([]));
+    expect(await listSignups('waitlist')).toEqual([]);
+    expect(calls.every(({ method }) => method === 'GET')).toBe(true);
   });
 });

@@ -32,6 +32,7 @@
     "validate:daily-artifacts": "rm -rf .generated/scripts && tsc -p tsconfig.scripts.json && node .generated/scripts/scripts/validate-daily-artifacts.js",
     "run:sunday-digest": "rm -rf .generated/scripts && tsc -p tsconfig.scripts.json && node .generated/scripts/scripts/run-sunday-digest-pipeline.js",
     "send:newsletter": "rm -rf .generated/scripts && tsc -p tsconfig.scripts.json && node .generated/scripts/scripts/send-newsletter.js",
+    "send:weekly-numbers": "rm -rf .generated/scripts && tsc -p tsconfig.scripts.json && node .generated/scripts/scripts/send-weekly-numbers.js",
     "smoke:resend": "rm -rf .generated/scripts && tsc -p tsconfig.scripts.json && node .generated/scripts/scripts/smoke-resend.js",
     "smoke:llm": "rm -rf .generated/scripts && tsc -p tsconfig.scripts.json && node .generated/scripts/scripts/smoke-llm.js"
   },
