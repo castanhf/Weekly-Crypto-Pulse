@@ -2,11 +2,10 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { createSignupToken } from '../lib/signup/signup-token';
+
 const reportsDirectory = path.join(process.cwd(), 'data/reports');
 const dailiesDirectory = path.join(process.cwd(), 'data/dailies');
-
-// Keep in sync with components/pro/pro-cta.tsx (D-19).
-const PRO_COMING_SOON_NOTE = "Premium plans — coming soon. We're building deeper analysis for readers who want more.";
 
 type ReportArtifact = Readonly<{
   report: Readonly<{
@@ -52,31 +51,29 @@ const getLatestDailySlug = (): string => {
   return latestDailyFile.replace(/\.json$/, '');
 };
 
-test('homepage renders and links to latest report', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+test('visitors land on the reports, with the first one in view', async ({ page, request }) => {
+  const response = await request.get('/?utm_source=x', { maxRedirects: 0 });
+  expect(response.status()).toBe(307);
+  expect(response.headers()['location']).toBe('/reports?utm_source=x');
 
-  await expect(page.getByRole('heading', { level: 1, name: /read the market\. then decide how deep you need to go\./i })).toBeVisible();
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/reports$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/reports$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'What moved crypto, and why.' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('heading', { level: 2 }).first()).toBeInViewport({ ratio: 1 });
 
   const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
   await expect(primaryNavigation.getByRole('link', { name: 'Reports' })).toBeVisible();
   await expect(primaryNavigation.getByRole('link', { name: 'Pro' })).toBeVisible();
-  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toBeVisible();
-  await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).toBeVisible();
+  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toBeHidden();
   await expect(primaryNavigation.getByRole('link', { name: 'Pricing' })).toHaveCount(0);
-
-  const latestReportLink = page.getByRole('link', { name: 'Read latest free report' });
-  await expect(latestReportLink).toBeVisible();
-  await expect(latestReportLink).toHaveAttribute('href', `/reports/${getLatestReportSlug()}`);
-  await expect(page.getByRole('link', { name: 'Explore Pro products' })).toBeVisible();
 });
 
 test('/reports lists report items', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/reports');
 
-  await expect(page.getByRole('heading', { level: 1, name: /all reports, free to read\./i })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Compare Weekly Pro and Monthly Bundle' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Reports' })).toHaveAttribute(
     'aria-current',
     'page'
@@ -86,15 +83,29 @@ test('/reports lists report items', async ({ page }) => {
     'page'
   );
 
-  const reportItems = page.getByRole('listitem');
-  expect(await reportItems.count()).toBeGreaterThan(0);
+  const list = page.getByRole('main').getByRole('listitem');
+  await expect(list.getByText('Weekly', { exact: true }).first()).toBeVisible();
+  await expect(list.getByText('Daily', { exact: true }).first()).toBeVisible();
+  await expect(list.getByText(/^(risk-on|risk-off|range-bound|transition)$/i)).toHaveCount(0);
+
+  // 20 reports, with the newsletter form after the third.
+  await expect(list).toHaveCount(21);
+  await expect(list.nth(3).getByRole('button', { name: 'Get the free report' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'See all reports' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'All reports' })).toBeVisible();
+  expect(await list.count()).toBeGreaterThan(200);
+  await list.nth(50).getByRole('link').click();
+  await expect(page.getByRole('link', { name: 'Back to all reports' })).toBeVisible();
+  await page.getByRole('link', { name: 'Back to all reports' }).click();
+  await expect(page).toHaveURL(/\/reports\/archive$/);
 });
 
 test('/reports/[slug] renders report headings', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/reports');
 
-  const firstReportLink = page.getByRole('link', { name: 'Read free report' }).first();
+  const firstReportLink = page.locator(`main a[href="/reports/${getLatestReportSlug()}"]`);
   await expect(firstReportLink).toBeVisible();
   await firstReportLink.click();
 
@@ -106,41 +117,116 @@ test('/reports/[slug] renders report headings', async ({ page }) => {
     'page'
   );
 
-  const proPackCta = page.getByRole('button', { name: 'Coming soon' });
-  await expect(proPackCta).toHaveCount(1);
-  await expect(proPackCta).toBeVisible();
-  await expect(proPackCta).toBeDisabled();
-  await expect(page.getByText(PRO_COMING_SOON_NOTE)).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Join the waitlist' }).click();
+  await expect(page).toHaveURL(/\/pro$/);
 });
 
-test('/pro renders with checkout paused', async ({ page }) => {
+test('opening an article from a scrolled list starts at the title, clear of the sticky header', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/reports');
+
+  const articleLink = page.getByRole('main').getByRole('listitem').nth(8).getByRole('heading', { level: 2 }).getByRole('link');
+  await articleLink.scrollIntoViewIfNeeded();
+  const listScrollY = await page.evaluate(() => window.scrollY);
+  expect(listScrollY).toBeGreaterThan(0);
+
+  await articleLink.click();
+  await expect(page).toHaveURL(/\/reports\/.+/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+  // A smooth scroll takes a moment to settle, so poll instead of measuring once.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  const headerBox = await page.getByRole('banner').first().boundingBox();
+  const titleBox = await page.getByRole('heading', { level: 1 }).boundingBox();
+  expect(titleBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/reports$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(listScrollY - 50);
+});
+
+test('the back arrow returns to the same place in the list, or to the list after a direct visit', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  const backArrow = page.getByRole('link', { name: 'Back to all reports' });
+
+  await page.goto('/reports');
+  await expect(backArrow).toHaveCount(0);
+  const articleLink = page.getByRole('main').getByRole('listitem').nth(4).getByRole('heading', { level: 2 }).getByRole('link');
+  await articleLink.scrollIntoViewIfNeeded();
+  const listScrollY = await page.evaluate(() => window.scrollY);
+  await articleLink.click();
+  await expect(page).toHaveURL(/\/reports\/.+/);
+  await backArrow.click();
+  await expect(page).toHaveURL(/\/reports$/);
+  await expect.poll(() => page.evaluate((y) => Math.abs(window.scrollY - y), listScrollY)).toBeLessThan(50);
+
+  await page.goto(`/reports/${getLatestDailySlug()}`);
+  await backArrow.click();
+  await expect(page).toHaveURL(/\/reports$/);
+});
+
+test('the Bitcoin page links each move to its report, and Bitcoin reports link back', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/coins/bitcoin');
+  await expect(page.getByRole('heading', { level: 1, name: 'Bitcoin: what moved it, and why.' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Bitcoin price from/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'CoinGecko API' })).toBeVisible();
+
+  const main = page.getByRole('main');
+  await expect(main.getByRole('button', { name: 'Get the free report' })).toHaveCount(1);
+  const olderDay = main.locator('details').getByRole('link').first();
+  await expect(olderDay).toBeHidden();
+  await main.getByText(/^Show \d+ older days$/).click();
+  await expect(olderDay).toBeVisible();
+
+  // Every older day has Bitcoin in its headline, so its report links to this page.
+  await olderDay.click();
+  await expect(page).toHaveURL(/\/reports\/.+/);
+  await page.getByRole('link', { name: 'Back to all reports' }).click();
+  await expect(page).toHaveURL(/\/coins\/bitcoin$/);
+  await page.goForward();
+  await page.getByRole('link', { name: 'More on Bitcoin' }).click();
+  await expect(page).toHaveURL(/\/coins\/bitcoin$/);
+
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 852 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
+  }
+});
+
+test('/pro takes an email address for the waitlist', async ({ page }) => {
+  let sent: unknown;
+  await page.route('**/api/subscribe', async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ json: { success: true, alreadySent: false } });
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/pro');
 
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: /the decision layer on top of the free weekly\./i
+      name: 'Go deeper than the free reports.'
     })
   ).toBeVisible();
-  await expect(page.getByRole('heading', { level: 3, name: 'Weekly Crypto Pulse Pro — Single Issue' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 3, name: 'Weekly Crypto Pulse Pro — Monthly Bundle' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Pro' })).toHaveAttribute(
     'aria-current',
     'page'
   );
   await expect(page.getByRole('link', { name: /buy/i })).toHaveCount(0);
-  const comingSoonButtons = page.getByRole('button', { name: 'Coming soon' });
-  await expect(comingSoonButtons).toHaveCount(4);
-  for (const button of await comingSoonButtons.all()) {
-    await expect(button).toBeDisabled();
-    await expect(button).toHaveAttribute('aria-disabled', 'true');
-  }
-  await expect(page.getByRole('heading', { level: 2, name: 'Choose your coverage' })).toBeVisible();
+
+  const main = page.getByRole('main');
+  await expect(main.getByText('joining it does not reserve a place')).toBeVisible();
+  await expect(main.getByRole('checkbox')).toHaveCount(0);
+  await expect(main.getByRole('button', { name: 'Join the waitlist' })).toBeInViewport({ ratio: 1 });
+  await main.getByLabel('Your email').fill('reader@example.com');
+  await main.getByRole('button', { name: 'Join the waitlist' }).click();
+  await expect(main.getByRole('heading', { name: 'One more step: check your inbox' })).toBeFocused();
+  expect(sent).toMatchObject({ email: 'reader@example.com', list: 'waitlist', daily: false });
 });
 
 test('checkout is paused: no page renders a Stripe link, a buy link or a price (D-19)', async ({ page, request }) => {
-  const paths = ['/', '/pro', '/reports', `/reports/${getLatestReportSlug()}`, `/reports/${getLatestDailySlug()}`];
+  const paths = ['/pro', '/coins/bitcoin', '/reports', '/reports/archive', `/reports/${getLatestReportSlug()}`, `/reports/${getLatestDailySlug()}`];
 
   for (const pagePath of paths) {
     const response = await request.get(pagePath);
@@ -159,26 +245,37 @@ test('checkout is paused: no page renders a Stripe link, a buy link or a price (
   }
 });
 
-test('single-page navigation items only activate on their exact routes', async ({ page }) => {
+test('secondary pages open from the header menu and only activate on their exact routes', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
   const primaryNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
+  const openMenu = () => primaryNavigation.getByRole('button', { name: 'Open menu' }).click();
 
-  await page.goto('/methodology');
+  await page.goto('/reports');
+  await openMenu();
+  await primaryNavigation.getByRole('link', { name: 'Methodology' }).click();
+  await expect(page).toHaveURL(/\/methodology$/);
+  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toBeHidden();
+
+  await openMenu();
   await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).toHaveAttribute('aria-current', 'page');
   await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).not.toHaveAttribute('aria-current', 'page');
 
-  await page.goto('/disclaimer');
-  await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).toHaveAttribute('aria-current', 'page');
+  const notFoundResponse = await page.goto('/methodology/not-a-real-page');
+  expect(notFoundResponse?.status()).toBe(404);
+  await openMenu();
   await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).not.toHaveAttribute('aria-current', 'page');
+});
 
-  const methodologyNotFoundResponse = await page.goto('/methodology/not-a-real-page');
-  expect(methodologyNotFoundResponse?.status()).toBe(404);
-  await expect(primaryNavigation.getByRole('link', { name: 'Methodology' })).not.toHaveAttribute('aria-current', 'page');
-
-  const disclaimerNotFoundResponse = await page.goto('/disclaimer/not-a-real-page');
-  expect(disclaimerNotFoundResponse?.status()).toBe(404);
-  await expect(primaryNavigation.getByRole('link', { name: 'Disclaimer' })).not.toHaveAttribute('aria-current', 'page');
+test('the header stays on one short line on narrow screens', async ({ page }) => {
+  for (const width of [320, 375, 393, 1280]) {
+    await page.setViewportSize({ width, height: 852 });
+    // Article pages carry the back arrow, so their header is the fullest one.
+    await page.goto(`/reports/${getLatestReportSlug()}`);
+    const headerBox = await page.getByRole('banner').first().boundingBox();
+    expect(headerBox!.height, `${width}px`).toBeLessThanOrEqual(64);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
+  }
 });
 
 test('invalid report slug returns 404 content', async ({ page }) => {
@@ -186,4 +283,60 @@ test('invalid report slug returns 404 content', async ({ page }) => {
 
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1, name: 'Report not found' })).toBeVisible();
+});
+
+test('signing up asks the reader to check their inbox and sends where the visit came from', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  let status = 429;
+  let sent: unknown;
+  await page.route('**/api/subscribe', async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status, json: {} });
+  });
+
+  // Moving to another page of the site must not lose the source.
+  await page.goto('/?utm_source=x');
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Pro' }).click();
+  await expect(page).toHaveURL(/\/pro$/);
+
+  const footer = page.getByRole('contentinfo');
+  await footer.getByLabel('Your email').fill('reader@example.com');
+  await footer.getByRole('button', { name: 'Get the free report' }).click();
+  await expect(footer.getByRole('alert')).toHaveText(/wait 10 minutes/i);
+
+  status = 200;
+  await footer.getByLabel('Also send me the daily report').check();
+  await footer.getByRole('button', { name: 'Get the free report' }).click();
+  await expect(footer.getByRole('heading', { name: 'One more step: check your inbox' })).toBeFocused();
+  await expect(footer.getByText('reader@example.com')).toBeVisible();
+  expect(sent).toEqual({ email: 'reader@example.com', list: 'newsletter', daily: true, topicRef: '', source: 'x' });
+});
+
+test('a confirmation link asks for one more tap, and an invalid one offers a new link', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+
+  const token = createSignupToken({ list: 'newsletter', email: 'reader@example.com', daily: false, source: 'direct' });
+  await page.goto(`/subscribe/confirm/${token}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Ready to confirm?' })).toBeVisible();
+  await expect(page.getByText('reader@example.com')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Yes, sign me up' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Primary navigation' })).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+
+  const waitlistToken = createSignupToken({ list: 'waitlist', email: 'reader@example.com', daily: false, source: 'direct' });
+  await page.goto(`/subscribe/confirm/${waitlistToken}`);
+  await expect(page.getByRole('button', { name: 'Yes, join the waitlist' })).toBeVisible();
+
+  await page.goto('/subscribe/confirm/forged');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Ask for a new link here' })).toHaveAttribute('href', '/pro');
+  await expect(page.getByRole('heading', { level: 1, name: 'This link does not work.' })).toBeVisible();
+  await expect(page.getByLabel('Your email')).toHaveCount(1);
+
+  await page.goto('/subscribe/confirmed');
+  await expect(page.getByRole('heading', { level: 1, name: 'You are in.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read it now' })).toHaveAttribute('href', `/reports/${getLatestReportSlug()}`);
+
+  await page.goto('/subscribe/waitlist');
+  await expect(page.getByRole('heading', { level: 1, name: 'You are on the list.' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('button', { name: 'Get the free report' })).toBeVisible();
 });

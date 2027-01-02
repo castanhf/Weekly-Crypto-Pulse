@@ -30,42 +30,57 @@ const baseReport: Report = {
 };
 
 describe('composeWeeklyEmail', () => {
-  it('produces a subject with the em-dash format', () => {
-    const { subject } = composeWeeklyEmail(baseReport);
-    expect(subject).toBe('Weekly Crypto Pulse — Bitcoin rallies to new highs as ETF flows accelerate');
-  });
-
-  it('uses plainspokenOpening headline when available', () => {
-    const reportWithOpening: Report = {
-      ...baseReport,
-      plainspokenOpening: {
-        headline: 'Six straight weeks of ETF buying, and this week broke the record',
-        body: 'A longer plainspoken body goes here with 200-300 words of prose.'
-      }
+  it('uses the email teaser when the report has one', () => {
+    const emailTeaser = {
+      subject: 'Coinbase lost $86 million on Christmas Day',
+      hook: 'Bitcoin still ended the week higher.',
+      alsoInside: [{ lead: 'Zcash jumped 19%.', detail: 'What sent it up.' }]
     };
-    const { subject, htmlBody, plaintextBody } = composeWeeklyEmail(reportWithOpening);
-    expect(subject).toContain('ETF buying');
-    expect(htmlBody).toContain('Six straight weeks');
-    expect(plaintextBody).toContain('Six straight weeks');
+    const { subject, htmlBody, plaintextBody } = composeWeeklyEmail({ ...baseReport, emailTeaser });
+    expect(subject).toBe(emailTeaser.subject);
+    for (const body of [htmlBody, plaintextBody]) {
+      expect(body).toContain(emailTeaser.hook);
+      expect(body).toContain('What sent it up.');
+    }
   });
 
-  it('falls back to metadata headline when plainspokenOpening is absent', () => {
-    const { subject, htmlBody, plaintextBody } = composeWeeklyEmail(baseReport);
-    expect(subject).toContain('Bitcoin rallies');
-    expect(htmlBody).toContain('Bitcoin rallies to new highs');
-    expect(plaintextBody).toContain('Bitcoin rallies to new highs');
+  it('falls back to the headline and the first sentence of the summary', () => {
+    const { subject, plaintextBody, htmlBody } = composeWeeklyEmail(baseReport);
+    expect(subject).toBe('Bitcoin rallies to new highs as ETF flows accelerate');
+    expect(plaintextBody).toContain('Bitcoin broke $100K on strong ETF inflows.');
+    expect(plaintextBody).not.toContain('ETH lagged');
+    expect(htmlBody).not.toContain('ALSO INSIDE');
+  });
+
+  it('never puts the long opening text in the email', () => {
+    const plainspokenOpening = { headline: 'Other headline', body: 'A long opening.' };
+    const { htmlBody, plaintextBody } = composeWeeklyEmail({ ...baseReport, plainspokenOpening });
+    expect(htmlBody + plaintextBody).not.toContain('A long opening.');
+  });
+
+  it('shows Bitcoin, Fear & Greed and the biggest other move in either direction', () => {
+    const mover = (symbol: string, name: string, changePct7d: number) => ({ symbol, name, changePct7d, catalyst: 'c' });
+    const { plaintextBody } = composeWeeklyEmail({
+      ...baseReport,
+      movers: [mover('SOL', 'Solana', 9.1), mover('ZEC', 'Zcash', -21.55), mover('BTC', 'Bitcoin', 5.88)]
+    });
+    expect(plaintextBody).toContain('Bitcoin, 7 days: +5.9%\nFear & Greed: 72 / 100\nZcash, 7 days: −21.6%');
+    expect(plaintextBody).not.toContain('Solana');
+  });
+
+  it('shows the contact address, and the unsubscribe link when given', () => {
+    const withLink = composeWeeklyEmail(baseReport, { unsubscribeUrl: '{{{UNSUBSCRIBE}}}' });
+    expect(withLink.htmlBody).toContain('href="{{{UNSUBSCRIBE}}}"');
+    expect(withLink.plaintextBody).toContain('{{{UNSUBSCRIBE}}}');
+    const { htmlBody } = composeWeeklyEmail(baseReport);
+    expect(htmlBody).toContain('mailto:hello@weekly-crypto-pulse.com');
+    expect(htmlBody).not.toContain('Unsubscribe');
   });
 
   it('includes a CTA link to the report URL', () => {
     const { htmlBody, plaintextBody } = composeWeeklyEmail(baseReport);
     expect(htmlBody).toContain('/reports/2026-05-12-bitcoin-rallies-to-new-highs');
     expect(plaintextBody).toContain('/reports/2026-05-12-bitcoin-rallies-to-new-highs');
-  });
-
-  it('includes an opt-in prompt for daily emails', () => {
-    const { htmlBody, plaintextBody } = composeWeeklyEmail(baseReport);
-    expect(htmlBody.toLowerCase()).toContain('daily');
-    expect(plaintextBody.toLowerCase()).toContain('daily');
   });
 
   it('HTML body starts with a valid doctype', () => {
@@ -91,7 +106,7 @@ describe('composeWeeklyEmail', () => {
     expect(htmlBody).toContain('&lt;5%&gt;');
   });
 
-  it('includes a hidden preheader span drawn from the report summary', () => {
+  it('includes a hidden preheader span', () => {
     const { htmlBody } = composeWeeklyEmail(baseReport);
     expect(htmlBody).toContain('display:none;max-height:0;overflow:hidden');
     expect(htmlBody).toContain('Bitcoin broke $100K');

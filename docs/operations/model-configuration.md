@@ -37,7 +37,7 @@ The Anthropic provider sends `request.model` unchanged, so the constant is the m
 | Claude Haiku 4.5 | $1 | $5 |
 | Claude Sonnet 4.6 | $3 | $15 |
 
-Each call logs its token usage (`"event":"usage"` lines in the workflow log), so the cost of a run can be checked against these prices.
+Each call logs its token usage (`"event":"usage"` lines in the workflow log), and the operator gets the cost of each report by email every week (see `email-distribution.md`). The prices used there are in `lib/llm/prices.ts`: keep both in step.
 
 ## Swapping Models
 

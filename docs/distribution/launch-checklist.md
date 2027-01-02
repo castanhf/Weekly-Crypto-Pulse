@@ -14,8 +14,9 @@ This checklist covers the weekly report launch workflow in a static-first setup 
 - [ ] Confirm the new report JSON exists in `data/reports/` with the expected date and slug.
 - [ ] Validate artifacts locally with `npm run validate:reports`.
 - [ ] Start the app (`npm run dev`) and verify:
-  - [ ] Home page (`/`)
-  - [ ] Reports archive (`/reports`)
+  - [ ] Root (`/`) redirects to the reports
+  - [ ] Latest reports (`/reports`)
+  - [ ] All reports (`/reports/archive`)
   - [ ] New report page (`/reports/[slug]`)
   - [ ] Methodology (`/methodology`)
   - [ ] Disclaimer (`/disclaimer`)

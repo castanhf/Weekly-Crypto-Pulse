@@ -44,26 +44,27 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: |
           SKIP=false
+          # Reports are named after the Monday (UTC) of their week.
+          MONDAY=$(date -u -d "-$(( $(date -u +%u) - 1 )) days" +%Y-%m-%d)
           if [[ "$FORCE" != "true" ]]; then
-            # Reports are named after the Monday (UTC) of their week.
-            MONDAY=$(date -u -d "-$(( $(date -u +%u) - 1 )) days" +%Y-%m-%d)
             git fetch --quiet --depth=1 origin "$GITHUB_REF_NAME"
             if git ls-tree --name-only FETCH_HEAD data/reports/ | grep -q "^data/reports/${MONDAY}-"; then
               echo "Report for the week of $MONDAY already exists on $GITHUB_REF_NAME; skipping this run."
               SKIP=true
+              # The email step below needs the published file.
+              git checkout --quiet FETCH_HEAD -- data/reports
             fi
           fi
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+          echo "monday=$MONDAY" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js
-        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '24'
           cache: npm
 
       - name: Install dependencies
-        if: steps.guard.outputs.skip != 'true'
         run: npm ci
 
       - name: Research and generate weekly report input
@@ -76,9 +77,6 @@ jobs:
       - name: Generate weekly report artifact
         if: steps.guard.outputs.skip != 'true'
         run: npm run generate:local-report
-        env:
-          BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
-          BEEHIIV_PUBLICATION_ID: ${{ secrets.BEEHIIV_PUBLICATION_ID }}
 
       - name: Validate generated report artifacts
         if: steps.guard.outputs.skip != 'true'
@@ -115,6 +113,17 @@ jobs:
         env:
           # Minimal secret surface: only the default repository token is used for push.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # After the push: waits until the page is online, then emails subscribers
+      # (D-21). Also runs when the guard skipped, so the backup run retries a
+      # send that failed. An edition is never sent twice, and old ones never.
+      - name: Email subscribers
+        if: github.ref_name == 'main'
+        env:
+          NEWSLETTER_SEND_ENABLED: ${{ vars.NEWSLETTER_SEND_ENABLED }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EDITION_DATE: ${{ steps.guard.outputs.monday }}
+        run: npm run send:newsletter -- weekly "$EDITION_DATE"
 
       # Email the operator on any failure or timeout, so a broken pipeline is
       # never silent.

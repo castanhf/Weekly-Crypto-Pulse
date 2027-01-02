@@ -11,7 +11,7 @@ const ENTRY_POINTS_REQUIRING_DOTENV = [
   'scripts/generate-daily-input.ts',
   'scripts/generate-daily-report.ts',
   'scripts/review-daily-report.ts',
-  'scripts/smoke-beehiiv.ts',
+  'scripts/send-newsletter.ts',
   'scripts/smoke-llm.ts',
 ] as const;
 

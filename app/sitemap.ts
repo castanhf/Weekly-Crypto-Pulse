@@ -4,8 +4,6 @@ import { loadAllArtifacts } from '@/lib/reports/artifact-repository';
 import { getAllReports } from '@/lib/reports/report-repository';
 import { getDiscoverableRoutes, getSiteOrigin } from '@/lib/seo';
 
-const DAILY_SITEMAP_LIMIT = 30;
-
 const toIsoDate = (value: string): string => new Date(value).toISOString();
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,8 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = getDiscoverableRoutes().map((path) => ({
     url: `${siteOrigin}${path}`,
-    changeFrequency: path === '/' ? 'weekly' : 'monthly',
-    priority: path === '/' ? 1.0 : path === '/reports' ? 0.8 : 0.5
+    changeFrequency: path.startsWith('/reports') || path.startsWith('/coins/') ? 'daily' : 'monthly',
+    priority: path === '/reports' ? 1.0 : 0.5
   }));
 
   const weeklyRoutes: MetadataRoute.Sitemap = getAllReports().map((report) => ({
@@ -26,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const dailyRoutes: MetadataRoute.Sitemap = loadAllArtifacts()
     .filter((a) => a.kind === 'daily')
-    .slice(0, DAILY_SITEMAP_LIMIT)
     .map((a) => ({
       url: `${siteOrigin}/reports/${a.slug}`,
       lastModified: toIsoDate(a.publishedAt),

@@ -14,7 +14,7 @@ Every Monday at 06:00 UTC, a Vercel Cron Job starts the GitHub Actions workflow 
 
 1. Fetches market data (CoinGecko top assets, dominance, snapshot; Alternative.me Fear & Greed; DeFiLlama TVL).
 2. Calls an LLM (Anthropic Claude) to generate a structured weekly artifact.
-3. Validates the artifact against a versioned JSON schema (`weekly@1.3`).
+3. Validates the artifact against a versioned JSON schema (`weekly@1.4`).
 4. Commits the artifact to the repo and triggers a Vercel redeploy.
 5. Site rebuilds; new report is live.
 
@@ -30,7 +30,7 @@ flowchart TD
     Cron --> Actions[GitHub Actions workflow]
     Actions --> Fetch[Data Fetch Layer<br/>CoinGecko · Fear&Greed · DeFiLlama]
     Fetch --> LLM[LLM Client<br/>Anthropic Claude<br/>Exponential backoff · Typed errors]
-    LLM --> Schema[Schema Validator<br/>weekly@1.3 · Version dispatch]
+    LLM --> Schema[Schema Validator<br/>weekly@1.4 · Version dispatch]
     Schema --> Commit[Commit JSON Artifact]
     Commit --> Vercel[Vercel Redeploy<br/>Static Generation]
     Vercel --> Site[Public Site + RSS]
@@ -64,7 +64,7 @@ If you're reading this to evaluate the work, these are the parts that took real 
 
 ### Versioned artifact schema with version-dispatched validation
 
-`lib/reports/artifact-validator.ts` ships `weekly@1.3` and `daily@1.2`. Validator dispatches per-version. Legacy `1.0` artifacts remain valid forever — the alternative is forced archive migrations every time the schema moves.
+`lib/reports/artifact-validator.ts` ships `weekly@1.4` and `daily@1.2`. Validator dispatches per-version. Legacy `1.0` artifacts remain valid forever — the alternative is forced archive migrations every time the schema moves.
 
 ### Discriminated-union repository over heterogeneous artifacts
 

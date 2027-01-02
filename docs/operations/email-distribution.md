@@ -1,116 +1,58 @@
 # Email Distribution
 
-## Current State
+Resend sends every newsletter (D-21). Signup and confirmation are described in `security.md` and D-21; this page covers the automatic daily and weekly emails.
 
-Email distribution is **deferred** as of R2.1.1.
+## How an edition is sent
 
-### Reason
+1. The pipeline generates the edition, commits it and pushes it to `main`. Vercel then publishes the site.
+2. The workflow's last step runs `npm run send:newsletter -- daily|weekly YYYY-MM-DD`.
+3. The script waits until the page answers with 200, checking every 15 seconds for up to 10 minutes.
+4. It creates one Resend broadcast, named `daily-<date>` or `weekly-<date>`, and sends it.
 
-Beehiiv's API has two surfaces:
+| Email | Goes to | Layout |
+|---|---|---|
+| Weekly | Everybody in the `Newsletter` segment | `compose-weekly-email.ts` |
+| Daily | People in that segment who chose the `Daily email` topic | `compose-daily-email.ts` |
+| Sunday digest | Off (D-10) | `compose-sunday-digest.ts` |
 
-1. **API access** — subscriber management, publication info, segments, reading data. Available on all plans (including the free Launch tier).
-2. **Send API** — programmatic triggering of broadcast sends. **Available only on Enterprise tier (custom pricing).**
+Both use `lib/email/newsletter-layout.ts`. The daily is built from the published briefing, with no extra model call.
 
-The Crypto Pulse pipeline is designed to autonomously send daily and weekly emails via the Send API. Beehiiv's pricing structure makes this prohibitive at pre-revenue scale: Enterprise tier requires custom pricing typically in the hundreds of dollars per month range.
+## What is never sent
 
-The 403 error on `POST /publications/{pubId}/posts` is structurally expected — the operator's Beehiiv account has API access but not Send API access. This was surfaced in production during R2.1.1 validation.
+- The same edition twice: a broadcast name is used once, so a re-run is safe.
+- Old editions: a daily more than 2 days old or a weekly more than 6 days old.
+- The "markets are quiet" placeholder.
+- Anything from a branch other than `main`.
 
----
+## Switches
 
-## Architectural response
+Both are repository variables in GitHub (Settings → Secrets and variables → Actions → Variables). Any value other than `true` means off.
 
-- The Beehiiv integration code is **preserved** in `lib/email/beehiiv.ts` and `lib/email/beehiiv-email-sender.ts` for future reuse.
-- Pipeline orchestrators are decoupled from Beehiiv specifically via the `EmailSender` interface (`lib/email/email-sender.ts`).
-- A `NoOpEmailSender` is the default implementation when `BEEHIIV_BROADCAST_ENABLED` is unset or `false`.
-- Pipelines run cleanly with email disabled — content publishing is unaffected.
+| Variable | Controls |
+|---|---|
+| `NEWSLETTER_SEND_ENABLED` | Daily and weekly emails |
+| `SUNDAY_DIGEST_ENABLED` | Sunday digest. Keep off (D-10) |
 
-### Interface methods
+To stop all emails, set `NEWSLETTER_SEND_ENABLED` to `false`. Publishing is not affected.
 
-```typescript
-interface EmailSender {
-  sendDailyDigest(slug: string, targetDate: string): Promise<void>;
-  sendWeeklyEmail(artifact: ReportArtifact): Promise<void>;
-  sendSundayDigest(weekDailies: ReadonlyArray<DailyArtifact>, framing: string): Promise<void>;
-}
-```
+## When something fails
 
-The interface is intentionally minimal — it reflects exactly what the pipeline orchestrators need, nothing more.
+The report is already published, so only the email is missing. The operator gets the pipeline failure email, and the backup run at 06:23 UTC tries the send again. To retry by hand, start the workflow again on `main` with no inputs: it skips the generation and sends only what is missing.
 
----
+## Checks
 
-## Re-enabling email distribution
+- `Resend live test` workflow: sends one real broadcast to the operator and proves that a repeat is blocked.
+- Limits of the free plan: 1,000 contacts, 3 segments, 100 transactional emails per day (confirmations).
 
-When subscriber count or revenue justifies revisiting, choose one of the following paths.
+## Weekly numbers for the operator
 
-### Option A — Upgrade Beehiiv to Enterprise
+The `Weekly numbers` workflow emails the operator every Monday at about 09:17 UTC. Start it by hand to get the email sooner (at most one per UTC day). It shows:
 
-1. Contact Beehiiv sales for Enterprise pricing
-2. Verify the upgraded API key has Send API access by checking that `POST /publications/{pubId}/posts` returns 200 (not 403):
-   ```bash
-   npm run smoke:beehiiv
-   # Smoke test validates read-side only. To verify send access, run a test pipeline
-   # against the staging environment or a non-subscriber test email.
-   ```
-3. Set `BEEHIIV_BROADCAST_ENABLED=true` in:
-   - `.env.local` (local dev)
-   - Vercel environment variables (production)
-   - GitHub Actions repository secrets (CI pipeline)
-4. Pipelines automatically resume using `BeehiivEmailSender`
+- Active readers and waitlist names, how many are new, and where the new ones came from (the `signup_source` saved with each contact).
+- The estimated cost and the editor rounds of each report, read from the pipeline logs of the last 7 days. A daily that the editor never approved is marked.
 
-### Option B — Migrate to a different ESP
+Workflow logs are public, so the script never prints the numbers. To measure a link you share, add `?utm_source=name` to it.
 
-1. Choose an alternative (Resend, Buttondown, Mailgun, or similar) that includes Send API on affordable plans
-2. Create a new implementation of the `EmailSender` interface:
-   ```
-   lib/email/resend-email-sender.ts   (example)
-   ```
-3. Update `createEmailSender()` in `lib/email/email-sender-factory.ts` to return the new implementation
-4. Add the new ESP's credentials to `.env.example` and `.env.local`
-5. Update this document and `docs/operations/beehiiv-integration.md`
-6. The pipeline orchestrators (`run-daily-pipeline.ts`, `run-sunday-digest-pipeline.ts`, `generate-local-report.ts`) do not change — they only know about the interface
+## Changing the service
 
-The `EmailSender` interface is designed minimally to match what the pipelines need now. If a new ESP requires different composition or delivery semantics, extend the interface at that point rather than speculatively.
-
----
-
-## Smoke testing
-
-`npm run smoke:beehiiv` validates the Beehiiv integration's read-side connectivity (auth, publication, segment lookup). With email distribution disabled, this is informational — it verifies Beehiiv account configuration but does not affect pipeline operation.
-
-When email is re-enabled (Option A), expand smoke tests to validate actual send access:
-- Verify `POST /publications/{pubId}/posts` returns 200 (not 403) with the upgraded key
-- Send a test broadcast to a single-subscriber test segment before enabling on production
-
----
-
-## Runtime behavior when disabled
-
-Each pipeline logs:
-
-```
-[pipeline] INFO: Email distribution is disabled (BEEHIIV_BROADCAST_ENABLED=false).
-[pipeline]   Reason: Beehiiv Send API requires Enterprise tier; deferred to future release.
-[pipeline]   To re-enable: set BEEHIIV_BROADCAST_ENABLED=true and upgrade Beehiiv plan,
-[pipeline]                 or migrate to a different ESP per docs/operations/email-distribution.md.
-```
-
-The pipeline exits 0 and the artifact is committed normally.
-
----
-
-## Email template considerations
-
-The HTML email templates (`lib/email/compose-*.ts`) produce complete HTML documents, not partial fragments. Each template follows these conventions:
-
-### What's in place
-
-- **Inline styles only** — no external CSS. Required for broad email client compatibility.
-- **Preheader text** — a hidden `<span style="display:none;max-height:0;overflow:hidden;mso-hide:all">` immediately after `<body>` open, populated from the content summary (first 140 chars). Controls the preview snippet shown in most inbox clients.
-- **Apple message-reformatting guard** — `<meta name="x-apple-disable-message-reformatting">` prevents Apple Mail from resizing or recoloring text.
-- **HTML escaping** — all user-supplied strings are run through `escapeHtml()` before interpolation.
-
-### Known limitations (deferred)
-
-- **No `<table>` layout** — templates use `<div>`/`<main>` with `max-width`. Outlook 2016 and earlier requires table-based layout for reliable rendering. Given the current platform (Beehiiv handles final delivery), Beehiiv may apply its own wrapper. If direct SMTP delivery is added, evaluate converting to a table skeleton at that point.
-- **No dark-mode `@media` query** — templates hard-code the dark canvas background. Apple Mail and a few other clients support `@media (prefers-color-scheme)` in `<style>` tags, but this is speculative optimization. Deferred.
-- **No unsubscribe link in template** — the unsubscribe mechanism is Beehiiv-managed. If a different ESP is adopted, add a one-click unsubscribe header and footer link to comply with CAN-SPAM / GDPR requirements at that time.
+The pipelines only know the `EmailSender` interface (`lib/email/email-sender.ts`, D-05). Add a class that implements it and use it in `scripts/send-newsletter.ts` and `scripts/run-sunday-digest-pipeline.ts`.

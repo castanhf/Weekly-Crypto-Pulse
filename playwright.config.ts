@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const port = Number(process.env.PORT ?? 3000);
+// Lets the tests open a real confirmation link. Never a production value.
+process.env.SIGNUP_TOKEN_SECRET ??= 'e2e-only-secret-e2e-only-secret-0000';
+
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://127.0.0.1:${port}`;
 
 export default defineConfig({

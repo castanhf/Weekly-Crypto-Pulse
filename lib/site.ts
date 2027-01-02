@@ -15,6 +15,10 @@ export const SITE_NAME = 'Crypto Pulse';
 // Web-facing surfaces (sitemap, robots, RSS, metadata) read from NEXT_PUBLIC_SITE_URL env var via lib/seo.ts.
 export const SITE_URL = 'https://weekly-crypto-pulse.com';
 
+export const CONTACT_EMAIL = 'hello@weekly-crypto-pulse.com';
+
+export const EMAIL_FROM = `${SITE_NAME} <${CONTACT_EMAIL}>`;
+
 // Cadence prefixes for per-artifact metadata (used in R2.1 for <title> and OG title per report).
 // Not used in site chrome — site chrome uses SITE_NAME exclusively.
 export const WEEKLY_TITLE_PREFIX = 'Weekly Crypto Pulse';

@@ -4,6 +4,10 @@ const withAnalyzer = withBundleAnalyzer({ enabled: process.env['ANALYZE'] === 't
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Visitors land on the reports (D-27). Temporary, so browsers and search engines do not make it permanent.
+  async redirects() {
+    return [{ source: '/', destination: '/reports', permanent: false }];
+  },
   async headers() {
     return [
       {
@@ -17,8 +21,8 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https:",
               "font-src 'self' data:",
-              "connect-src 'self' https://api.beehiiv.com",
-              "frame-src 'self' https://buy.stripe.com https://js.stripe.com https://embeds.beehiiv.com",
+              "connect-src 'self'",
+              "frame-src 'self' https://buy.stripe.com https://js.stripe.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self' https://buy.stripe.com",

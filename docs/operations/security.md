@@ -21,7 +21,6 @@ There is no SQL injection surface, no XSS via user-generated content, no IDOR, a
 | `NEXT_PUBLIC_SITE_URL` | Vercel env | Yes (NEXT_PUBLIC_) | Canonical URL — not sensitive |
 | `NEXT_PUBLIC_X_HANDLE` | Vercel env | Yes (NEXT_PUBLIC_) | Twitter handle — not sensitive |
 | `ENABLE_FULFILLMENT_ASSIST` | Local dev only | No | Enables internal fulfillment page locally; must not be set in production |
-| `BEEHIIV_API_KEY` | GitHub Actions secret (local: `.env`) | No | Live R2.1 (WCP-136) |
 
 ### NEXT_PUBLIC_ review
 
@@ -101,13 +100,14 @@ Dependabot (github-actions ecosystem) keeps SHAs updated automatically.
 | `ci.yml` | `contents: read` |
 | `weekly-report-automation.yml` | `contents: write` |
 | `llm-smoke.yml` | `contents: read` |
+| `resend-smoke.yml` | `contents: read` |
 | `codeql.yml` | `contents: read`, `security-events: write` |
 
 ### Workflow trigger safety
 
 No workflow uses `pull_request_target` (which runs untrusted code with repo secrets in scope). The `ci.yml` trigger is `pull_request` (safe — runs in the PR head context without access to secrets from the base repo). Verified.
 
-`llm-smoke.yml` also runs on `pull_request` and does use a secret (`ANTHROPIC_API_KEY`). It runs only for branches of this repository, whose authors already have write access; GitHub gives fork and Dependabot PRs no Actions secrets, and the job skips them.
+`llm-smoke.yml` and `resend-smoke.yml` also run on `pull_request` and do use secrets (`ANTHROPIC_API_KEY`; `RESEND_API_KEY` and `OPERATOR_EMAIL`). They run only for branches of this repository, whose authors already have write access; GitHub gives fork and Dependabot PRs no Actions secrets, and the jobs skip them.
 
 ---
 
@@ -124,7 +124,7 @@ Security headers are applied via `next.config.mjs` to all routes (`/(.*)`):
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Limits referrer leakage on cross-origin requests |
 | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), interest-cohort=()` | Disables browser features not used by the site |
 
-**CSP notes:** `'unsafe-inline'` and `'unsafe-eval'` in `script-src` are required by Next.js hydration. `'unsafe-inline'` in `style-src` is required by Tailwind. These are known limitations of Next.js + strict CSP and are not avoidable without nonce-based CSP (a more complex setup not warranted for this architecture). The `connect-src` and `frame-src` directives pre-allowlist Beehiiv (R2.1) and Stripe (active) to avoid revisiting headers at each feature addition.
+**CSP notes:** `'unsafe-inline'` and `'unsafe-eval'` in `script-src` are required by Next.js hydration. `'unsafe-inline'` in `style-src` is required by Tailwind. These are known limitations of Next.js + strict CSP and are not avoidable without nonce-based CSP (a more complex setup not warranted for this architecture). `frame-src` and `form-action` allow Stripe. Newsletter requests go to our own API routes, so no email provider is listed.
 
 ---
 
@@ -147,6 +147,16 @@ Both researcher pipelines include layered prompt-injection defenses:
 
 The following files contain hardcoded asset classification data that requires periodic review to remain accurate:
 - `lib/markets/asset-categories.ts` — `STABLECOIN_SYMBOLS` and `WRAPPED_DERIVATIVE_SYMBOLS` sets. Review quarterly (next review: 2026-08-07) to add newly launched stablecoins or wrapped tokens that appear in the top-50.
+
+---
+
+## Newsletter signup
+
+`POST /api/subscribe` is public and sends email, so it is the endpoint most open to abuse. Design and limits: D-21.
+
+- The per-IP limit is a rule in the Vercel Firewall, not in code. The free plan includes one such rule per project. If it is removed, only the hidden field and the 10-minute limit per address remain.
+- Confirmation links are encrypted and authenticated (AES-256-GCM). A changed, expired or invented link is rejected. Rotating `SIGNUP_TOKEN_SECRET` breaks links already sent and nothing else.
+- Logs record the error message from Resend, never the address or the link.
 
 ---
 

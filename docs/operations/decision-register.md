@@ -8,7 +8,7 @@ This file records architectural and operational decisions that shaped the projec
 
 **Decision:** Minimal env vars; justified additions only.
 
-**Current set (7 live, excluding auto-injected GITHUB_TOKEN and dev-only ENABLE_FULFILLMENT_ASSIST and NEXT_PUBLIC_ANALYTICS_ENABLED):**
+**Current set (8 live, excluding auto-injected GITHUB_TOKEN and dev-only ENABLE_FULFILLMENT_ASSIST and NEXT_PUBLIC_ANALYTICS_ENABLED):**
 
 | Variable | Purpose | When added |
 |---|---|---|
@@ -17,8 +17,9 @@ This file records architectural and operational decisions that shaped the projec
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata and share links | R1 |
 | `NEXT_PUBLIC_X_HANDLE` | Optional X/Twitter handle for Open Graph metadata | R1 |
 | `ANTHROPIC_API_KEY` | Anthropic API key. Required by both pipelines: Anthropic is the only LLM provider (D-16) | R2.0 (WCP-105), swapped R2.1 (WCP-132) |
-| `BEEHIIV_API_KEY` | Beehiiv API key for email list management and broadcast sends | R2.1 (WCP-136) |
-| `BEEHIIV_PUBLICATION_ID` | Beehiiv publication ID scoping all API calls to the Crypto Pulse publication | R2.1 (WCP-136) |
+| `RESEND_API_KEY` | Resend API key: signup confirmation, subscriber list and newsletter sends (D-21). Separate keys in Vercel and GitHub Actions | r2.5.0 (WCP-249) |
+| `SIGNUP_TOKEN_SECRET` | Encrypts newsletter confirmation links, so no database is needed. Vercel only | r2.5.0 (WCP-250) |
+| `NEWSLETTER_SEND_ENABLED` | Switch for the automatic emails: only `true` sends. A GitHub Actions repository variable, not a secret (D-21) | r2.5.0 (WCP-251) |
 
 **R2.1 audit note (WCP-136):** Reconciled actual env var count with documentation. Previous D-01 listed `BEEHIIV_API_KEY` as "planned" and omitted `BEEHIIV_PUBLICATION_ID`. Both are now live. The daily-pipeline.yml workflow was also corrected to use `ANTHROPIC_API_KEY` instead of the legacy `OPENAI_API_KEY` reference (the OpenAI→Anthropic swap happened in WCP-132 but the workflow env var was not updated).
 
@@ -48,7 +49,7 @@ This file records architectural and operational decisions that shaped the projec
 
 | Artifact type | Current version | Notes |
 |---|---|---|
-| Weekly report | `weekly@1.3` | Introduced in WCP-153. Adds optional `sectionLabels` field. `weekly@1.2` = capitalFlows (WCP-123). `weekly@1.1` = plainspokenOpening. `weekly@1.0` = legacy. |
+| Weekly report | `weekly@1.4` | Introduced in WCP-262. Adds optional `emailTeaser` field, so the weekly email can be short. `weekly@1.3` = sectionLabels (WCP-153). `weekly@1.2` = capitalFlows (WCP-123). `weekly@1.1` = plainspokenOpening. `weekly@1.0` = legacy. |
 | Daily report | `daily@1.2` | Introduced in WCP-153. Top-N winners/losers (N=1); `MoverEntry` gains `priceUsd`+`priceChange24hUsd`; `whatMoved` gains `sectionLabels`. `daily@1.1` = weeklyFooter (WCP-132). `daily@1.0` = initial (WCP-102). |
 
 **Bump rules:** Minor bumps for additive optional fields. Major bumps for breaking structural changes. A major bump requires a migration plan (new validator branch + documentation update here).
@@ -154,6 +155,8 @@ Retry/backoff policy unchanged: 60s/180s/540s exponential backoff on retryable e
 
 ## D-05 — Email distribution deferred (Option B1 minimal abstraction) (R2.1.1)
 
+> Updated by D-21 (r2.5.0): Resend replaces Beehiiv, and the Beehiiv code is gone. The architecture constraint below still holds.
+
 **Decision (WCP-150):** Email distribution is disabled via `BEEHIIV_BROADCAST_ENABLED=false`. Pipeline orchestrators are decoupled from any specific ESP via the `EmailSender` interface in `lib/email/email-sender.ts`. Beehiiv-specific code is preserved at `lib/email/beehiiv-email-sender.ts` for future reuse.
 
 **Root cause:** Beehiiv's Send API (programmatic broadcast trigger) is restricted to Enterprise tier. The free/Creator tier supports subscriber management and Beehiiv's own editorial UI, but not API-driven broadcast sends. This was not documented in Beehiiv's public API docs and was only discoverable via a 403 in production.
@@ -248,7 +251,9 @@ const finalOutput = {
 
 **Implementation note:** The pipeline is fully built in `scripts/run-sunday-digest-pipeline.ts` and wired into `daily-pipeline.yml` (fires on `date +%u == 7`). One env var flip — `BEEHIIV_BROADCAST_ENABLED=true` in Vercel — enables it. The `sunday_digest_writer` agent spec is at `.claude/agents/sunday-digest-writer.md`. Note that Beehiiv Send API requires Enterprise tier (see D-05).
 
-**Constraint:** Do not enable `BEEHIIV_BROADCAST_ENABLED=true` in any environment without first resolving the content phase and confirming the Beehiiv tier is sufficient.
+**Constraint:** Do not enable the digest in any environment without first resolving the content phase.
+
+**Update (r2.5.0, WCP-251):** The digest has its own switch, the repository variable `SUNDAY_DIGEST_ENABLED`, so turning on the daily and weekly emails does not turn it on. While it is off, no model call is made.
 
 ---
 
@@ -304,7 +309,7 @@ const finalOutput = {
 - Idempotency: each workflow first checks the latest `main`. If the artifact for the day (`data/dailies/<date>-*`) or the week (`data/reports/<monday>-*`) already exists, the run skips itself, so the backup schedule never publishes twice. An explicit `target_date` (daily) or `force` (weekly) input bypasses the check.
 - Both workflows use a concurrency group that queues, so a second run waits for the first and then sees its artifact.
 - On the Vercel Hobby plan a daily cron may fire at any minute within the scheduled hour (06:00–06:59 UTC); that is still a morning edition.
-- If the 06:00 run publishes the artifact and then fails in a later step (e.g. the Sunday digest), the backup run skips; the failure email tells the operator to finish it manually.
+- If the 06:00 run publishes the artifact and then fails to email it, the backup run skips the generation and tries the email again (D-21).
 
 **Re-examine condition:** If Vercel Cron becomes unreliable or its plan limits change, or if GitHub's scheduler is punctual again for several months.
 
@@ -392,12 +397,14 @@ const finalOutput = {
 
 ## D-19 — Checkout paused until release 3.0 decides the paid model (r2.4.0)
 
+> Updated by D-22 (r2.5.0): the disabled buttons became a waitlist. Checkout is still paused.
+
 **Decision (operator, 2026-12-16):** Paid checkout is paused. Both Stripe Payment Links (Weekly Pro single issue and Monthly Bundle) are deactivated in Stripe, and the site no longer renders any link to them. Every former buy CTA (home page, `/pro`, and the end-of-report block on weekly and daily pages) is now a disabled grey button with no link, followed by the note: "Premium plans — coming soon. We're building deeper analysis for readers who want more." Prices are no longer shown anywhere on the site. The checkout stays paused until release 3.0 decides the paid model.
 
 **Rationale:** The paid model is being reconsidered as a whole in release 3.0: one-time purchases vs. subscriptions, what stays free and what becomes paid, and how fulfilment is tracked (see D-11). Taking money for a product whose format may change soon would create obligations the new model might not honour. Pausing is reversible and keeps the free product unchanged.
 
 **Implementation constraints:**
-- `lib/pro-offers.ts` offer cards carry no checkout target. No page may render a `buy.stripe.com` link; the e2e smoke test builds the site with test Payment Link values set and checks that none of them appears in the HTML.
+- No page may render a `buy.stripe.com` link; the e2e smoke test builds the site with test Payment Link values set and checks that none of them appears in the HTML.
 - The `STRIPE_PAYMENT_LINK_WEEKLY_PRO` and `STRIPE_PAYMENT_LINK_MONTHLY_BUNDLE` environment variables may stay configured; nothing renders them while checkout is paused.
 - Copy must not promise that free content stays free, and must not announce that it will become paid. That choice belongs to release 3.0.
 - The WCP-134 rule still applies: no gating language ("gated", "paywall", "locked content", "preview only") and no content hidden from free readers.
@@ -423,3 +430,57 @@ const finalOutput = {
 **Re-examine condition:** When the Dependabot npm updater works again or another updater (such as Renovate) raises security PRs reliably, or if the weekly run is too noisy.
 
 **Update (2026-12-23):** The npm updater is opening PRs again (#345, #346). The weekly audit stays: a PR that is raised but not merged is how HF-001 happened.
+
+---
+
+## D-21 — Resend replaces Beehiiv (r2.5.0, updates D-05)
+
+**Decision (operator, 2026-12-28):** Resend handles newsletter signup, confirmation and sends. Beehiiv is removed. There was no list to migrate.
+
+**Rationale:** Beehiiv allows sending through its API only on the Enterprise tier (D-05). Resend allows it on the free plan, and a live test delivered a real broadcast (WCP-249).
+
+**Implementation constraints:**
+- **Double opt-in.** The form only sends a confirmation email. The address joins the list after the person opens the link and presses a button. Opening the link is not enough, because mail scanners open links by themselves.
+- **No database.** The confirmation link carries the signup, encrypted with `SIGNUP_TOKEN_SECRET`, and works for 48 hours. No address is readable in a URL. The code is part of the path, not a query parameter, because logins and link cleaners can drop parameters.
+- The form never says whether an address is already on the list.
+- **Abuse limits:** a per-IP rate limit in the Vercel Firewall on `POST /api/subscribe`, a hidden field that only bots fill in, and at most one confirmation email per address and choice every 10 minutes. Resend's free plan stops at 100 emails per day in total.
+- One Resend segment, `Newsletter`, holds every subscriber. The `Daily email` topic is opt-in; the weekly report goes to everybody in the segment.
+- `signup_source` records where the visit came from: `utm_source`, else the referring site, else `direct`. It is read from the page and never stored in the browser.
+- Newsletter emails are a short summary with a link, not the full report.
+- **Sending (WCP-251).** The pipelines email an edition after the commit, and only once its page is online. If the page is not online within 10 minutes, nothing is sent and the operator gets the failure email. Each edition is sent once (`daily-<date>`, `weekly-<date>`). Editions older than 2 days (daily) or 6 days (weekly) and the "markets are quiet" placeholder are never emailed.
+- Nothing is sent until the repository variable `NEWSLETTER_SEND_ENABLED` is `true`.
+
+**Re-examine condition:** When the list nears the free plan's 1,000 contacts, or signups near its 100 emails per day.
+
+---
+
+## D-22 — A Pro waitlist before checkout (r2.5.0, complements D-19)
+
+**Decision (operator, 2026-12-29):** `/pro` takes email addresses for a waitlist, and the block at the end of every report links to it. Checkout stays paused (D-19). The page no longer presents Single Issue and Monthly Bundle.
+
+**Rationale:** The disabled "Coming soon" buttons lost everybody who was interested. A waitlist shows how much interest there is before the paid model is built.
+
+**Implementation constraints:**
+- The form asks for an email address only: no price and no payment.
+- The first 100 people to buy Pro get a founding discount. The page says that joining the waitlist does not reserve a place.
+- The waitlist is its own Resend segment, `Pro waitlist`. Joining it never subscribes anybody to the newsletter, or the other way round. Somebody who unsubscribed from everything and comes back rejoins only the list they ask for.
+- It uses the signup endpoint, double opt-in and abuse limits of D-21.
+- The D-19 copy rules still apply: say that the reports are free, not that they will stay free.
+
+**Re-examine condition:** When checkout opens, or if few people have joined after three months.
+
+---
+
+## D-27 — Visitors land on the reports (r2.5.0)
+
+**Decision (operator, 2026-12-28):** The home page is removed. `/` redirects to `/reports`, which opens with a one-line introduction and the 20 latest reports. Older ones are at `/reports/archive`.
+
+**Rationale:** The reports are the product, and the home page put a sales pitch before them. Nielsen Norman Group recommends real, recent content on the first page and a short line that says what the site is. No study was found that proves a list raises readership, so this is a bet to measure.
+
+**Implementation constraints:**
+- The redirect is temporary (307), so it can be undone. Query parameters such as `utm_source` are kept.
+- `/reports` is the canonical address and carries the site title and description. `/` is not in the sitemap.
+- The first report must be visible without scrolling on a 393 × 852 screen.
+- The newsletter form sits after the third report.
+
+**Re-examine condition:** After four weeks of data: if fewer visitors open a report than before, reconsider the landing page. If it holds, make the redirect permanent (308).

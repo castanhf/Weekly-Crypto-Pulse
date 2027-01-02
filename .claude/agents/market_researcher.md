@@ -61,6 +61,11 @@ This file feeds `npm run generate:local-report`, which validates it strictly. Yo
   "plainspokenOpening": {
     "headline": "string — 1 sentence, plain-English headline for non-specialists",
     "body": "string — 150–350 words, accessible plain-English opening for the free report"
+  },
+  "emailTeaser": {
+    "subject": "string — at most 50 characters",
+    "hook": "string — 1–2 short sentences, at most 110 characters",
+    "alsoInside": [{ "lead": "string — at most 35 characters", "detail": "string — at most 60 characters" }]
   }
 }
 ```
@@ -69,6 +74,7 @@ This file feeds `npm run generate:local-report`, which validates it strictly. Yo
 
 - `riskChecklist` MUST contain **exactly 5 items**. The parser enforces this. Fewer or more will cause pipeline failure.
 - `plainspokenOpening` is optional but strongly recommended. When present, `headline` must be one sentence and `body` must be 150–350 words. The parser accepts it if present and passes it through to the published artifact.
+- `emailTeaser` is the copy of the short weekly email. `subject` is the most striking fact of the week; `alsoInside` has exactly 3 items on different topics. Only tease what `movers`, `sections` or `plainspokenOpening` explain, never something found only in `signals`. Limits: `lib/reports/email-teaser.ts`.
 - `regime` MUST be one of: `risk-on`, `risk-off`, `range-bound`, `transition`. Exact string match.
 - `week.publishedAt` MUST be the Monday of the current week in `YYYY-MM-DD` format.
 - `generatedAt` MUST be `YYYY-MM-DDT06:00:00.000Z` using the same Monday date.

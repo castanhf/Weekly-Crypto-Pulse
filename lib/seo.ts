@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import type { DailyArtifact } from '@/domain/daily';
 import type { Report } from '@/domain/report';
+import { BITCOIN_PATH } from '@/lib/coins/bitcoin';
 import { DAILY_TITLE_PREFIX, WEEKLY_TITLE_PREFIX, siteConfig } from '@/lib/site';
 
 const DEFAULT_OG_IMAGE_PATH = '/opengraph-image';
@@ -10,7 +11,8 @@ const stripTrailingSlash = (value: string): string => value.replace(/\/$/, '');
 
 const getSiteUrl = (): string => {
   const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  const vercelUrl = process.env.VERCEL_URL?.trim();
+  // On previews, the branch address stays the same between deployments and is the one people open.
+  const vercelUrl = (process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL)?.trim();
 
   if (configuredSiteUrl && configuredSiteUrl.length > 0) {
     return stripTrailingSlash(configuredSiteUrl);
@@ -80,20 +82,28 @@ const createPageMetadata = ({ title, description, path }: PageSeoInput): Metadat
   };
 };
 
-export const createHomeMetadata = (): Metadata => {
+/** `/reports` is the landing page, so it carries the site name and description. */
+export const createReportsMetadata = (): Metadata => {
   const base = createPageMetadata({
     title: siteConfig.name,
     description: 'Weekly and daily crypto market reports. Free to read. We cover what happened and what it means.',
-    path: '/'
+    path: '/reports'
   });
   return { ...base, title: { absolute: siteConfig.name } };
 };
 
 export const createReportsArchiveMetadata = (): Metadata =>
   createPageMetadata({
-    title: 'Reports archive',
+    title: 'All reports',
     description: 'Every Crypto Pulse report, free to read, newest first.',
-    path: '/reports'
+    path: '/reports/archive'
+  });
+
+export const createBitcoinMetadata = (): Metadata =>
+  createPageMetadata({
+    title: 'Bitcoin: what moved it, and why',
+    description: 'Why Bitcoin went up or down, day by day, with a link to the full report for each move. Free to read.',
+    path: BITCOIN_PATH
   });
 
 export const createMethodologyMetadata = (): Metadata =>
@@ -134,7 +144,7 @@ export const createContactMetadata = (): Metadata =>
 export const createProMetadata = (): Metadata =>
   createPageMetadata({
     title: 'Crypto Pulse Pro',
-    description: 'Weekly Pro and Monthly Bundle: the decision layer on top of the free reports. One-time purchases, delivered by email.',
+    description: 'Deeper analysis on top of the free reports: the thesis, the risks and the levels to watch. Coming soon. Join the waitlist.',
     path: '/pro'
   });
 
@@ -180,6 +190,6 @@ export const createDailyMetadata = (daily: DailyArtifact): Metadata => {
   };
 };
 
-export const getDiscoverableRoutes = (): ReadonlyArray<string> => ['/', '/reports', '/pro', '/methodology', '/disclaimer', '/privacy', '/terms', '/contact'];
+export const getDiscoverableRoutes = (): ReadonlyArray<string> => ['/reports', '/reports/archive', BITCOIN_PATH, '/pro', '/methodology', '/disclaimer', '/privacy', '/terms', '/contact'];
 
 export const getSiteOrigin = (): string => getSiteUrl();
