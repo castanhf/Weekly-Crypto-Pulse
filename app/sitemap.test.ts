@@ -11,6 +11,7 @@ describe('sitemap', () => {
 
     expect(urls.some((u) => u.endsWith('/reports'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/reports/archive'))).toBe(true);
+    expect(urls.some((u) => u.endsWith('/coins/bitcoin'))).toBe(true);
     // The root only redirects, so it does not belong in the sitemap.
     expect(urls.some((u) => new URL(u).pathname === '/')).toBe(false);
     expect(urls.some((u) => u.endsWith('/pro'))).toBe(true);

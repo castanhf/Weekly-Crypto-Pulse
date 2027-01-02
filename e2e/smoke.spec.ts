@@ -165,6 +165,35 @@ test('the back arrow returns to the same place in the list, or to the list after
   await expect(page).toHaveURL(/\/reports$/);
 });
 
+test('the Bitcoin page links each move to its report, and Bitcoin reports link back', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto('/coins/bitcoin');
+  await expect(page.getByRole('heading', { level: 1, name: 'Bitcoin: what moved it, and why.' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Bitcoin price from/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'CoinGecko API' })).toBeVisible();
+
+  const main = page.getByRole('main');
+  await expect(main.getByRole('button', { name: 'Get the free report' })).toHaveCount(1);
+  const olderDay = main.locator('details').getByRole('link').first();
+  await expect(olderDay).toBeHidden();
+  await main.getByText(/^Show \d+ older days$/).click();
+  await expect(olderDay).toBeVisible();
+
+  // Every older day has Bitcoin in its headline, so its report links to this page.
+  await olderDay.click();
+  await expect(page).toHaveURL(/\/reports\/.+/);
+  await page.getByRole('link', { name: 'Back to all reports' }).click();
+  await expect(page).toHaveURL(/\/coins\/bitcoin$/);
+  await page.goForward();
+  await page.getByRole('link', { name: 'More on Bitcoin' }).click();
+  await expect(page).toHaveURL(/\/coins\/bitcoin$/);
+
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 852 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px`).toBeLessThanOrEqual(width);
+  }
+});
+
 test('/pro takes an email address for the waitlist', async ({ page }) => {
   let sent: unknown;
   await page.route('**/api/subscribe', async (route) => {
@@ -197,7 +226,7 @@ test('/pro takes an email address for the waitlist', async ({ page }) => {
 });
 
 test('checkout is paused: no page renders a Stripe link, a buy link or a price (D-19)', async ({ page, request }) => {
-  const paths = ['/pro', '/reports', '/reports/archive', `/reports/${getLatestReportSlug()}`, `/reports/${getLatestDailySlug()}`];
+  const paths = ['/pro', '/coins/bitcoin', '/reports', '/reports/archive', `/reports/${getLatestReportSlug()}`, `/reports/${getLatestDailySlug()}`];
 
   for (const pagePath of paths) {
     const response = await request.get(pagePath);

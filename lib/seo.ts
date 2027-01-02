@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import type { DailyArtifact } from '@/domain/daily';
 import type { Report } from '@/domain/report';
+import { BITCOIN_PATH } from '@/lib/coins/bitcoin';
 import { DAILY_TITLE_PREFIX, WEEKLY_TITLE_PREFIX, siteConfig } from '@/lib/site';
 
 const DEFAULT_OG_IMAGE_PATH = '/opengraph-image';
@@ -98,6 +99,13 @@ export const createReportsArchiveMetadata = (): Metadata =>
     path: '/reports/archive'
   });
 
+export const createBitcoinMetadata = (): Metadata =>
+  createPageMetadata({
+    title: 'Bitcoin: what moved it, and why',
+    description: 'Why Bitcoin went up or down, day by day, with a link to the full report for each move. Free to read.',
+    path: BITCOIN_PATH
+  });
+
 export const createMethodologyMetadata = (): Metadata =>
   createPageMetadata({
     title: 'Methodology',
@@ -182,6 +190,6 @@ export const createDailyMetadata = (daily: DailyArtifact): Metadata => {
   };
 };
 
-export const getDiscoverableRoutes = (): ReadonlyArray<string> => ['/reports', '/reports/archive', '/pro', '/methodology', '/disclaimer', '/privacy', '/terms', '/contact'];
+export const getDiscoverableRoutes = (): ReadonlyArray<string> => ['/reports', '/reports/archive', BITCOIN_PATH, '/pro', '/methodology', '/disclaimer', '/privacy', '/terms', '/contact'];
 
 export const getSiteOrigin = (): string => getSiteUrl();

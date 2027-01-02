@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ReportViewTracker } from '@/components/analytics/report-view-tracker';
 import { RegimeHistoryStrip } from '@/components/charts/RegimeHistoryStrip';
 import { SnapshotTrendChart } from '@/components/charts/SnapshotTrendChart';
+import { MoreOnBitcoin } from '@/components/coins/more-on-bitcoin';
 import { PaidBlock } from '@/components/conversion/PaidBlock';
 import { PageSection, PageShell, SurfaceCard } from '@/components/layout/page-shell';
 import { ArticleNavigation } from '@/components/reports/article-navigation';
@@ -106,6 +107,8 @@ export default async function ReportDetailPage(props: ReportDetailPageProps): Pr
           </div>
         </SurfaceCard>
       </PageSection>
+
+      <MoreOnBitcoin headline={report.metadata.title} />
 
       <PageSection>
         <PaidBlock />
