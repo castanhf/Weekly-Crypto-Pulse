@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2027-01-01T06:58:17.896Z",
+  "publishedAt": "2026-12-31",
+  "slug": "2026-12-31-bond-market-meltdown-and-trump-tariff-shock-send-bitcoin-to-49334-on-t",
+  "headline": "Bond market meltdown and Trump tariff shock send Bitcoin to $49,334 on the final trading day of 2026",
+  "summary": "A collapse in the U.S. bond market — triggered by President Trump's copper tariff announcement and reports of potential Iran military strikes — drove a broad risk-off selloff on December 31st, the last trading day of the year. Bitcoin fell 3.3% to $49,334, dragging most of the top assets lower, while the Fear & Greed index sat at 19, deep in Extreme Fear territory. The day's other major story was structural: Ethereum's share of real-world asset tokenization volume has fallen from 80% to 14%, a sign of how much competitive ground it has lost in one of crypto's fastest-growing sectors.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "changePct24h": 1.25,
+        "catalyst": "Bucked the broader selloff with a modest gain, likely reflecting niche demand for its tokenized home-equity loan product amid a day when real-world asset narratives were in focus.",
+        "priceUsd": 1.04,
+        "priceChange24hUsd": 0.01
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "HBAR",
+        "name": "Hedera",
+        "changePct24h": -5.54,
+        "catalyst": "Led losses among tracked assets, falling harder than Bitcoin as risk-off sentiment hit mid-cap assets with less liquidity more severely.",
+        "priceUsd": 0.04340108,
+        "priceChange24hUsd": 0
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 49334,
+        "changePct24h": -3.3,
+        "marketCapUsd": 992895754972,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1601.86,
+        "changePct24h": -2.5,
+        "marketCapUsd": 196013190793,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9991,
+        "changePct24h": -0.01,
+        "marketCapUsd": 169117047893,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0.01,
+        "marketCapUsd": 68848774323,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 462.9,
+        "changePct24h": -2.51,
+        "marketCapUsd": 60880607229,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7422,
+        "changePct24h": -3.14,
+        "marketCapUsd": 47318539066,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 60.09,
+        "changePct24h": -1.69,
+        "marketCapUsd": 35876143336,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.04,
+        "changePct24h": 1.25,
+        "marketCapUsd": 30040099101,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2862,
+        "changePct24h": -0.04,
+        "marketCapUsd": 27214722407,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 1016.61,
+        "changePct24h": -1.9,
+        "marketCapUsd": 17384995868,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 70.44,
+        "changePct24h": 0.19,
+        "marketCapUsd": 16540541632,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.1,
+        "changePct24h": 0.15,
+        "marketCapUsd": 8367465467,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0,
+        "marketCapUsd": 7821364787,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 399.25,
+        "changePct24h": 0.56,
+        "marketCapUsd": 7526351032,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0464,
+        "changePct24h": -3.56,
+        "marketCapUsd": 7292480699,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The proximate cause of December 31st's selloff was a bond market shock. Trump's announcement of new copper tariffs — combined with reports that the administration was weighing military strikes on Iran — sent U.S. Treasury yields spiking as traders priced in higher inflation and geopolitical risk. When bond markets move sharply, risk assets tend to follow, and crypto is no exception: Bitcoin fell 3.3% to $49,334, XRP dropped 3.1%, and Dogecoin shed 3.6%. The Fear & Greed index closed the year at 19 — deep in Extreme Fear — a stark contrast to the optimism that characterized much of 2025.\n\nEthereum fell 2.5% to $1,601.86, but its price move was the smaller story. A separate report confirmed that Ethereum's share of real-world asset (RWA) tokenization volume — the market for putting traditional financial instruments like bonds and real estate on a blockchain — has collapsed from 80% to 14%. Competing chains have taken that ground. That structural shift matters more for Ethereum's long-term positioning than a single day's price action.\n\nSolana held up relatively better, falling only 1.7%, while BNB tracked Ethereum's decline closely at -2.5%. The handful of assets that finished positive — Monero (+0.56%), Hyperliquid (+0.19%), LEO Token (+0.15%), and Figure Heloc (+1.25%) — did so on thin margins, not meaningful counter-moves. This was a broad risk-off session with no clear rotation story.",
+  "worthKnowing": [
+    "A coalition of U.S. agencies led by the NSA issued an urgent directive on December 31st calling for faster migration to post-quantum cryptography, warning that older encryption standards — including the elliptic-curve cryptography that underpins most blockchain infrastructure — face an accelerated phase-out timeline.",
+    "An Ethereum researcher warned that a critical vulnerability in an Ethereum privacy protocol puts approximately $500 million in user funds at risk, urging affected users to withdraw immediately.",
+    "A post-mortem of the $36 million Bittensor hack revealed that developers had a security fix available but failed to deploy it before 229,000 TAO tokens were stolen — a finding that deepened concerns about operational security across AI-linked crypto projects."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1820578151367,
+    "btcDominancePct": 54.426,
+    "ethDominancePct": 10.7454,
+    "fearGreedIndex": 19
+  },
+  "tags": [
+    "trump-tariffs",
+    "bond-market",
+    "ethereum-rwa",
+    "post-quantum-cryptography",
+    "bittensor-hack",
+    "extreme-fear"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-28-bitcoin-rebounds-to-48-361-as-extreme-fear-grips-year-end-market"
+  }
+}
