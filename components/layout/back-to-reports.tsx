@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
+import { BITCOIN_PATH } from '@/lib/coins/bitcoin';
+
 const REPORTS_PATH = '/reports';
-const LIST_PATHS: ReadonlyArray<string | null> = [REPORTS_PATH, `${REPORTS_PATH}/archive`];
+const LIST_PATHS: ReadonlyArray<string | null> = [REPORTS_PATH, `${REPORTS_PATH}/archive`, BITCOIN_PATH];
 
 export const isArticlePath = (pathname: string): boolean => pathname.startsWith(`${REPORTS_PATH}/`);
 

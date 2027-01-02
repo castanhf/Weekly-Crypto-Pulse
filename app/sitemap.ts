@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = getDiscoverableRoutes().map((path) => ({
     url: `${siteOrigin}${path}`,
-    changeFrequency: path.startsWith('/reports') ? 'daily' : 'monthly',
+    changeFrequency: path.startsWith('/reports') || path.startsWith('/coins/') ? 'daily' : 'monthly',
     priority: path === '/reports' ? 1.0 : 0.5
   }));
 
