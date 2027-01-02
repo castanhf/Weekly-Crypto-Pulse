@@ -170,6 +170,7 @@ test('the Bitcoin page links each move to its report, and Bitcoin reports link b
   await page.goto('/coins/bitcoin');
   await expect(page.getByRole('heading', { level: 1, name: 'Bitcoin: what moved it, and why.' })).toBeVisible();
   await expect(page.getByRole('img', { name: /^Bitcoin price from/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'CoinGecko API' })).toBeVisible();
 
   const main = page.getByRole('main');
   await expect(main.getByRole('button', { name: 'Get the free report' })).toHaveCount(1);

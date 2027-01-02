@@ -44,6 +44,13 @@ export default function BitcoinPage(): JSX.Element {
           <p className="text-sm text-muted">{formatIsoDate(latest.date)}, from the latest daily report. Not a live price.</p>
         </div>
         <PriceChart days={recent} />
+        {/* Required by CoinGecko's API terms (4.1.3): visible, next to the data, at least 10pt. */}
+        <p className="text-sm text-muted">
+          Powered by{' '}
+          <a className="underline underline-offset-4 hover:text-foreground" href="https://www.coingecko.com/en/api/" rel="noopener noreferrer" target="_blank">
+            CoinGecko API
+          </a>
+        </p>
       </SurfaceCard>
 
       <section className="space-y-3">
