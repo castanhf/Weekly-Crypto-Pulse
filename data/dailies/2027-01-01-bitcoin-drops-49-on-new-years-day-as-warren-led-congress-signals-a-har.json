@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2027-01-02T06:58:13.962Z",
+  "publishedAt": "2027-01-01",
+  "slug": "2027-01-01-bitcoin-drops-49-on-new-years-day-as-warren-led-congress-signals-a-har",
+  "headline": "Bitcoin drops 4.9% on New Year's Day as Warren-led Congress signals a hard turn on crypto regulation",
+  "summary": "January 1st opened 2027 with a broad selloff across crypto markets, driven by a sharp shift in Washington's political landscape. Incoming Congressional leaders Elizabeth Warren, Maxine Waters, and Sherrod Brown signaled an aggressive regulatory posture toward the industry, sending Bitcoin down 4.9% to $46,913 and pulling nearly every major asset lower. The Fear & Greed index sat at 12 — deep in Extreme Fear — as investors also absorbed the news that Bitcoin ETFs posted their first-ever year of net outflows, shedding $7.3 billion in 2026.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "changePct24h": 2.73,
+        "catalyst": "Figure Heloc gained 2.73% as one of the few gainers in a risk-off market, potentially benefiting from real-world asset tokenization narratives amid broader crypto weakness.",
+        "priceUsd": 1.068,
+        "priceChange24hUsd": 0.03
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "changePct24h": -11.16,
+        "catalyst": "Zcash plunged 11.16%, likely driven by regulatory pressure as incoming Senate Banking Committee members Warren, Waters, and Brown signal stricter crypto gatekeeping in 2027.",
+        "priceUsd": 903.55,
+        "priceChange24hUsd": -100.84
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 46913,
+        "changePct24h": -4.89,
+        "marketCapUsd": 944089795736,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1524.82,
+        "changePct24h": -4.78,
+        "marketCapUsd": 186574642912,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9992,
+        "changePct24h": 0.02,
+        "marketCapUsd": 169121746814,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9997,
+        "changePct24h": 0,
+        "marketCapUsd": 68718600835,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 446.22,
+        "changePct24h": -3.59,
+        "marketCapUsd": 58680610537,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7177,
+        "changePct24h": -3.29,
+        "marketCapUsd": 45750750277,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 57.43,
+        "changePct24h": -4.38,
+        "marketCapUsd": 34287321996,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.068,
+        "changePct24h": 2.73,
+        "marketCapUsd": 30943161701,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2826,
+        "changePct24h": -1.22,
+        "marketCapUsd": 26874495067,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 68.53,
+        "changePct24h": -2.52,
+        "marketCapUsd": 16073706184,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 903.55,
+        "changePct24h": -11.16,
+        "marketCapUsd": 15451338322,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 8.98,
+        "changePct24h": -1.28,
+        "marketCapUsd": 8260512359,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.01,
+        "marketCapUsd": 8109754325,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 380.02,
+        "changePct24h": -4.8,
+        "marketCapUsd": 7164197725,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0437,
+        "changePct24h": -5.76,
+        "marketCapUsd": 6872529169,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The dominant force on January 1st was Washington, not the market. Reports confirmed that Elizabeth Warren, Maxine Waters, and Sherrod Brown — three of the most vocal crypto critics in Congress — would take leading roles on key committees in the new session. That news landed on a market already nursing a difficult 2026: Bitcoin ETFs closed the year with $7.3 billion in net outflows, their first annual redemption cycle since launching. The combination of a hostile regulatory outlook and evidence that institutional money had been quietly exiting through ETF redemptions all year was enough to push the Fear & Greed index to 12, a reading that falls in Extreme Fear territory.\n\nThe selloff was broad and orderly rather than panicked. Bitcoin fell 4.89% to $46,913, Ethereum dropped 4.78% to $1,524.82, and Solana slid 4.38% to $57.43. Dogecoin was the hardest hit among the top 15, falling 5.76%. Privacy-focused coins took an extra hit: Zcash dropped 11.16% and Monero fell 4.80%, both directly exposed to the regulatory narrative given that stricter oversight of privacy-preserving assets has been a recurring theme in Warren's legislative agenda.\n\nThe one exception was Figure Heloc, a tokenized real-world asset (a home equity line of credit represented on-chain), which gained 2.73%. Real-world asset tokenization has attracted a separate investor base that views it as more defensible under regulatory scrutiny than speculative crypto assets — that framing appeared to hold on January 1st even as everything else fell.",
+  "worthKnowing": [
+    "DeFi protocol Relay suspended operations on January 1st following a suspected $11 million exploit, adding a fresh security incident to an already risk-off start to the year.",
+    "Bitcoin's mining difficulty posted its first annual decline on record, as competition from AI data centers for cheap energy and hardware reshaped the economics of running mining operations.",
+    "South Korea's landmark crypto regulatory framework remained deadlocked heading into 2027, with two unresolved sticking points blocking passage of rules that would govern one of Asia's largest crypto markets."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1720851964903,
+    "btcDominancePct": 54.7463,
+    "ethDominancePct": 10.8188,
+    "fearGreedIndex": 12
+  },
+  "tags": [
+    "elizabeth-warren",
+    "btc-etf-outflows",
+    "zcash-regulatory-pressure",
+    "relay-exploit",
+    "real-world-asset-tokenization",
+    "bitcoin-mining-difficulty"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-28-bitcoin-rebounds-to-48-361-as-extreme-fear-grips-year-end-market"
+  }
+}
