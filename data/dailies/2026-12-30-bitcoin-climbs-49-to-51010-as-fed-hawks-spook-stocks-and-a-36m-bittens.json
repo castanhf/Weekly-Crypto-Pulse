@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "daily@1.2",
+  "generatedAt": "2026-12-31T06:58:33.358Z",
+  "publishedAt": "2026-12-30",
+  "slug": "2026-12-30-bitcoin-climbs-49-to-51010-as-fed-hawks-spook-stocks-and-a-36m-bittens",
+  "headline": "Bitcoin climbs 4.9% to $51,010 as Fed hawks spook stocks and a $36M Bittensor hack rattles sentiment",
+  "summary": "On December 30th, crypto staged a broad recovery even as macro conditions turned hostile — FOMC minutes released that day showed Federal Reserve officials signaling larger rate hikes, sending the Nasdaq to session lows. Bitcoin rose 4.89% to $51,010 and Ethereum gained 4.53% to $1,641.89, with the Fear & Greed Index climbing from 10 to 19, still deep in extreme-fear territory. The day's sharpest story was a $36 million hack of Bittensor, which sent TAO down 7.3% despite the founder's pledge to make users whole.",
+  "whatMoved": {
+    "winners": [
+      {
+        "symbol": "NEAR",
+        "name": "NEAR Protocol",
+        "changePct24h": 12.45,
+        "catalyst": "NEAR Protocol surged 12.45% amid broad market recovery as the Fear & Greed Index rose from 10 to 19, signaling a shift away from extreme fear.",
+        "priceUsd": 2.61,
+        "priceChange24hUsd": 0.33
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "TAO",
+        "name": "Bittensor",
+        "changePct24h": -7.3,
+        "catalyst": "Bittensor declined 7.30% following disclosure of a $36 million hack, with the founder pledging repayment but market confidence shaken.",
+        "priceUsd": 154.68,
+        "priceChange24hUsd": -11.29
+      }
+    ],
+    "topTracked": [
+      {
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "priceUsd": 51010,
+        "changePct24h": 4.89,
+        "marketCapUsd": 1026547538104,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ETH",
+        "name": "Ethereum",
+        "priceUsd": 1641.89,
+        "changePct24h": 4.53,
+        "marketCapUsd": 200889195949,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDT",
+        "name": "Tether",
+        "priceUsd": 0.9991,
+        "changePct24h": -0.01,
+        "marketCapUsd": 169320079591,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "USDC",
+        "name": "USDC",
+        "priceUsd": 0.9996,
+        "changePct24h": -0.01,
+        "marketCapUsd": 68954248531,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "BNB",
+        "name": "BNB",
+        "priceUsd": 474.67,
+        "changePct24h": 3.56,
+        "marketCapUsd": 62422694618,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XRP",
+        "name": "XRP",
+        "priceUsd": 0.7661,
+        "changePct24h": 1.57,
+        "marketCapUsd": 48839064847,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "priceUsd": 61.1,
+        "changePct24h": 1.79,
+        "marketCapUsd": 36466719112,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "FIGR_HELOC",
+        "name": "Figure Heloc",
+        "priceUsd": 1.027,
+        "changePct24h": -0.81,
+        "marketCapUsd": 29763419927,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "TRX",
+        "name": "TRON",
+        "priceUsd": 0.2862,
+        "changePct24h": 0.17,
+        "marketCapUsd": 27216418258,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "priceUsd": 1039.77,
+        "changePct24h": 10.99,
+        "marketCapUsd": 17780794747,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "HYPE",
+        "name": "Hyperliquid",
+        "priceUsd": 70.11,
+        "changePct24h": 6.77,
+        "marketCapUsd": 16465553317,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "LEO",
+        "name": "LEO Token",
+        "priceUsd": 9.08,
+        "changePct24h": 1.18,
+        "marketCapUsd": 8354767159,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "USDS",
+        "name": "USDS",
+        "priceUsd": 1,
+        "changePct24h": 0.02,
+        "marketCapUsd": 7831813151,
+        "isStablecoin": true
+      },
+      {
+        "symbol": "DOGE",
+        "name": "Dogecoin",
+        "priceUsd": 0.0481,
+        "changePct24h": 3.43,
+        "marketCapUsd": 7559337670,
+        "isStablecoin": false
+      },
+      {
+        "symbol": "XMR",
+        "name": "Monero",
+        "priceUsd": 397.13,
+        "changePct24h": -0.54,
+        "marketCapUsd": 7486321336,
+        "isStablecoin": false
+      }
+    ],
+    "sectionLabels": {
+      "winners": "Winners",
+      "losers": "Losers"
+    }
+  },
+  "whyItMoved": "The headline macro event on December 30th was the release of FOMC minutes showing Federal Reserve officials leaning toward larger rate hikes as inflation progress stalls. That sent the Nasdaq to session lows — the kind of signal that typically drags crypto down alongside equities. Instead, crypto moved higher, suggesting the bounce was driven by something other than macro optimism: the Fear & Greed Index had fallen to 10 — deep in extreme-fear territory — in the days prior, and a technical rebound from oversold conditions appears to have been the primary engine.\n\nBitcoin's 4.89% gain to $51,010 was accompanied by developer news that reinforced its longer-term narrative. Bitcoin developers reported rough consensus on the Waystone quantum-resistant upgrade, a proposal designed to protect the network against future quantum computing threats. Separately, the NSA published a list of cryptographic algorithms it considers vulnerable to AI-assisted attacks — a disclosure that drew attention to privacy and quantum-resistant assets. Zcash jumped 10.99% to $1,039.77, the strongest gain in the top 15, likely reflecting that same theme. Hyperliquid rose 6.77% to $70.11 without a named catalyst in the researcher's data, consistent with broad altcoin participation in the recovery.\n\nThe session's clearest loser was Bittensor, which fell 7.3% after a $36 million hack was disclosed. The project's founder pledged to repay affected users, but that commitment was not enough to restore confidence on the day. Solana gained 1.79% despite Coinbase disclosing that a Christmas Day hack of $87.5 million in corporate funds was traced to a bug in Coinbase's own Solana deposit software — the market appeared to treat the vulnerability as an exchange-side issue rather than a protocol flaw.",
+  "worthKnowing": [
+    "Bittensor's founder pledged to personally repay users after a $36 million hack of TAO tokens, but the asset still fell 7.3% on December 30th as traders weighed the credibility of that commitment.",
+    "Coinbase disclosed that a $87.5 million hack of its own corporate funds on Christmas Day was caused by a bug in its Solana deposit software — the company framed it as an internal software failure, not a Solana protocol vulnerability.",
+    "The NSA published a list of cryptographic algorithms it considers at risk from advances in AI, a disclosure that drew fresh attention to quantum-resistant blockchain projects.",
+    "Bitcoin developers reported 'rough consensus' on the Waystone proposal, an upgrade designed to make the network resistant to quantum computing attacks — a milestone in a multi-year technical effort."
+  ],
+  "snapshot": {
+    "totalMarketCapUsd": 1864135841100,
+    "btcDominancePct": 54.8858,
+    "ethDominancePct": 10.7416,
+    "fearGreedIndex": 19
+  },
+  "tags": [
+    "bittensor-hack",
+    "fomc-minutes",
+    "quantum-resistance",
+    "waystone-upgrade",
+    "nsa-cryptography",
+    "coinbase-solana-bug"
+  ],
+  "weeklyFooter": {
+    "text": "For deeper context, see this week's Crypto Pulse",
+    "weeklySlug": "2026-12-28-bitcoin-rebounds-to-48-361-as-extreme-fear-grips-year-end-market"
+  }
+}
