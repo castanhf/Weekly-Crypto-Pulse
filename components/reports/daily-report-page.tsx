@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import type { DailyArtifact } from '@/domain/daily';
+import { MoreOnBitcoin } from '@/components/coins/more-on-bitcoin';
 import { PaidBlock } from '@/components/conversion/PaidBlock';
 import { PageSection, PageShell, SurfaceCard } from '@/components/layout/page-shell';
 import { ArticleNavigation } from '@/components/reports/article-navigation';
@@ -210,6 +211,8 @@ export function DailyReportPage({ artifact, prev = null, next = null }: DailyRep
           )}
         </div>
       </PageSection>
+
+      <MoreOnBitcoin headline={headline} />
 
       <PageSection>
         <PaidBlock />
