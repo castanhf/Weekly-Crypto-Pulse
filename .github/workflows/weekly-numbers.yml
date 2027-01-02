@@ -1,0 +1,57 @@
+name: Weekly numbers
+
+# Emails the operator once a week: readers by source, and the cost and editor
+# rounds of each report (WCP-255). Logs of this repository are public, so the
+# numbers go only into the email.
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'  # Mondays 09:17 UTC, after the weekly report
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read  # reads the pipeline logs
+
+concurrency:
+  group: weekly-numbers
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Email the numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+        run: npm run send:weekly-numbers
+
+      - name: Notify operator on failure
+        if: failure() || cancelled()
+        env:
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PIPELINE_NAME: Weekly numbers
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NEXT_STEP: 'Only your weekly numbers email is missing. Reports and newsletters are not affected. Open the run and read the red step:'
+        run: |
+          npm install --no-save --ignore-scripts nodemailer@10.6.4 || true
+          node scripts/notify-pipeline-failure.mjs

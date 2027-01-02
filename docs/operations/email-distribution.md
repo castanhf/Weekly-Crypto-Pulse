@@ -44,6 +44,15 @@ The report is already published, so only the email is missing. The operator gets
 - `Resend live test` workflow: sends one real broadcast to the operator and proves that a repeat is blocked.
 - Limits of the free plan: 1,000 contacts, 3 segments, 100 transactional emails per day (confirmations).
 
+## Weekly numbers for the operator
+
+The `Weekly numbers` workflow emails the operator every Monday at about 09:17 UTC. Start it by hand to get the email sooner (at most one per UTC day). It shows:
+
+- Active readers and waitlist names, how many are new, and where the new ones came from (the `signup_source` saved with each contact).
+- The estimated cost and the editor rounds of each report, read from the pipeline logs of the last 7 days. A daily that the editor never approved is marked.
+
+Workflow logs are public, so the script never prints the numbers. To measure a link you share, add `?utm_source=name` to it.
+
 ## Changing the service
 
 The pipelines only know the `EmailSender` interface (`lib/email/email-sender.ts`, D-05). Add a class that implements it and use it in `scripts/send-newsletter.ts` and `scripts/run-sunday-digest-pipeline.ts`.
